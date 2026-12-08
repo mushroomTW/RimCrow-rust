@@ -7,7 +7,9 @@ license.workspace = true
 [dependencies]
 base64 = "0.22"
 crc32fast = "1"
-flate2 = "1"
+flate2 = { version = "1", default-features = false, features = ["zlib"] }
+# 一律靜態編譯 libz-sys 內建的 zlib，避免 Linux/macOS 連到系統 zlib（如 zlib-ng-compat）導致分享碼位元組與原版不同。
+libz-sys = { version = "1", features = ["static"] }
 hex = "0.4"
 indexmap = { version = "2", features = ["serde"] }
 quick-xml = "0.42"

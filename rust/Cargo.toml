@@ -12,6 +12,7 @@ members = [
 ]
 exclude = [
     "platform-rs",
+    "share-code-rs",
 ]
 
 [workspace.package]

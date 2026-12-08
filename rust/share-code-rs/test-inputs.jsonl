@@ -1,0 +1,8 @@
+{"fn": "build_share_code", "args": [["brrainz.harmony"]]}
+{"fn": "build_share_code", "args": [["brrainz.harmony"], ["Harmony"], ["2009463077"]]}
+{"fn": "build_share_code", "args": [["brrainz.harmony", "ludeon.rimworld", "unlimitedhugs.hugslib"], ["Harmony", "Core", "HugsLib"], ["2009463077", "0", "818773962"], "My Shared Order", "1.5.4104"]}
+{"fn": "describe_share_code", "args": ["RC-FD086AA3-eNqLNtRRUgKhaKWkoqLEzLwqvYzEotz8vEql2FgAdvoJFg"]}
+{"fn": "parse_share_code", "args": ["RMM1-FD086AA3-eNqLNtRRUgKhaKWkoqLEzLwqvYzEotz8vEql2FgAdvoJFg"]}
+{"fn": "parse_share_code", "args": ["RC-FD086AA3-eNqLNtRRUgKhaKWkoqLEzLwqvYzEotz8vEql2FgAdvoJFA"]}
+{"fn": "parse_share_code", "args": ["  RC-79EEA407-\neNqLNtRRUgKh6GilpKKixMy8Kr2MxKLc_LxKoLCRgYGliZmxgbk5kOMBFY6NjQUAne4Pkg  "]}
+{"fn": "parse_share_code", "args": ["RC-D7260DC3-eNotjMsKgzAQRX9FZh1CoqnRdTcuKl10GbJQEmogD5gaiv36jqVwGZhzLtdIBvPRPLYFvWvu6DwCA8kvXEmhgBkDK-IS8odTJZV8kG6FGFXfCa3pmf7YMgOxOl8yx5DeBaMjS7kW9D9bcwwp7N5t9fni54lhpcIgB627sW_PNaI3otbaLzLrL2M"]}

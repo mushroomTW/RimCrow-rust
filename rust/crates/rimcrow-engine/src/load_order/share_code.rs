@@ -238,4 +238,42 @@ mod tests {
             assert!(parse_share_code(&tampered).is_err());
         }
     }
+
+    /// 期望值取自原版 Python（CPython zlib 1.3.1）的錄製結果 `rust/share-code-rs/cases.jsonl`，
+    /// 確保 Rust 產生的分享碼與原版逐位元組相同、兩邊可互相貼上。
+    #[test]
+    fn share_code_matches_python_original() {
+        let code = build_share_code(
+            &[
+                "brrainz.harmony".into(),
+                "ludeon.rimworld".into(),
+                "ludeon.rimworld.royalty".into(),
+            ],
+            &[],
+            &[],
+            "",
+            "",
+        )
+        .unwrap();
+        assert_eq!(
+            code,
+            "RC-340079A0-eNqLNtRRUgKhaKWkoqLEzLwqvYzEotz8vEqgaE5pSmp-nl5RZm55flFOCqaIXlF-ZWJOSaVSbCwAcGkZgg"
+        );
+
+        let code = build_share_code(
+            &[
+                "Brrainz.Harmony_steam".into(),
+                "UnlimitedHugs.HugsLib".into(),
+            ],
+            &["Harmony".into(), "HugsLib".into()],
+            &["2009463077".into(), "818773962".into()],
+            "我的清單",
+            "1.5",
+        )
+        .unwrap();
+        assert_eq!(
+            code,
+            "RC-78A4C4D5-eNqLNtRRetYx8fmslmc7Wp9OW6eko2SoZ6qkEx2tlFRUlJiZV6WXkViUm59XCZQxMjCwNDEzNjA3B3I8oMKxOtFKpXk5mbmZJakpGaXpxXogIiczCajGwtDC3NzY0swIpB4o6gMUjY2NBQDXDyet"
+        );
+    }
 }

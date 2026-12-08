@@ -1,0 +1,27 @@
+{
+  "unit": "backend/load_order/share_code.py",
+  "files": 3,
+  "fingerprint": "87ec5523794b44ae",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 780,
+  "cases_hash": "eec143e2211cfc9d",
+  "coverage": {
+    "lines": 122,
+    "reached": 122,
+    "files": [
+      {
+        "file": "backend/load_order/share_code.py",
+        "lines": 122,
+        "reached": 122,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 780,
+  "dropped": 0,
+  "inapplicable": 0
+}

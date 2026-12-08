@@ -1,0 +1,780 @@
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, ["a.b.c", "abc"], {"$undefined": true}, "hello"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["a😀b😀c"], ["a", "İstanbul"], ["trailing."], "tab\tseparatedabc", "😀"], "ok": "RC-7F339EB6-eNqLNtRRKklMiikpTi1ILEosSU1JTEpW0lH6MH9Gg5JOdLRSIoiVBCJAwiVFiZk5mXnpekB2olJsbCwAJXEYdA", "post": true}
+{"fn": "build_share_code", "args": [[], [], ["tab\tseparated", "abc"], "hello😀", {"$undefined": true}], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["trailing.", "src/a/b.ts"], ["HELLOhello world", "hello world", "hello"], [":", "﻿bom"], "ΣΊΣΥΦΟΣ", "{name} has {count} items"], "ok": "RC-6CA76ADD-eNqLNtRROrf4XBcQLz237Nz8c4uVdJSq8xJzU2sVMhKLFaqT80vzSmoVMktSc4uVdKKjlUqKEjNzMvPS9YAKrYDYw9XHxz8jNScnX6E8vygnRSlWJ1qpuChZP1E_Sa8EqEfp_e79Sfm5QAaKqthYAFEfLxw", "post": true}
+{"fn": "build_share_code", "args": [["src/a/b.ts", "a日本語のテキスト", "a.b.c"], ["Hello World", "ns:key.path"], ["hellons:key.path", "tab\tseparatedhello", "ünïcödé"], "b", "a..b"], "ok": "RC-797BDC9C-eNqLNtRRSlLSUUrU0wNS0dFKxUXJ-on6SXolxUDRjNScnPy8Yqvs1Eq9gsSSDKCQB0hIITy_KCdFKVYnWinx2fSlz-asebFq3uPGdY-b2x43rX3ctPNxcwdQbUliUkxJcWpBYlFiSWoK2DCgKLJ5YBP0kvSSgeKH9-QdXp98eFvK4ZVKsbGxAFyhPTU", "post": true}
+{"fn": "build_share_code", "args": [[".leadingns:key.path", "{name} has {count} items"], ["a😀b😀cünïcödé"], {"$undefined": true}, "a.b.c", "ab"], "ok": "RC-1FA68A14-eNqLNtRRStRL0ktWAtJJSjrR0Up6OamJKZl56XnFVtmplXoFiSUZQEmQ_If5MxqSQETy4T15h9cnH96WcnilUqyOUnVeYm5qrUJGYrFCdXJ-aV5JrUJmSWpusVJsLACq9iV3", "post": true}
+{"fn": "build_share_code", "args": [["a"], {"$undefined": true}, {"$undefined": true}, "hello world", {"$undefined": true}], "ok": "RC-4541ECAC-eNqLNtRRykjNyclXKM8vyklR0lFS0olWSlSKjQUAa7QHrw", "post": true}
+{"fn": "build_share_code", "args": [[":", "HELLO"], ["a😀b😀c"], ["trailing.", "  padded  line1\nline2", "﻿bom"], "emoji 👍🏽 mix", "ünïcödé"], "ok": "RC-B2464517-eNqLNtRRSs3Nz8pU-DB_Yu-H-f17FXIzK5R0lA7vyTu8PvnwtpTDK5V0oqOVrIBiJUWJmTmZeel6QHbih_kzGpJARLJSrE60UkZqTk4-ULwgMSUlNUVBAagu1TAmD0QZKcXGxgIAIqcpwA", "post": true}
+{"fn": "build_share_code", "args": [["line1\nline2", "trailing.", "ünïcödéab"], [], [], {"$undefined": true}, "a"], "ok": "RC-E4517FD2-eNqLNtRRUtJRSlTSiVbKycxLNYzJA1FGQLGSosRMIDtdD8g-vCfv8Prkw9tSDq9MTFKKjQUA4TsUBg", "post": true}
+{"fn": "build_share_code", "args": [[], ["a:b:ca..b"], ["a:b:c"], "abckey_name-1", {"$undefined": true}], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["trailing.", ".leading", "İstanbul"], ["a..bİstanbul"], {"$undefined": true}, "日本語のテキスト", "İstanbul.leading"], "ok": "RC-951F4308-eNqLNtRRejZ96bM5a16smve4cd3j5rbHTWsfN-183NyhpKN0ZENxSWJeUmmOXk5qYkpmXrqSTnS0UklRYmYOkKMHVAFEiXp6SXCFSrE6SgjFSpln2uESsQAL2i5A", "post": true}
+{"fn": "build_share_code", "args": [[], [], ["ünïcödé", "a.b.c", "./x/**/*.jsontab\tseparated"], "a", "hello"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["ab"], ["tab\tseparated", "emoji 👍🏽 mix"], ["😀Hello World", "ns:key.path"], {"$undefined": true}, "a"], "ok": "RC-9167FACC-eNqLNtRRUtJRSlTSiY5WSkwCMj_Mn9HgkZqTk68Qnl-UkwIUKUlMiikpTi1ILEosSU1Rio2NBQDOfBIx", "post": true}
+{"fn": "build_share_code", "args": [["trailing.  padded  ", "😀", ".leading{name} has {count} items"], {"$undefined": true}, {"$undefined": true}, {"$undefined": true}, "./x/**/*.json"], "ok": "RC-ADAC86F7-eNqLNtRRUtJR0tOv0NfS0tfSyyrOz1PSiVYqKUrMzMnMS9dTUChITElJTQEq-jB_RgNIbU5qYgpQqjovMTe1ViEjsVihOjm_NK-kViGzJDW3WCk2FgBydRy2", "post": true}
+{"fn": "build_share_code", "args": [["😀line1\nline2"], {"$undefined": true}, ["{name} has {count} items", "emoji 👍🏽 mix"], "a:b:c"], "ok": "RC-27742D0A-eNqLNtRRSrRKskpW0lFS0omOVvowf0ZDTmZeqmFMHogyAopX5yXmptYqZCQWK1Qn55fmldQqZJak5hYrxcbGAgCxvhZQ", "post": true}
+{"fn": "build_share_code", "args": [["  padded  "], [], [":日本語のテキスト", "é", "😀"], {"$undefined": true}], "ok": "RC-9DD28D5D-eNqLNtRRUgKh6GilgsSUlNQUIM_q2fSlz-asebFq3uPGdY-b2x43rX3ctPNxc4dSbGwsAO9-F1I", "post": true}
+{"fn": "build_share_code", "args": [["key_name-1:"], ["key_name-1", "ab"], [], "trailing.", "hello world"], "ok": "RC-27D79306-eNqLNtRRKilKzMzJzEvXU9JRykjNyclXKM8vyklR0omOVspOrYzPS8xN1TW0AsoCEUJAKTY2FgCJxRP2", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, {"$undefined": true}, {"$undefined": true}, "﻿bom"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], [".leading", "{name} has {count} items", "  padded  "], ["hello"], "ab", "{name} has {count} items"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["😀ΣΊΣΥΦΟΣ"], {"$undefined": true}, {"$undefined": true}, {"$undefined": true}, "ΣΊΣΥΦΟΣ"], "ok": "RC-BA288451-eNqLNtRRUtJROrf4XBcQLz237Nz8c4uVdKKVPsyf0XC--dz6883nW8-3ndt_vkkpNhYALAQZQA", "post": true}
+{"fn": "build_share_code", "args": [["emoji 👍🏽 mix"], {"$undefined": true}, [":"], "src/a/b.ts", {"$undefined": true}], "ok": "RC-747F45B4-eNqLNtRRKi5K1k_UT9IrKVbSUVLSiY5WSs3Nz8pU-DB_Yu-H-f17FXIzK4AyVkqxsbEAh7YQ_A", "post": true}
+{"fn": "build_share_code", "args": [["./x/**/*.json"], ["﻿bom", ":", "a:b:c"], [], "ns:key.pathHello World", "hello world"], "ok": "RC-31DACE87-eNqLNtRRyiu2yk6t1CtILMnwSM3JyVcIzy_KSVHSUcoA88ohvOhoJT39Cn0tLX0tvazi_DygPBC9370_KT9XKTY2FgCSIBiB", "post": true}
+{"fn": "build_share_code", "args": [["HELLO"], {"$undefined": true}, ["😀", "a"], "hello world:"], "ok": "RC-09511FE6-eNqLNtRRykjNyclXKM8vykmxUtJRUtKJjoaIATkf5s9oUIqNjQUAA7MNaw", "post": true}
+{"fn": "build_share_code", "args": [[], [], {"$undefined": true}, "İstanbul", "tab\tseparated"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["﻿bom", ".leading", "日本語のテキスト"], ["😀"], {"$undefined": true}, "c", "a:b:c😀"], "ok": "RC-35E5FEBC-eNqLNtRRSlbSUUq0SrJK_jB_RoOSTnS00vvd-5Pyc4HCQAQWjNVR0stJTUzJzEsHCj2bvvTZnDUvVs173LjucXPb46a1j5t2Pm7uUIqNBQDw_iP6", "post": true}
+{"fn": "build_share_code", "args": [["ns:key.pathemoji 👍🏽 mix", "ünïcödékey_name-1", ":"], ["hello worldabc"], [], "a😀b😀c", "hello world"], "ok": "RC-09B70557-eNqLNtRRSvwwf0ZDEohIVtJRykjNyclXKM8vyklR0omOVsortspOrdQrSCzJSM3Nz8pU-DB_Yu-H-f17FXIzK4DqUbUkJiUrxeooHd6Td3h98uFtKYdXAjXH5yXmpuoaAlVaKcXGAgCVAy4R", "post": true}
+{"fn": "build_share_code", "args": [[], ["é", "İstanbul", "emoji 👍🏽 mix"], ["line1\nline2", "İstanbul"], "emoji 👍🏽 mix", "a"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["key_name-1", "a:b:cabc"], [], ["ab"], {"$undefined": true}, {"$undefined": true}], "ok": "RC-8FCC8DE7-eNqLNtRRUgKh6Gil7NTK-LzE3FRdQ6BIYpJSLJC0SrJKTkxKVoqNBQDtXQu0", "post": true}
+{"fn": "build_share_code", "args": [[], ["  padded  "], ["{name} has {count} items"], "", {"$undefined": true}], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["src/a/b.tsa:b:c"], {"$undefined": true}, {"$undefined": true}, "İstanbul", "l"], "ok": "RC-4EFEA754-eNqLNtRROrKhuCQxL6k0R0lHCYijlYqLkvUT9ZP0SooTrZKskpViYwELOwzj", "post": true}
+{"fn": "build_share_code", "args": [["emoji 👍🏽 mix", "a.b.c"], ["src/a/b.ts日本語のテキスト", ":"], {"$undefined": true}, {"$undefined": true}, "a:b:c"], "ok": "RC-A06697CC-eNqLNtRRUtJRSrRKskpW0omOVkrNzc_KVPgwf2Lvh_n9exVyMyuUwCqKi5L1E_WT9EqKn01f-mzOmher5j1uXPe4ue1x09rHTTsfN3coxepEKyXqJeklQ3RYKcXGxgIAM0QnLA", "post": true}
+{"fn": "build_share_code", "args": [["tab\tseparated", "a😀b😀c", ".leading"], ["./x/**/*.json"], ["😀Hello World", "trailing.", "hello worldhello"], "ns:key.path", {"$undefined": true}], "ok": "RC-87219C37-eNqLNtRRyiu2yk6t1CtILMlQ0lFS0omOVipJTIopKU4tSCxKLElNAYp-mD-jwSM1JydfITy_KAckoqdfoa-lpa-ll1Wcn6cUqxOtlAhSlAQikoHyJUWJmTmZeel6YDm9nNTEFCAPKJEBNqYcZAyYqRQbGwsAZFMvgw", "post": true}
+{"fn": "build_share_code", "args": [["a..ba:b:c", "İstanbul"], ["src/a/b.ts", "é", "日本語のテキストa:b:c"], [], "ünïcödé", "a"], "ok": "RC-16B63C41-eNqLNtRROrwn7_D65MPbUg6vVNJRSlTSiY5WStTTS0q0SrJKBooAUXFRsn6ifpJeSbFSrE60UuaZ9uKSxLyk0hyIdOqZRqXY2FgAPQ8anA", "post": true}
+{"fn": "build_share_code", "args": [["a.b.c"], ["straßeemoji 👍🏽 mix", "a:b:c"], {"$undefined": true}, "straße", {"$undefined": true}], "ok": "RC-9CAAAC18-eNqLNtRRKi4pSjw8P1VJR0lJJzpaKVEvSS8ZzIHJpObmZ2UqfJg_sffD_P69CrmZFUqxsbEAWlkWOA", "post": true}
+{"fn": "build_share_code", "args": [[""], {"$undefined": true}, ["src/a/b.ts:"], "line1\nline2", "﻿bomkey_name-1"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["straße", "./x/**/*.json"], {"$undefined": true}, {"$undefined": true}, "src/a/b.ts", "HELLO  padded  "], "ok": "RC-F408A79C-eNqLNtRRKi5K1k_UT9IrKVbSUfJw9fHxV1AoSExJSU1R0olWKi4pSjw8PxUopadfoa-lpa-ll1Wcn6cUGwsAH64SEA", "post": true}
+{"fn": "build_share_code", "args": [["ab"], ["hello", "line1\nline2", "hello"], [], "src/a/b.ts", "t"], "ok": "RC-FF659550-eNqLNtRRKi5K1k_UT9IrKVbSUSpR0omOVkpMAjKBKCM1JydfKTY2FgDkZwtT", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, {"$undefined": true}, ".leading", "i"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["a:b:c", "trailing."], ["straße", "a:b:c", ":a.b.c"], ["a.b.c", "é", "straße"], ".leading", "😀"], "ok": "RC-29F7232C-eNqLNtRR0stJTUzJzEtX0lH6MH9Gg5JOdLRSolWSVTJQIFEvSQ9EF5cUJR6en6oUqxOtBGRm5gDV6wHFU880glSBVcfGxgIAA2cZrA", "post": true}
+{"fn": "build_share_code", "args": [["İstanbul", "a:b:c", "a😀b😀c"], ["ns:key.pathé"], ["﻿bom"], "abc", "日本語のテキスト"], "ok": "RC-DF2259DA-eNqLNtRRSkxKVtJRejZ96bM5a16smve4cd3j5rbHTWsfN-183NyhpBMdrZR5pr24JDEvqTQHqPL97v1J-blARl6xVXZqpV5BYklG6plGpVigUVZJViDDEj_Mn9GQBCKSlWJjAYVJLYc", "post": true}
+{"fn": "build_share_code", "args": [["hello world", "İstanbul", "{name} has {count} items:"], ["ΣΊΣΥΦΟΣ"], ["hello world", "ünïcödé", "ünïcödé"], "{name} has {count} items", "hello world"], "ok": "RC-9919D8E2-eNqLNtRRqs5LzE2tVchILFaoTs4vzSupVcgsSc0tVtJRykjNyclXKM8vyklR0omORuWj8c4tPtcFxEvPLTs3_9xipVidaKXMM-3FJYl5SaU5QPnDe_IOr08-vC3l8EqwJC5rrdDVxsYCAEgnRMI", "post": true}
+{"fn": "build_share_code", "args": [[":", ".leading", "src/a/b.ts"], ["a.b.c"], ["a😀b😀c", "abkey_name-1"], {"$undefined": true}, "tab\tseparatedsrc/a/b.ts"], "ok": "RC-54B3CB67-eNqLNtRRUtJRKklMiikpTi1ILEosSU0pLkrWT9RP0ispVtKJjlayAipI_DB_RkMSiEgG8fSS9JKVYnWilfRyUhNTMvPSQYJJ2amV8XmJuam6hkA5JSRTYmMBO2ci6g", "post": true}
+{"fn": "build_share_code", "args": [["abc", "a..bHello World", "emoji 👍🏽 mix"], ["straße", "ns:key.path", "Hello World"], {"$undefined": true}, "B", "a..b"], "ok": "RC-251015DB-eNqLNtRRclLSUUrU00tS0omOVkpMSgZygai4pCjx8PxUpVidaLBsRmpOTr5CeX5RTgpEQV6xVXZqpV5BYkkGWFFqbn5WpsKH-RN7P8zv36uQm1kBUecB1hgO1hgbGwsA2Aklog", "post": true}
+{"fn": "build_share_code", "args": [[":", "ns:key.path"], ["helloünïcödé", "HELLOstraße", ".leading"], {"$undefined": true}, "  padded  ", {"$undefined": true}], "ok": "RC-12B1D8CD-eNqLNtRRKkhMSUlNUdJRUtKJjlayAjOUMlJzcvIP78k7vD758LaUwyuVYnWilfKKrbJTK_UKEksyIKo8XH18_ItLihIPz09Vio2NBQAdQxuB", "post": true}
+{"fn": "build_share_code", "args": [["a", "a😀b😀c", "key_name-1"], ["trailing.trailing."], [], "a:b:c", "  padded  "], "ok": "RC-54894412-eNqLNtRRSrRKskpW0lEqSExJSU1R0omOVkoEcoGopCgxMyczL10PzlCKBar_MH9GQxKIAOnKTq2Mz0vMTdU1VIqNBQDmtRry", "post": true}
+{"fn": "build_share_code", "args": [["a.b.c", "trailing.", "src/a/b.ts"], [], [], "trailing.", ""], "ok": "RC-10631418-eNqLNtRRKilKzMzJzEvXU9JRUtKJVkrUS9JLVkIVLy5K1k_UT9IrKVaKjQUApXQP4g", "post": true}
+{"fn": "build_share_code", "args": [["emoji 👍🏽 mix", "ΣΊΣΥΦΟΣ", "hello world"], {"$undefined": true}, [".leadingΣΊΣΥΦΟΣ", "./x/**/*.json"], {"$undefined": true}, "ab"], "ok": "RC-FF045A80-eNqLNtRRUtJRSkxS0omOVkrNzc_KVPgwf2Lvh_n9exVyMyuAcno5qYkpmXnp5xaf6wLipeeWnZt_brFSrE600vnmc-vPN59vPd92bv_5JpBa_Qp9LS19Lb2s4vw8oBKljNScnHyF8vyinBSl2FgAJ7MurQ", "post": true}
+{"fn": "build_share_code", "args": [["ünïcödé", ".leadinga😀b😀c"], ["Hello World", "a..b"], [], {"$undefined": true}, "﻿bomhello world"], "ok": "RC-F2FAC444-eNqLNtRRUtJRer97f1J-bkZqTk6-Qnl-UU6Kkk50tNLhPXmH1ycf3pZyeKUSWJkHWEE4WEGsTrSSXk5qYkpmXnrih_kzGpJARDJEYaKeXpJSbGwsAPkEJFE", "post": true}
+{"fn": "build_share_code", "args": [["Hello Worldtrailing.", "é", "ns:key.path"], {"$undefined": true}, ["./x/**/*.json", ":"], "", "a..ba😀b😀c"], "ok": "RC-D7A8080F-eNqLNtRRUtJRStTTS0r8MH9GQxKISFbSiY5WykjNyclXKM8vykkpKUrMzMnMS9cDKtXTr9DX0tLX0ssqzs9TitWJVko90wgUtwKylfKKrbJTK_UKEksylGJjAfURH10", "post": true}
+{"fn": "build_share_code", "args": [["İstanbul", "{name} has {count} items", ""], {"$undefined": true}, ["a..b", "ns:key.pathemoji 👍🏽 mix", "hello world"], "{name} has {count} items", "﻿bom"], "ok": "RC-08642734-eNqLNtRRqs5LzE2tVchILFaoTs4vzSupVcgsSc0tVtJRer97f1J-rpJOdLRS5pn24pLEvKTSHKB4op5eklKsTjQ-vXnFVtmplXoFiSUZqbn5WZkKH-ZP7P0wv3-vQm5mhVJsbCwAM4svhg", "post": true}
+{"fn": "build_share_code", "args": [["😀", "İstanbula..b", "日本語のテキストHELLO"], [".leadingtrailing."], {"$undefined": true}, "a😀b😀c", "é"], "ok": "RC-4CACD1B6-eNqLNtRRSvwwf0ZDEohIVtJRSj3TqKQTHa0E4gO5QKSXk5qYkpmXXlKUmJkDpPWUYnWUMs-0F5ck5iWV5iTq6SUBVT2bvvTZnDUvVs173LjucXPb46a1j5t2Pm7uyEjNyclXio0FACrNL0U", "post": true}
+{"fn": "build_share_code", "args": [["日本語のテキスト", "line1\nline2abc"], ["a:b:c"], ["a😀b😀ca:b:c", "﻿bom"], {"$undefined": true}, "hello"], "ok": "RC-6DC9EA4E-eNqLNtRRUtJRykjNyclX0omOVno2femzOWterJr3uHHd4-a2x01rHzftfNzcAVSU-GH-jIYkEJGcaJVklQwSAtOxOtFKOZl5qYYxeSDKKDEJJPd-9_6k_Fyl2NhYABjoK8Q", "post": true}
+{"fn": "build_share_code", "args": [["hello", "straße"], {"$undefined": true}, {"$undefined": true}, {"$undefined": true}, "﻿bom"], "ok": "RC-80896E09-eNqLNtRRUtJRer97f1J-rpJOtFJGak5OPlCkuKQo8fD8VKXYWADZRgye", "post": true}
+{"fn": "build_share_code", "args": [[], ["Hello World", "atab\tseparated"], ["line1\nline2", "ΣΊΣΥΦΟΣ"], "﻿bom", "Hello World"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["trailing."], ["a😀b😀c", "hello world"], ["﻿bom", "hello", "﻿bom"], "{name} has {count} items", "a"], "ok": "RC-94D857A1-eNqLNtRRqs5LzE2tVchILFaoTs4vzSupVcgsSc0tVtJRSlTSiY5WKilKzMzJzEvXA4q8370_KT8XJPVh_oyGJBCRrBQbGwsAx0EcBg", "post": true}
+{"fn": "build_share_code", "args": [["emoji 👍🏽 mix"], ["line1\nline2"], [], "./x/**/*.json", {"$undefined": true}], "ok": "RC-4B948A52-eNqLNtRR0tOv0NfS0tfSyyrOz1PSUVLSiY5WSs3Nz8pU-DB_Yu-H-f17FXIzK8AySjmZeamGMXkgykgpNjYWAKHzFco", "post": true}
+{"fn": "build_share_code", "args": [[".leading", "tab\tseparated"], [], ["é"], {"$undefined": true}, "日本語のテキスト"], "ok": "RC-45AA5431-eNqLNtRRUtJRejZ96bM5a16smve4cd3j5rbHTWsfN-183NyhpBMdraSXk5qYkpmXDlSXeqZRKVZHqSQxKaakOLUgsSixJDVFKTYWAM-TH5o", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, {"$undefined": true}, "hello", "a😀b😀c"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["  padded  ", "{name} has {count} items", "tab\tseparated"], {"$undefined": true}, ["﻿bom", "./x/**/*.json", "  padded  "], {"$undefined": true}, "HELLO"], "ok": "RC-D1CDA74E-eNqLNtRRUtJR8nD18fFX0omOVipITElJTQEKvd-9Pyk_VylWJ1qpOi8xN7VWISOxWKE6Ob80r6RWIbMkNbcYqEpPv0JfS0tfSy-rOD8PrLgkMSmmpDi1ILEosQRsENTE2NhYAI3dI_o", "post": true}
+{"fn": "build_share_code", "args": [["tab\tseparated"], [":"], ["line1\nline2", "./x/**/*.jsonline1\nline2", ""], "a..b", "tab\tseparated"], "ok": "RC-3ED3507F-eNqLNtRRStTTS1LSUSpJTIopKU4tSCxKLElNUdKJjsYQUsrJzEs1jMkDUUZArpVSbGwsAOMoFeA", "post": true}
+{"fn": "build_share_code", "args": [["a"], {"$undefined": true}, ["日本語のテキスト"], {"$undefined": true}, ".leading"], "ok": "RC-35AE3DFA-eNqLNtRRUtJR0stJTUzJzEtX0omOVkoECjybvvTZnDUvVs173LjucXPb46a1j5t2Pm7uUIqNjQUAF60YGQ", "post": true}
+{"fn": "build_share_code", "args": [[], [], ["./x/**/*.json", "é", "{name} has {count} items"], "﻿bom", {"$undefined": true}], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["hello world", "日本語のテキスト", "İstanbul"], [], ["ünïcödéa😀b😀c", "a😀b😀c", "é"], ".leading", {"$undefined": true}], "ok": "RC-421DC1EF-eNqLNtRR0stJTUzJzEtX0lFS0omOVspIzcnJVyjPL8pJAQod3pN3eH3y4W0ph1cmfpg_oyEJRCQrxepEKz2bvvTZnDUvVs173LjucXPb46a1j5t2Pm7uAOpCV5p5pr24JDEvqTQHKJl6plEpNjYWAHlhOZ4", "post": true}
+{"fn": "build_share_code", "args": [["HELLO./x/**/*.json", "﻿bomhello world", "trailing."], [], [], "😀key_nam", "😀key_name-1"], "ok": "RC-000925E9-eNqLNtRR-jB_RkN2amV8XmKuEgovVddQSSdaKSM1JydfT79CX0tLX0svqzg_D6js_e79Sfm5YCmF8vyinBSgWElRYmZOZl66nlJsLADwtyDj", "post": true}
+{"fn": "build_share_code", "args": [["  padded  ns:key.path", "{name} has {count} items.leading", "emoji 👍🏽 mix"], {"$undefined": true}, ["HELLO", "a.b.c"], "hello world", "é"], "ok": "RC-4AC03396-eNqLNtRRykjNyclXKM8vyklR0lFKPdOopBMdrVSQmJKSmqKgkFdslZ1aqVeQWJIBlPVw9fHxV4rViVaqzkvMTa1VyEgsVqhOzi_NK6lVyCxJzS3Wy0lNTMnMSwcqTtRL0ksGKlZKzc3PylT4MH9i74f5_XsVcjMrlGJjAQmqK6s", "post": true}
+{"fn": "build_share_code", "args": [["Hello World", "trailing.", "src/a/b.ts"], {"$undefined": true}, {"$undefined": true}, "ANBULHELLO WORL", "İstanbulhello world"], "ok": "RC-A3BFD084-eNqLNtRRcvRzCvXxcPXx8VcI9w_yUdJROrKhuCQxL6k0JyM1JydfoTy_KCdFSSdaCYWrVFKUmJmTmZeuB2QXFyXrJ-on6ZUUK8XGAgCwYxxH", "post": true}
+{"fn": "build_share_code", "args": [["line1\nline2", "Hello World"], [], ["﻿bomabc"], "hello", {"$undefined": true}], "ok": "RC-8D9EB900-eNqLNtRRykjNyclX0lFS0omOVsrJzEs1jMkDUUZAsfe79yfl5yYmJSvFQhUqlOcX5aQoxcYCAEJFFEQ", "post": true}
+{"fn": "build_share_code", "args": [["line1\nline2", ""], [], ["key_name-1", "a"], "line1\nline2Hello World", {"$undefined": true}], "ok": "RC-B4F6C027-eNqLNtRRysnMSzWMyQNRRh6pOTn5CuH5RTkpSjpKSjrR0SjSQLHs1Mr4vMTcVF1DpdjYWACoghTX", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, [], "tab\tseparatedabc"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["line1\nline2", ":"], [":ns:key.path", "﻿bom"], ["a", "Hello World"], "ünïcödéhello", "hello"], "ok": "RC-5347FBE3-eNqLNtRROrwn7_D65MPbUg6vzEjNyclX0lGC0tHRSjmZeamGMXkgyggokQjEVnnFVtmplXoFiSUZSrE60UpWQEEPkA6F8PyinBQg7_3u_Un5uUqxsbEABUIjGQ", "post": true}
+{"fn": "build_share_code", "args": [["tab\tseparated"], ["", "{name} has {count} items", "hello world.leading"], {"$undefined": true}, "﻿bom", "src/a/b.ts"], "ok": "RC-7CE5425D-eNqLNtRRer97f1J-rpKOUnFRsn6ifpJeSbGSTrRSSWJSTElxakFiUWJJaopSbCwAaCsP1w", "post": true}
+{"fn": "build_share_code", "args": [[], ["a"], ["trailing.", "straßehello world"], "😀"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["tab\tseparated"], {"$undefined": true}, {"$undefined": true}, "a", "trailing."], "ok": "RC-65FDE88E-eNqLNtRRSlTSUSopSszMycxL11PSiVYqSUyKKSlOLUgsSixJTVGKjQUA5KoMmw", "post": true}
+{"fn": "build_share_code", "args": [["straße", "straße./x/**/*.json", "ab"], ["  padded  ", "é"], ["", "line1\nline2"], "src/a/b.ts", "/a/b."], "ok": "RC-E0DC82A5-eNqLNtRRKi5K1k_UT9IrKVbSUQKzlHSio5WKS4oSD89PBYoBUUFiSkpqilKsDlxcT79CX0tLX0svqzg_D6giJzMv1TAmD0QZAbmpZxqBqpUSk5RiYwEzfx--", "post": true}
+{"fn": "build_share_code", "args": [["ns:key.path"], ["src/a/b.ts", "HELLO"], {"$undefined": true}, "ame-", "key_name-1"], "ok": "RC-F2431933-eNqLNtRRSsxN1VXSUcpOrYzPA7ENlXSio5Xyiq2AInoFiSUZQEkgKi5K1k_UT9IrKVaKjY0FAO4WEU4", "post": true}
+{"fn": "build_share_code", "args": [["{name} has {count} items😀"], ["HELLO", "  padded  a.b.c"], ["hello"], "emoji 👍🏽 mix", {"$undefined": true}], "ok": "RC-F532652B-eNqLNtRRSs3Nz8pU-DB_Yu-H-f17FXIzK5R0lJR0oqOVqvMSc1NrFTISixWqk_NL80pqFTJLUnOLP8yf0QBUk5Gak5MPpD1cfXz8lWJjYwG5mB1b", "post": true}
+{"fn": "build_share_code", "args": [["", "tab\tseparated"], {"$undefined": true}, ["😀", "é", "Hello World"], "hello world", ".leading"], "ok": "RC-3E8E1CC4-eNqLNtRRykjNyclXKM8vyklR0lHSy0lNTMnMS1fSiY5WKklMiikpTi1ILEosSQXJpp5pVIqNjQUA_78S6g", "post": true}
+{"fn": "build_share_code", "args": [[".leadingİstanbul", "ab", "﻿bom"], [":", "trailing.trailing."], ["a😀b😀c"], "HELLO😀", "abc"], "ok": "RC-8323D872-eNqLNtRR8nD18fH_MH9Gg5KOUmJSspJOdLSSXk5qYkpmXnrmmfbiksS8pNIckCRIURKIACpSslKK1YkGagAygaikKDEzB6hBD84ASiu9370_KT9XKTYWALdJJiI", "post": true}
+{"fn": "build_share_code", "args": [["Hello World"], [], ["a😀b😀c"], "src/a/b.tshello", "éa..b"], "ok": "RC-899171F7-eNqLNtRRKi5K1k_UT9IrKc5IzcnJV9JRSj3TmKinl6SkEx2tBBZTKM8vykkByiR-mD-jIQlEJCvFxsYCAK26F00", "post": true}
+{"fn": "build_share_code", "args": [["é", "日本語のテキストİstanbul", "a.b.c"], [":", "é", "hello world"], {"$undefined": true}, "a😀b😀c", {"$undefined": true}], "ok": "RC-EC4C8919-eNqLNtRRSvwwf0ZDEohIVtJRUtKJjlZKPdMIZipZKcXqRCs9m7702Zw1L1bNe9y47nFz2-OmtY-bdj5u7sg8015ckpiXVJoDUQ3SBlKfqJekBzFLKSM1JydfoTy_KCdFKTY2FgCeJy3b", "post": true}
+{"fn": "build_share_code", "args": [["abc.leading", "{name} has {count} items", "src/a/b.ts"], ["{name} has {count} items", "é", "src/a/b.ts"], ["key_name-1"], "ΣΊΣΥΦΟΣ", {"$undefined": true}], "ok": "RC-2424A931-eNqLNtRROrf4XBcQLz237Nz8c4uVdJSUdKKjlRKTkvVyUhNTMvPSgULZqZXxeYm5qbqGQE41iFWrkJFYrFCdnF-aV1KrkFmSmlusFKsTjVsSZK5S6plGsKriomT9RP0kvRKoOBI_NjYWADL4NgY", "post": true}
+{"fn": "build_share_code", "args": [["Hello World./x/**/*.json", "a.b.c", ":"], {"$undefined": true}, [], {"$undefined": true}, "é"], "ok": "RC-A33B8B2E-eNqLNtRRUtJRSj3TqKQTrZSRmpOTr1CeX5SToqdfoa-lpa-ll1WcnwdUkaiXpJcMpK2UYmMBqHwPNQ", "post": true}
+{"fn": "build_share_code", "args": [["HELLO"], ["./x/**/*.json", "abc"], ["a😀b😀c﻿bom"], "a:b:c", "a.b.c"], "ok": "RC-F5B49196-eNqLNtRRSrRKskpWAtJ6SXpAOjpaKSM1JycfJPJh_oyGJBCR_H73_qT8XKCYnn6FvpaWvpZeVnF-nlJsbCwA-wcXbg", "post": true}
+{"fn": "build_share_code", "args": [[], ["ünïcödé"], ["İstanbul"], "é﻿bom", "tab\tseparated"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], ["tab\tseparated", "a..b"], ["key_name-1", "tab\tseparatedünïcödé", "abc"], "src/a/b.ts", "a😀b😀c"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["hello world", "src/a/b.ts", ":"], ["a😀b😀c", "trailing."], ["ésrc/a/b.ts", "src/a/b.ts", "é"], "İstanbul", "a..b"], "ok": "RC-BC0CF30F-eNqLNtRROrKhuCQxL6k0R0lHKVFPL0lJJzpaKSM1JydfoTy_KCcFKJx6prG4KFk_UT9Jr6QYpOzD_BkNSSAiWSlWJ1oJRRKFU1KUmJmTmZeuB1ZnBTFLKTY2FgBUwiom", "post": true}
+{"fn": "build_share_code", "args": [["emoji 👍🏽 mix", "hello world", "a..b"], [], {"$undefined": true}, "", "HELLO"], "ok": "RC-37171CA0-eNqLNtRRUtJR8nD18fFX0olWSs3Nz8pU-DB_Yu-H-f17FXIzK4CyGak5OfkK5flFOSlAXqKeXpJSbCwAPwAT6w", "post": true}
+{"fn": "build_share_code", "args": [[], ["Hello World", "HELLO"], {"$undefined": true}, ".leading", {"$undefined": true}], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["a.b.c", "straße", ".leading"], {"$undefined": true}, ["Hello World"], "a.b.c.leading", "d"], "ok": "RC-3ED0FC17-eNqLNtRRStRL0kvWy0lNTMnMS1fSUUpR0omOhogCeR6pOTn5CuH5RTkpSrE6SsUlRYmH56cCJeA6YmMB5NIWAw", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, [], "a😀b😀c", "a😀b😀c"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], ["İstanbul"], ["ns:key.path"], "\tsepar", "tab\tseparated"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["ΣΊΣΥΦΟΣ", "  padded  "], ["İstanbul"], ["line1\nline2"], {"$undefined": true}, "HELLO"], "ok": "RC-BA2A2AF1-eNqLNtRRUtJR8nD18fFX0omOVjrffG79-ebzrefbzu0_3wSUysnMSzWMyQNRRkDukQ3FJYl5SaU5SrE6SgWJKSmpKUqxsQDVfhti", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, {"$undefined": true}, "line1\nline2", "ab"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["a:b:c", "ab"], ["ab"], ["a:b:ckey_name-1"], "ΣΊΣΥΦΟΣ"], "ok": "RC-7ED88800-eNqLNtRROrf4XBcQLz237Nz8c4uVdJSUdKKjlRKtkqySgRwwnZ1aGZ-XmJuqawgSSVKKhZCxAFXkF1o", "post": true}
+{"fn": "build_share_code", "args": [["abc"], {"$undefined": true}, {"$undefined": true}, "ns:key.path", {"$undefined": true}], "ok": "RC-590B83A2-eNqLNtRRyiu2yk6t1CtILMlQ0lFS0olWSkxKVoqNBQB6owhX", "post": true}
+{"fn": "build_share_code", "args": [[], ["ab", "emoji 👍🏽 mixa😀b😀c", "a"], {"$undefined": true}, "﻿bomline1\nline2"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["a.b.c", "Hello World  padded  ", "hello"], [], [], {"$undefined": true}, "ünïcödé"], "ok": "RC-EBA5B2A2-eNqLNtRRUtJROrwn7_D65MPbUg6vVNKJVkrUS9JLBgpnpObk5CuU5xflpCgoFCSmpKSmwESVYmMBp9AVcQ", "post": true}
+{"fn": "build_share_code", "args": [[":", "a.b.c"], ["hello", "a..b", "HELLO"], ["a.b.c", "İstanbul", "a😀b😀c"], {"$undefined": true}, {"$undefined": true}], "ok": "RC-09E44C2E-eNqLNtRRUgKh6GglKyAjUS9JLxlIZ6Tm5OQrxepEw0WObCguScxLKs0Bq9JLUoqNjQUA9L0RcA", "post": true}
+{"fn": "build_share_code", "args": [["ΣΊΣΥΦΟΣ", "straße", "a😀b😀c"], {"$undefined": true}, [], "line1\nline2"], "ok": "RC-9EEEBD03-eNqLNtRRysnMSzWMyQNRRko6Sko60Urnm8-tP998vvV827n955uAgsUlRYmH56cCWYkf5s9oSAIRyUqxsQBIhBvs", "post": true}
+{"fn": "build_share_code", "args": [["./x/**/*.json"], {"$undefined": true}, {"$undefined": true}, "ab", {"$undefined": true}], "ok": "RC-7D6079D2-eNqLNtRRSkxS0lFS0olW0tOv0NfS0tfSyyrOz1OKjQUAZM8HTg", "post": true}
+{"fn": "build_share_code", "args": [["ΣΊΣΥΦΟΣ"], [], {"$undefined": true}, "Hello World", "l"], "ok": "RC-D1C126F4-eNqLNtRR8kjNyclXCM8vyklR0lHKUdKJVjrffG79-ebzrefbzu0_36QUGwsAKq8RIg", "post": true}
+{"fn": "build_share_code", "args": [["ünïcödéline1\nline2", "abc"], ["tab\tseparated"], {"$undefined": true}, "  padded  ", "ΣΊΣΥΦΟΣabc"], "ok": "RC-F8FBA01C-eNqLNtRRKkhMSUlNUdJROrf4XBcQLz237Nz8c4sTk5KVdKKjlQ7vyTu8PvnwtpTDK3My81INY_JAlBFQPRCVJCbFlBSnFiQWJZYAzYjVUQJpi40FAOLlJO8", "post": true}
+{"fn": "build_share_code", "args": [[], ["ΣΊΣΥΦΟΣ", "a😀b😀c日本語のテキスト"], ["", "ns:key.path", "é"], ".leadingemoji 👍🏽 mix", "HELLO"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["a..b", "emoji 👍🏽 mix"], {"$undefined": true}, ["İstanbul", "key_name-1", ""], "a:b:cns:key.path", "ns:key.path"], "ok": "RC-D4EB9738-eNqLNtRRSrRKskrOK7bKTq3UK0gsyVDSUULhRUcrJerpJQGFj2woLknMSyrNUYrViVZKzc3PylT4MH9i74f5_XsVcjMrgEqA2uLzEnNTdQ2VYmNjAR-YIic", "post": true}
+{"fn": "build_share_code", "args": [[], ["straße", "hello", "ΣΊΣΥΦΟΣ"], {"$undefined": true}, {"$undefined": true}], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], ["src/a/b.ts", "key_name-1", "{name} has {count} items"], ["é"], {"$undefined": true}, "line1\nline2"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["İstanbul", "a..b", "a..b"], {"$undefined": true}, ["a..b", "﻿bom", "ab﻿bom"], "hello world", {"$undefined": true}], "ok": "RC-7C831FDE-eNqLNtRRykjNyclXKM8vyklR0lFS0omOVso8015ckpiXVJoDFEnU00tSitWJhjB0lN7v3p-Un4sskpgEE4uNBQBWuxvJ", "post": true}
+{"fn": "build_share_code", "args": [[".leading", "﻿bomİstanbul"], {"$undefined": true}, [], "{name} has {count} items", "HELLO"], "ok": "RC-4201D182-eNqLNtRRqs5LzE2tVchILFaoTs4vzSupVcgsSc0tVtJR8nD18fFX0olW0stJTUzJzEsHir3fvT8pPzfzTHtxSWJeUmmOUmwsAGE0Gaw", "post": true}
+{"fn": "build_share_code", "args": [["ünïcödé"], [":"], {"$undefined": true}, "ns:key.path", "{name} has {count} items"], "ok": "RC-2C2844A5-eNqLNtRRyiu2yk6t1CtILMlQ0lGqzkvMTa1VyEgsVqhOzi_NK6lVyCxJzS1W0omOVjq8J-_w-uTD21IOrwQqBSIrpdjYWABllBmG", "post": true}
+{"fn": "build_share_code", "args": [["trailing."], ["a:b:c", "line1\nline2"], {"$undefined": true}, "", "abc😀"], "ok": "RC-288B7B7F-eNqLNtRRUtJRSkxK_jB_RoOSTnS0UklRYmZOZl66nhJEyirJKlkpNjYWADBbDXk", "post": true}
+{"fn": "build_share_code", "args": [[], ["HELLO{name} has {count} items"], {"$undefined": true}, "﻿bom", "key_name-1"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["😀"], {"$undefined": true}, {"$undefined": true}, "  padded  ", ".leading"], "ok": "RC-6F67982B-eNqLNtRRKkhMSUlNUdJR0stJTUzJzEtX0olW-jB_RoNSbCwApncK_Q", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, ["日本語のテキスト"], "😀", "straße"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["trailing.", "a:b:c", "straße"], ["  padded  ", "tab\tseparated", "﻿bom"], ["ns:key.path"], "*/*.jso", "./x/**/*.json"], "ok": "RC-32831991-eNqLNtRR0tLX0ssqzlfSUdLTr9DXgnLzlHSio5VKihIzczLz0vWAsnnFVtmplXoFiSUZQF5BYkpKaopSrE60UqJVklUyUAiIShKTYkqKUwsSixJLoLLFQDMOz0-FyL_fvT8pP1cpNjYWAKBBJts", "post": true}
+{"fn": "build_share_code", "args": [["é"], [], ["a..b"], "İstanbul", "trailing."], "ok": "RC-05CB2E46-eNqLNtRROrKhuCQxL6k0R0lHqaQoMTMnMy9dT0knOlop9UwjUCxRTy9JKTY2FgBg8w7g", "post": true}
+{"fn": "build_share_code", "args": [["./x/**/*.json日本語のテキスト", "trailing."], ["a..b", "./x/**/*.json"], {"$undefined": true}, ":", "line1\nline2"], "ok": "RC-7CE7C065-eNqLNtRRslLSUcrJzEs1jMkDUUZKOtHRSnr6FfpaWvpaelnF-XnPpi99NmfNi1XzHjeue9zc9rhp7eOmnY-bO4AagShRTy9JKVYnWqmkKDETaEK6HkQcxQil2NhYAMJPJ74", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, [], "😀", {"$undefined": true}], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["a..b", "line1\nline2"], ["Hello World", "tab\tseparateda..b", "İstanbul"], ["ΣΊΣΥΦΟΣ", "hello world", "tab\tseparated.leading"], "tr", "trailing."], "ok": "RC-9F345FC3-eNqLNtRRKilSAhGJmTmZeel6SjrR0UqJenpJQMFzi891AfHSc8vOzT-3GCjgkZqTk68Qnl-Uk6IUqxOtBNSRahiTB6KMgNIZYOlysDTQyMSkmJLi1ILEosSS1BSwkbGxsQCB7yny", "post": true}
+{"fn": "build_share_code", "args": [[], [], ["İstanbul"], ".leading", "ΣΊΣΥΦΟΣ"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], ["a..b./x/**/*.json", "HELLO"], {"$undefined": true}, ".leading"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["a..b"], {"$undefined": true}, ["line1\nline2é"], ":", "Hello World"], "ok": "RC-F2FAB6A4-eNqLNtRRslLSUfJIzcnJVwjPL8pJUdKJjlZK1NNLAgrnZOalGsbkgSij1DONSrGxsQBu_g--", "post": true}
+{"fn": "build_share_code", "args": [["ab", "{name} has {count} itemsns:key.path", "hello world"], ["./x/**/*.json", "line1\nline2"], ["src/a/b.ts", "HELLO"], "a😀b😀c", "İstanbul"], "ok": "RC-EC637C79-eNqLNtRRSvwwf0ZDEohIVtJROrKhuCQxL6k0R0knOlopMQkoVFyUrJ-on6RXUgzk6OlX6Gtp6WvpZRXn5ynF6kQrVecl5qbWKmQkFitUJ-eX5pXUKmSWpOYW5xVbZadW6hUklmQA9Xm4-vj4A-mczLxUw5g8EGUE1K6UkZqTk69Qnl-Uk6IUGwsAiQkxwQ", "post": true}
+{"fn": "build_share_code", "args": [["abca..b", "HELLO"], [], {"$undefined": true}, {"$undefined": true}, "hello world"], "ok": "RC-3D37B0C9-eNqLNtRRUtJRykjNyclXKM8vyklR0olWSkxKTtTTS4JJKMXGAgDvkAwX", "post": true}
+{"fn": "build_share_code", "args": [["a..b"], {"$undefined": true}, {"$undefined": true}, "{name} has {count} items", "AME} "], "ok": "RC-03E28AFD-eNqLNtRRqs5LzE2tVchILFaoTs4vzSupVcgsSc0tVtJRcvR1rVXSiVZK1NNLUoqNBQBuoA7Z", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, ["日本語のテキスト"], "日本語のテキスト", "straße日本語のテキスト"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, [], "src/a/b.tssrc/a/b.ts", "key_name-1"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["ünïcödé"], ["src/a/b.ts"], [], "src/a/b.ts", "key_name-1"], "ok": "RC-1C0C99B9-eNqLNtRRKi5K1k_UT9IrKVbSUcpOrYzPS8xN1TVU0omOVjq8J-_w-uTD21IOrwRKKqEojo2NBQC0MhY4", "post": true}
+{"fn": "build_share_code", "args": [[], ["ab.leading", "a..b"], ["line1\nline2", "{name} has {count} itemsé", "﻿bomé"], "a:b:c", "ΣΊΣΥΦΟΣ"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], ["{name} has {count} items:", "é"], [], {"$undefined": true}, "abc"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["ünïcödé", ".leading", "trailing."], ["Hello World", "line1\nline2"], ["ünïcödé"], "B", "a:b:c"], "ok": "RC-ACBB7884-eNqLNtRRclLSUUq0SrJKVtKJjlY6vCfv8Prkw9tSDq8EiqPyPFJzcvIVwvOLclKUYnWilfRyUhNTMvPSgVJAlJOZl2oYkweijIDSSiVFiZlATrqeUmwsABPyJhc", "post": true}
+{"fn": "build_share_code", "args": [[], ["hello", "trailing.", "İstanbul"], ["﻿bom"], "aünïcödé"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["a.b.c"], ["a.b.c"], [], "ünïcödé", "ns:key.path"], "ok": "RC-D33FF866-eNqLNtRROrwn7_D65MPbUg6vVNJRyiu2yk6t1CtILMlQ0omOVkrUS9JLBooDEYQZGxsLAEx4Etg", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, ["ns:key.path", "line1\nline2"], "İstanbul日本語のテキスト", {"$undefined": true}], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["ünïcödéab", "ünïcödéhello"], ["HELLO"], ["a.b.c"], "İstanbul", "key_name-1"], "ok": "RC-87C5594B-eNqLNtRROrKhuCQxL6k0R0lHKTu1Mj4vMTdV11BJJzpa6fCevMPrkw9vSzm8MjEJKJ2ol6SXDKQ9XH18_JVidZAVZKTm5OQrxcYCADtRIPE", "post": true}
+{"fn": "build_share_code", "args": [[], [], [], "😀", "😀"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["é", "  padded  "], {"$undefined": true}, ["straße", ":", ""], "﻿bom"], "ok": "RC-B84C711E-eNqLNtRRer97f1J-rpKOkpJOdLRS6plGILO4pCjx8PxUpVidaKWCxJSU1BSgoJVSbGwsAMqcESg", "post": true}
+{"fn": "build_share_code", "args": [["a😀b😀c"], [], ["tab\tseparated", "line1\nline2"], "ΣΊΣΥΦΟΣ", "a"], "ok": "RC-A03BF177-eNqLNtRROrf4XBcQLz237Nz8c4uVdJQSlXSio5USP8yf0ZAEIpKBYiWJSTElxakFiUWJJakpSrGxsQBb4Rqu", "post": true}
+{"fn": "build_share_code", "args": [[], ["abc"], ["éΣΊΣΥΦΟΣ", "İstanbul"], "Hello World", "İstanbul"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["İstanbul"], ["{name} has {count} items", "emoji 👍🏽 mix", "abc"], ["line1\nline2", "😀a..b"], {"$undefined": true}, "HELLOline1\nline2"], "ok": "RC-842C77AB-eNqLNtRRUtJR8nD18fHPycxLNYzJA1FGSjrR0UqZZ9qLSxLzkkpzgEpQZZWq8xJzU2sVMhKLFaqT80vzSmoVMktSc4uVYmNjAakvHSU", "post": true}
+{"fn": "build_share_code", "args": [["a.b.c"], [], [], "hellohello", "O"], "ok": "RC-A6ADB583-eNqLNtRRykjNyckHE0o6Sv5KOtFKiXpJeslKsbEAj0EI6w", "post": true}
+{"fn": "build_share_code", "args": [["trailing."], [], ["src/a/b.ts", "tab\tseparated"], "é", {"$undefined": true}], "ok": "RC-A51749F0-eNqLNtRRSj3TqKSjpKQTHa1UUpSYmZOZl64HFCguStZP1E_SKylWio2NBQAIqgzS", "post": true}
+{"fn": "build_share_code", "args": [[], [], [], ":", "a:b:c"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["a:b:c", "tab\tseparated"], ["abc", "﻿bom", "a😀b😀c"], ["{name} has {count} itemsab", "  padded  "], "éhello", "./x/**/*.json"], "ok": "RC-6A317111-eNodyUEKwjAQBdCrhFmG0OC2V4lZ_EkGqjRJMSMIpQvP5cILeBevYHD34IWTI_k8F1nXRo4m__DWejtde6vkQiDMPKcxe0WRwyzoZk_tXvUwF5XSwSPBiaILpOCzdtlwg0oesSHnP76vN7dCMcYfR6omtQ", "post": true}
+{"fn": "build_share_code", "args": [["ns:key.path", "日本語のテキスト", "HELLO"], [".leading😀"], {"$undefined": true}, "HELLO"], "ok": "RC-EFF696FF-eNqLNtRR8nD18fFX0lFS0omOVsortspOrdQrSCzJAAsp6eWkJqZk5qV_mD-jQSlWR-nZ9KXP5qx5sWre48Z1j5vbHjetfdy083FzB1BpRmpOTr5SbCwAIN8jdg", "post": true}
+{"fn": "build_share_code", "args": [[], ["😀", "a😀b😀c", "a..b"], ["hello world", "line1\nline2abc"], "😀", "😀"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["trailing.", "a.b.c"], [], [], "İstanbul", "Hello World"], "ok": "RC-415D0B03-eNqLNtRROrKhuCQxL6k0R0lHySM1JydfITy_KCdFSSdaqaQoMTMnMy9dDyiVqJekl6wUGwsA0F0Q9Q", "post": true}
+{"fn": "build_share_code", "args": [["HELLO", "a:b:c", "straße"], {"$undefined": true}, {"$undefined": true}, "ng", ".leading"], "ok": "RC-465FCFA9-eNqLNtRRyktX0lHSy0lNTMkEMaOVMlJzcvKBYolWSVbJQLq4pCjx8PxUpdhYAEyWDtg", "post": true}
+{"fn": "build_share_code", "args": [["./x/**/*.json"], [], ["😀", "Hello World", "straße"], "key_name-1", "😀src/a/b.ts"], "ok": "RC-770BE961-eNqLNtRRyk6tjM9LzE3VNVTSUfowf0ZDcVGyfqJ-kl5JsZJOdLSSnn6FvpaWvpZeVnF-HlSJUmxsLABg6hQm", "post": true}
+{"fn": "build_share_code", "args": [["a😀b😀c"], ["a.b.c"], [], "{name} has {count} items", "ount}"], "ok": "RC-ECF11A04-eNqLNtRRqs5LzE2tVchILFaoTs4vzSupVcgsSc0tVtJRAvOUdKKjlRI_zJ_RkAQikoHiQJSol6SXrBQbGwsAPy8YOw", "post": true}
+{"fn": "build_share_code", "args": [["{name} has {count} items", "hello world"], ["src/a/b.ts", "﻿bom", "é"], [], "src/a/b.ts", "tab\tseparated"], "ok": "RC-DCFEC37C-eNqLNtRRKi5K1k_UT9IrKVbSUSpJTIopKU4tSCxKLElNUdKJjlaqzkvMTa1VyEgsVqhOzi_NK6lVyCxJzQWpVkLRHasTrZSRmpOTr1CeX5STApF_v3t_Un6uUmxsLACxzCTJ", "post": true}
+{"fn": "build_share_code", "args": [["src/a/b.ts"], [], {"$undefined": true}, "x", "emoji 👍🏽 mix"], "ok": "RC-C5460F57-eNqLNtRRqlDSUUrNzc_KVPgwf2Lvh_n9exVyM4GC0UrFRcn6ifpJeiXFSrGxAGNYEBI", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, {"$undefined": true}, "日本語のテキスト", "ΣΊΣΥΦΟΣ"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], [], ["key_name-1"], {"$undefined": true}, {"$undefined": true}], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["{name} has {count} items", "ΣΊΣΥΦΟΣ"], {"$undefined": true}, {"$undefined": true}, "b", "a:b:c"], "ok": "RC-5F4A0D95-eNqLNtRRSlLSUUq0SrJKVtKJVqrOS8xNrVXISCxWqE7OL80rqVXILEnNLQaqOd98bv355vOt59vO7T_fpBQbCwB6oxh-", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, ["日本語のテキスト  padded  ", "trailing.", "a.b.c"], {"$undefined": true}, "trailing."], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["trailing."], ["src/a/b.ts", "src/a/b.ts"], []], "ok": "RC-192DD7C1-eNqLNtRRUgKh6GilkqLEzJzMvHQ9sIBScVGyfqJ-kl5JsVJsbCwA41kLkA", "post": true}
+{"fn": "build_share_code", "args": [["﻿bom", "ünïcödé", "a"], {"$undefined": true}, {"$undefined": true}, "AB", "ab"], "ok": "RC-7027AC6D-eNqLNtRRcnRS0lFKTFLSiVZ6v3t_Un4ukHt4T97h9cmHt6UcXgmSVIqNBQA7dxAr", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, {"$undefined": true}, "{name} has {count} items", ":"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, {"$undefined": true}, "a", "é.leading"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["hello world", "😀ΣΊΣΥΦΟΣ"], ["a:b:cé", ".leading"], ["abc"], "ΣΊΣΥΦΟΣ", "a.b.c"], "ok": "RC-93442F5B-eNqLNtRROrf4XBcQLz237Nz8c4uVdJQS9ZL0kpV0oqOVMlJzcvIVyvOLclJA4knJINIqySo59UyjUqxOtNKH-TMazjefW3---Xzr-bZz-883AVUAkV5OamJKZl66UmxsLAB_Sioy", "post": true}
+{"fn": "build_share_code", "args": [["", "ΣΊΣΥΦΟΣ", "hello"], ["a..b", "src/a/b.ts", "é"], ["HELLO", "tab\tseparated", "  padded  "], "{name} has {count} itemskey_name-1", {"$undefined": true}], "ok": "RC-F88ABF24-eNodycsNgzAMANBVIp8DiHnSCBliiar8hN1DhTi0CNbpCF2gwisRuL7ncgtThy3NpkY2U9U_O5nNXajlB72Ks5IcLIB1DnTZv7roqtv-009UwfImTAOOKBQi8FhlmJWpMHjroKam6SMPGML19H-D9_4Auggsvw", "post": true}
+{"fn": "build_share_code", "args": [["a"], {"$undefined": true}, [], "a.b.c", ":"], "ok": "RC-84C40714-eNqLNtRRStRL0ktW0lGyUtKJVkpUio0FADaNBQ8", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, ["😀", "😀😀"], ".leading", "eading"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["./x/**/*.json", "ns:key.path", ".leading"], ["emoji 👍🏽 mixsrc/a/b.ts"], [], {"$undefined": true}], "ok": "RC-1A073927-eNqLNtRRUgKh6GglPf0KfS0tfS29rOL8PLCgUmpuflamwof5E3s_zO_fq5CbWVFclKyfqJ-kV1KsFKujlFdslZ1aqVeQWJIBVK2Xk5qYkpmXrhQbCwCyRBzs", "post": true}
+{"fn": "build_share_code", "args": [["tab\tseparatedhello", "ab", "{name} has {count} items"], {"$undefined": true}, {"$undefined": true}, "  padded  ", "straße"], "ok": "RC-42ECEC9E-eNoNyrsNwCAMBcBVkGuazEMoHsESkfgJOxVilgyTxUJz1bnDUkeMHMmS6MD3MllHinCqcMeAckycc9sBYTMrCi-TIGZe7am6zK1chLz_ATaSG8Q", "post": true}
+{"fn": "build_share_code", "args": [["a.b.c"], ["ünïcödé", "./x/**/*.json", ":"], ["hello world"], "", "ΣΊΣΥΦΟΣ"], "ok": "RC-7E998AF9-eNqLNtRRUtJROrf4XBcQLz237Nz8c4uVdKKjlRL1kvSSgVIZqTk5-Qrl-UU5KUDe4T15h9cnH96WcnilUmxsLABnQxty", "post": true}
+{"fn": "build_share_code", "args": [["emoji 👍🏽 mix"], [], ["a..bhello", "straße", "hello world"], {"$undefined": true}, "﻿bom"], "ok": "RC-A1A8D45F-eNqLNtRRUtJRer97f1J-rpJOdLRSam5-VqbCh_kTez_M79-rkJtZAZRP1NNLykjNyclXio2NBQAUbRQe", "post": true}
+{"fn": "build_share_code", "args": [[""], ["ünïcödé", "a😀b😀c"], ["日本語のテキスト", "straßeHello World", "straße"], "tab\tseparated", {"$undefined": true}], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["ns:key.path"], ["tab\tseparated"], [""], "key_name-1", ".leading"], "ok": "RC-6DEA0512-eNqLNtRRyk6tjM9LzE3VNVTSUdLLSU1MycxLV9KJjlbKK7YCSuoVJJZkAKWAqCQxKaakOLUgsSixJDVFKTY2FgCkUBUy", "post": true}
+{"fn": "build_share_code", "args": [["abtrailing."], {"$undefined": true}, [], "straße", "ns:key.path"], "ok": "RC-13E7584B-eNqLNtRRKi4pSjw8P1VJRymv2Co7tVKvILEkQ0knWikxCSiTmZOZl66nFBsLAEr8Dv0", "post": true}
+{"fn": "build_share_code", "args": [["{name} has {count} items", "ünïcödé"], [".leading", "﻿bom"], {"$undefined": true}, {"$undefined": true}, "ns:key.pathkey_name-1"], "ok": "RC-E0D8A9C2-eNqLNtRRUtJRyiu2yk6t1CtILMkA0vF5ibmpuoZKOtHRStUgdq1CRmKxQnVyfmleSa1CZklqbrESWJ9eTmpiSmZeulKsTrTS4T15h9cnH96WcnglRPb97v1J-blKsbGxACalJaQ", "post": true}
+{"fn": "build_share_code", "args": [["key_name-1", "HELLO", "  padded  "], ["{name} has {count} items", "日本語のテキスト", "😀"], ["line1\nline2line1\nline2", "  padded  ", "a.b.c"], "﻿bom", "a"], "ok": "RC-CB071F4B-eNqLNtRRer97f1J-rpKOUqKSTnS0UnZqZXxeYm6qriFQKCczL9UwJg9EGSGzgVLVIEW1ChmJxQrVyfmleSW1CpklqbnFSrE60UoZqTk5-UBFBYkpKakpQMaz6UufzVnzYtW8x43rHje3PW5a-7hp5-PmDrBquKpEvSS9ZCD9Yf6MBqXY2FgAeng-WA", "post": true}
+{"fn": "build_share_code", "args": [["  padded    padded  ", "{name} has {count} items"], [":a..b", "  padded  trailing.", "{name} has {count} items"], {"$undefined": true}, "﻿bom", "key_name-1"], "ok": "RC-973D47B2-eNqLNtRRer97f1J-rpKOUnZqZXxeYm6qrqGSTnS0UkFiSkpqigIQQFhAFUBklainl6QUqxOtVA1SW6uQkVisUJ2cX5pXUquQWZKaWwxRB9NdUpSYmZOZl66nFBsbCwD2FSQf", "post": true}
+{"fn": "build_share_code", "args": [["helloab", "a:b:c"], [], ["src/a/b.ts", "trailing."], "é", "a.b.cabc"], "ok": "RC-FFDABC32-eNqLNtRRSj3TqKSjlKiXpJecmJSspBMdrZSRmpOTn5gEFC4uStZP1E_SKylWitWJVkq0SrICKlEqKUrMzMnMS9dTio2NBQDpoxWD", "post": true}
+{"fn": "build_share_code", "args": [["日本語のテキストemoji 👍🏽 mix", "hello worldhello"], {"$undefined": true}, ["  padded  ", "hello world"], {"$undefined": true}], "ok": "RC-1B98A073-eNqLNtRRUgKh6GilZ9OXPpuz5sWqeY8b1z1ubnvctPZx087HzR2puflZmQof5k_s_TC_f69CbmYFUEdBYkpKaopSrE60UkZqTk6-Qnl-UU4KmAmURRJSio2NBQCaryym", "post": true}
+{"fn": "build_share_code", "args": [[], ["abc", "  padded  ", "  padded  "], {"$undefined": true}, "emoji 👍🏽 mix", "hello world"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["src/a/b.ts", "HELLO"], ["a..bline1\nline2", "", "straße"], [], "a😀b😀cHello World", "a"], "ok": "RC-3F2584B9-eNqLNtRRSvwwf0ZDEohI9kjNyclXCM8vyklRAkoo6URHKxUXJesn6ifplRQDhUCienpJOZl5qYYxeSDKSClWRykDpE8pNhYAhv4bGQ", "post": true}
+{"fn": "build_share_code", "args": [["line1\nline2"], {"$undefined": true}, ["  padded  ", "key_name-1"], ".leading"], "ok": "RC-F443C2ED-eNqLNtRR0stJTUzJzEtX0lFS0omOVsrJzEs1jMkDUUZAsYLElJTUFKXY2FgANecN-w", "post": true}
+{"fn": "build_share_code", "args": [["straßea", "key_name-1"], ["ab"], [], {"$undefined": true}, {"$undefined": true}], "ok": "RC-6FEF6C16-eNqLNtRRUgKh6Gil4pKixMPzUxPBfKXEJKVYHaXs1Mr4vMTcVF1DpdhYACOBDUY", "post": true}
+{"fn": "build_share_code", "args": [["ΣΊΣΥΦΟΣ"], ["{name} has {count} items", "😀"], ["ΣΊΣΥΦΟΣ"]], "ok": "RC-FF80EB99-eNqLNtRRUgKh6Gil883n1p9vPt96vu3c_vNNQNFzi891AfHSc8vOzT-3GChQnZeYm1qrkJFYrFCdnF-aV1KrkFmSmlusFBsbCwABBSGp", "post": true}
+{"fn": "build_share_code", "args": [[], ["ΣΊΣΥΦΟΣ", "ab"], ["hello world", "a:b:c"], {"$undefined": true}, "😀"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["😀", ":"], ["emoji 👍🏽 mix", "a..b{name} has {count} items", "ns:key.path"], {"$undefined": true}, "a{name} has {count} items", "abc"], "ok": "RC-7BA6D58A-eNqLNtRRSqzOS8xNrVXISCxWqE7OL80rqVXILEnNLVYCyiUlK-lERyt9mD-jAcgFotTc_KxMhQ_zJ_Z-mN-_VyE3s0IpVidayQoim6inl4TTuNjYWADbRSgz", "post": true}
+{"fn": "build_share_code", "args": [[], ["emoji 👍🏽 mix"], [], "a", "ünïcödé"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["HELLO日本語のテキスト"], {"$undefined": true}, ["HELLO"], "a", "a"], "ok": "RC-DBD3AFA4-eNqLNtRRSlQC4-hopYzUnJz8Z9OXPpuz5sWqeY8b1z1ubnvctPZx087HzR1AVR6uPj7-SrGxsQCaFRkA", "post": true}
+{"fn": "build_share_code", "args": [["abc", "abc", "İstanbul"], ["😀", "straßesrc/a/b.ts"], ["İstanbul", "src/a/b.ts", "﻿bom"], ".leading  padded  ", "ünïcödé"], "ok": "RC-8C6A0EF4-eNqLNtRR0stJTUzJzEtXUChITElJTVHSUTq8J-_w-uTD21IOr1TSiY5WSkxKBooe2VBckpiXVJoDZH-YP6NBKVYHJlVclKyfqJ-kV1IM4pQUJR6en4okBlKYeaYdof397v1J-blKsbGxAG3UMRI", "post": true}
+{"fn": "build_share_code", "args": [[], ["ΣΊΣΥΦΟΣ", "İstanbul", "abchello world"], ["key_name-1", "a..b"], "日本語のテキスト", ""], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], ["straße"], ["ns:key.path"], "日本語", "日本語のテキスト"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["emoji 👍🏽 mixab", ":", "日本語のテキスト😀"], [], ["Hello World", "a.b.cHELLO", ":"], "HELLO", "hello worlda..b"], "ok": "RC-C12DD1B2-eNqLNtRR8nD18fFX0lHKSM3JyVcozy_KSUnU00tS0omOVkrNzc_KVPgwf2Lvh_n9exVyMysSgRJKHmCl4SClSrE60UpWQLFEvSS9ZIhZIKFn05c-m7Pmxap5jxvXPW5ue9y09nHTzsfNHR_mz2gAqrZSio2NBQBb3zLv", "post": true}
+{"fn": "build_share_code", "args": [["ΣΊΣΥΦΟΣa..b", ".leadingabc", "src/a/b.ts😀"], ["İstanbul"], {"$undefined": true}, "  padded  ", "a..b"], "ok": "RC-0D5BE1C5-eNqLNtRRKkhMSUlNUdJRStTTS1LSiY5WOt98bv355vOt59vO7T_fDBFWAqIjG4pLEvOSSnOUYnWU9HJSE1My89ITk5KBUsVFyfqJ-kl6JcUf5s9oUIqNBQARaCJt", "post": true}
+{"fn": "build_share_code", "args": [["😀"], [], {"$undefined": true}, "{name} has {count} items", "hello world"], "ok": "RC-0BC68348-eNqLNtRRqs5LzE2tVchILFaoTs4vzSupVcgsSc0tVtJRykjNyclXKM8vyklR0olW-jB_RoNSbCwA-6ATbQ", "post": true}
+{"fn": "build_share_code", "args": [[], [], [".leading"], {"$undefined": true}, "a..b﻿bom"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["line1\nline2", "trailing."], ["ns:key.path", "a..b"], {"$undefined": true}, {"$undefined": true}, "key_name-1"], "ok": "RC-0FCF35DF-eNqLNtRRUtJRyk6tjM9LzE3VNVTSiY5WysnMSzWMyQNRRkpgBXnFVkA1egWJJRlKsTrRSiVFiZlA6XQ9iHSinl6SUmxsLAC0Ixec", "post": true}
+{"fn": "build_share_code", "args": [["  padded  "], {"$undefined": true}, ["a.b.c", "a..b"], "O", "hello"], "ok": "RC-92E155D9-eNqLNtRR8lfSUcpIzcnJV9KJjlYqSExJSU0BCiXqJeklK8XGxgIAudYKYQ", "post": true}
+{"fn": "build_share_code", "args": [["{name} has {count} itemsa:b:c", "﻿bom"], {"$undefined": true}, {"$undefined": true}, "Hello World", "tab\tseparated"], "ok": "RC-4B19490D-eNqLNtRR8kjNyclXCM8vyklR0lEqSUyKKSlOLUgsSixJBQpEK1XnJeam1ipkJBYrVCfnl-aV1CpklqTmFidaJVklA3W8370_KT9XKTYWABGsG_c", "post": true}
+{"fn": "build_share_code", "args": [[], ["﻿bom"], ["a.b.c", "hello worldkey_name-1"], "hello", "L"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], ["key_name-1", "ΣΊΣΥΦΟΣ", "a..b"], {"$undefined": true}, "{name} has {count} itemsemoji 👍🏽 mix", {"$undefined": true}], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["ünïcödé", "emoji 👍🏽 mix", "ab"], ["a", "  padded  ", "ΣΊΣΥΦΟΣ"], {"$undefined": true}, {"$undefined": true}, {"$undefined": true}], "ok": "RC-C0FBFE00-eNqLNtRRUgKh6Gilw3vyDq9PPrwt5fBKsJBSolKsTrRSam5-VqbCh_kTez_M79-rkJtZAZEtSExJSU0BK0lMggidW3yuC4iXnlt2bv65xUqxsbEAviImVA", "post": true}
+{"fn": "build_share_code", "args": [[], ["emoji 👍🏽 mix"], ["a:b:c"], "ns:key.pathtab\tseparated", "tab\tseparate"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["src/a/b.ts", ":ns:key.path"], ["straßehello world", "a..b"], {"$undefined": true}, "./x/**/*.json./x/**/*.json", "tab\tseparated"], "ok": "RC-253A7D0C-eNpVijEKgDAMAL8iGUtJcPUrtUOqAdFipQmor_ExfkzBSbjluAutB6SDnCOHs5b1J-DBOPWmsnFlkxF8CKB1IKaEpm9_Uat8XzJJzqXZS80jRB-gW7Vb5MSNbfpGRkwQY3wANLokdw", "post": true}
+{"fn": "build_share_code", "args": [["src/a/b.tsa.b.c"], {"$undefined": true}, [":", "a:b:c", "hello world"], {"$undefined": true}, ":"], "ok": "RC-D30F4BAD-eNqLNtRRUtJRslLSiY5WKi5K1k_UT9IrKU7US9JLBovHxsYCAKgLCY4", "post": true}
+{"fn": "build_share_code", "args": [["b", "a", "B", "é", "10", "9", "a"], {"$undefined": true}, ["a.b.c", "abc"], {"$undefined": true}, "hello"], "ok": "RC-9C0377B9-eNqLNtRRUtJRykjNyclX0omOVkoC8hL1kvSSlWJ1opUSQbwkEBsscXglkDA0ABKWIAml2FgAF3AQKg", "post": true}
+{"fn": "build_share_code", "args": [[], [], ["a.b.c", "abc"], {"$undefined": true}, "hello"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], ["b", "a", "B", "é", "10", "9", "a"], ["a.b.c", "abc"], {"$undefined": true}, "hello"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, {"$undefined": true}, {"$undefined": true}, "hello"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, [], {"$undefined": true}, "hello"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, ["b", "a", "B", "é", "10", "9", "a"], {"$undefined": true}, "hello"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, ["a.b.c", "abc"], "héllo wörld", "hello"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, ["a.b.c", "abc"], "👍🏽 thumbs", "hello"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, ["a.b.c", "abc"], "日本語", "hello"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, ["a.b.c", "abc"], "", "hello"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, ["a.b.c", "abc"], "é", "hello"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, ["a.b.c", "abc"], "İstanbul", "hello"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, ["a.b.c", "abc"], "straße", "hello"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, ["a.b.c", "abc"], "ılık ırmak", "hello"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, ["a.b.c", "abc"], "👨‍👩‍👧 family", "hello"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, ["a.b.c", "abc"], "a b", "hello"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, ["a.b.c", "abc"], "ΣΊΣΥΦΟΣ", "hello"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, ["a.b.c", "abc"], "a😀b", "hello"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, ["a.b.c", "abc"], "﻿bom", "hello"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, ["a.b.c", "abc"], "a²b x½ y①", "hello"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, ["a.b.c", "abc"], "aⅠb Ⅻ", "hello"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, ["a.b.c", "abc"], "a𐐀b 𝐀bc", "hello"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, ["a.b.c", "abc"], "कि ٣٤", "hello"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, ["a.b.c", "abc"], {"$undefined": true}, {"$undefined": true}], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, ["a.b.c", "abc"], {"$undefined": true}, "héllo wörld"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, ["a.b.c", "abc"], {"$undefined": true}, "👍🏽 thumbs"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, ["a.b.c", "abc"], {"$undefined": true}, "日本語"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, ["a.b.c", "abc"], {"$undefined": true}, ""], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, ["a.b.c", "abc"], {"$undefined": true}, "é"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, ["a.b.c", "abc"], {"$undefined": true}, "İstanbul"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, ["a.b.c", "abc"], {"$undefined": true}, "straße"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, ["a.b.c", "abc"], {"$undefined": true}, "ılık ırmak"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, ["a.b.c", "abc"], {"$undefined": true}, "👨‍👩‍👧 family"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, ["a.b.c", "abc"], {"$undefined": true}, "a b"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, ["a.b.c", "abc"], {"$undefined": true}, "ΣΊΣΥΦΟΣ"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, ["a.b.c", "abc"], {"$undefined": true}, "a😀b"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, ["a.b.c", "abc"], {"$undefined": true}, "﻿bom"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, ["a.b.c", "abc"], {"$undefined": true}, "a²b x½ y①"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, ["a.b.c", "abc"], {"$undefined": true}, "aⅠb Ⅻ"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, ["a.b.c", "abc"], {"$undefined": true}, "a𐐀b 𝐀bc"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [[], {"$undefined": true}, ["a.b.c", "abc"], {"$undefined": true}, "कि ٣٤"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "parse_share_code", "args": ["HELLOtrailing."], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["ΣΊΣΥΦΟΣ"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["😀"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["é"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["./x/**/*.jsonİstanbul"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["a"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["a😀b😀c"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["src/a/b.ts"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["line1\nline2"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["HELLO"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["  padded  "], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["ab"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["日本語のテキスト"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["İstanbul"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["a:b:c"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["hello world"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["hello"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["a.b.c"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["a..bİstanbul"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["Hello World"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["emoji 👍🏽 mix"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["./x/**/*.json"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["helloabc"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["ns:key.path"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": [":"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["tab\tseparated"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": [".leadinga"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["key_name-1"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["abc"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["éΣΊΣΥΦΟΣ"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["a..b"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["trailing."], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["﻿bomhello"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["src/a/b.tsİstanbul"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["line1\nline2straße"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["﻿bom"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["a😀b😀ca.b.c"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["hello worlda😀b😀c"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["a😀b😀cé"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["straße"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["ahello"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["emoji 👍🏽 mixa:b:c"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": [""], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["ΣΊΣΥΦΟΣkey_name-1"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["  padded  a"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["HELLOİstanbul"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": [".leading"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["abcİstanbul"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["a..bab"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["ünïcödétab\tseparated"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["{name} has {count} items"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["aünïcödé"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["Hello Worldhello"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["{name} has {count} itemsemoji 👍🏽 mix"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["ünïcödé./x/**/*.json"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["ünïcödé"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["{name} has {count} itemssrc/a/b.ts"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["key_name-1abc"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["İstanbulhello"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["Hello Worldabc"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["  padded  日本語のテキスト"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["key_name-1ΣΊΣΥΦΟΣ"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["ΣΊΣΥΦΟΣemoji 👍🏽 mix"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["src/a/b.tshello world"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["a:b:ca.b.c"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["./x/**/*.jsonns:key.path"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["a..bstraße"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["hello world:"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["./x/**/*.jsonHELLO"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["straßens:key.path"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["abcHello World"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["abtab\tseparated"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["ns:key.path日本語のテキスト"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["./x/**/*.jsona😀b😀c"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["{name} has {count} itemsns:key.path"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": [".leadinga.b.c"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["a😀b😀chello world"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["ünïcödéİstanbul"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["./x/**/*.jsonstraße"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["a{name} has {count} items"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["abcline1\nline2"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["﻿boma"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["tab\tseparateda"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["😀a😀b😀c"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["aİstanbul"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["日本語のテキストhello"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["﻿bomtab\tseparated"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["日本語のテキストsrc/a/b.ts"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["emoji 👍🏽 mixab"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["trailing.ab"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["line1\nline2a.b.c"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["a..ba😀b😀c"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["  padded  straße"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": [":İstanbul"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["./x/**/*.json:"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["  padded  😀"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["key_name-1a..b"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["a😀b😀cns:key.path"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["ns:key.patha😀b😀c"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["tab\tseparatedabc"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["a日本語のテキスト"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["line1\nline2abc"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["abstraße"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["straßestraße"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["trailing.HELLO"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["hello worlda:b:c"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["hello worldé"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["src/a/b.tsstraße"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["./x/**/*.jsona"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["éstraße"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["trailing.straße"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["::"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": [":HELLO"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": [".leadinga😀b😀c"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["a:b:chello"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["{name} has {count} itemsab"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["ns:key.path.leading"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["ünïcödéHello World"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["a:b:cünïcödé"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["a.b.cabc"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["a..b:"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["﻿boma😀b😀c"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["line1\nline2日本語のテキスト"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["éhello"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["HELLOtab\tseparated"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["key_name-1a:b:c"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["ünïcödéab"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["trailing.ünïcödé"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": [".leadingünïcödé"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["a.b.cΣΊΣΥΦΟΣ"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["src/a/b.ts.leading"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["abc  padded  "], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["日本語のテキストline1\nline2"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["Hello WorldΣΊΣΥΦΟΣ"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": [":a"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["{name} has {count} itemsünïcödé"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["a:b:c./x/**/*.json"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": [":ab"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["😀HELLO"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["a:b:ca..b"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["a:b:cab"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["ns:key.pathHELLO"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["abcHELLO"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["aline1\nline2"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["astraße"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["HELLOsrc/a/b.ts"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["😀hello world"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": [".leadingé"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["日本語のテキストΣΊΣΥΦΟΣ"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["aba..b"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["İstanbul{name} has {count} items"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": [":tab\tseparated"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["emoji 👍🏽 mix  padded  "], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["a.b.cns:key.path"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["  padded  a.b.c"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["./x/**/*.jsonHello World"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["trailing.a..b"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["ab﻿bom"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": [".leadinghello"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["😀emoji 👍🏽 mix"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["trailing.a😀b😀c"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["trailing.:"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["./x/**/*.jsonhello"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["a😀b😀cstraße"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["abcabc"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["hello world.leading"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["a:b:ctrailing."], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["emoji 👍🏽 mixa😀b😀c"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["😀Hello World"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["a😀b😀c﻿bom"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["ünïcödé:"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["﻿bomemoji 👍🏽 mix"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["src/a/b.tsa..b"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["key_name-1﻿bom"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["aab"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["  padded  HELLO"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["ünïcödéabc"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["  padded  é"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["ΣΊΣΥΦΟΣΣΊΣΥΦΟΣ"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["ab😀"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["ΣΊΣΥΦΟΣtrailing."], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["trailing.é"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["./x/**/*.jsonkey_name-1"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["éé"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["a..b  padded  "], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["﻿bomhello world"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": [".leadingab"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": [".leadinga..b"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["abns:key.path"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": [":./x/**/*.json"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["straßea.b.c"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["emoji 👍🏽 mixtab\tseparated"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["ünïcödé.leading"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["日本語のテキスト﻿bom"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": [".leadingstraße"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["a😀b😀cİstanbul"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["line1\nline2line1\nline2"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["abemoji 👍🏽 mix"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["src/a/b.ts﻿bom"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["src/a/b.tsabc"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["héllo wörld"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["👍🏽 thumbs"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["日本語"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["ılık ırmak"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["👨‍👩‍👧 family"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["a b"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["a😀b"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["a²b x½ y①"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["aⅠb Ⅻ"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["a𐐀b 𝐀bc"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["कि ٣٤"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "describe_share_code", "args": ["ΣΊΣΥΦΟΣ"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["tab\tseparatedemoji 👍🏽 mix"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["ns:key.path"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["./x/**/*.jsonhello world"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["straße"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": [""], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["{name} has {count} itemsHELLO"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["{name} has {count} items"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["a.b.c"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["a😀b😀c"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["hello"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["İstanbul"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["😀"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["﻿bom"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": [":"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["emoji 👍🏽 mix"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["trailing."], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["key_name-1"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["./x/**/*.jsona😀b😀c"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["emoji 👍🏽 mix😀"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["  padded  "], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["HELLO"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["hello﻿bom"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["日本語のテキストé"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["é"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["İstanbulstraße"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["key_name-1{name} has {count} items"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["src/a/b.ts"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["a..b"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["Hello World"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["abc"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["./x/**/*.jsontab\tseparated"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["ab"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["HELLOHELLO"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["hello world"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["ΣΊΣΥΦΟΣa:b:c"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["éhello world"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["  padded  ünïcödé"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["a..b﻿bom"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["a😀b😀cstraße"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["a"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["日本語のテキスト"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["a:b:c"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": [".leading"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["a.b.c﻿bom"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["  padded  😀"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["﻿bomtab\tseparated"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["ünïcödé"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["line1\nline2"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["hello worlda"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": [":😀"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["abc日本語のテキスト"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["a😀b😀ca:b:c"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["key_name-1:"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["line1\nline2trailing."], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["emoji 👍🏽 mixemoji 👍🏽 mix"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["tab\tseparated"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["::"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["straßesrc/a/b.ts"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["﻿boma:b:c"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["tab\tseparated日本語のテキスト"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["😀ns:key.path"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["abcemoji 👍🏽 mix"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["tab\tseparated.leading"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["İstanbul{name} has {count} items"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["a😀b😀cemoji 👍🏽 mix"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["😀a..b"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["a..b./x/**/*.json"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["abctrailing."], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["./x/**/*.json  padded  "], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["a:b:c日本語のテキスト"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["./x/**/*.json"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["./x/**/*.jsona.b.c"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["tab\tseparated{name} has {count} items"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["a😀b😀ca.b.c"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["asrc/a/b.ts"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["İstanbul😀"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["abc.leading"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["{name} has {count} items:"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["İstanbul./x/**/*.json"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["a😀b😀ca"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["ΣΊΣΥΦΟΣa..b"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": [".leadingtab\tseparated"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["abcline1\nline2"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["straße﻿bom"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["./x/**/*.json.leading"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["Hello WorldΣΊΣΥΦΟΣ"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["src/a/b.tskey_name-1"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["abcİstanbul"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["src/a/b.ts﻿bom"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["hellotab\tseparated"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": [".leading﻿bom"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["trailing.a"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["﻿bomtrailing."], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["straßehello"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["İstanbul  padded  "], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["ns:key.pathΣΊΣΥΦΟΣ"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["{name} has {count} itemsline1\nline2"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["  padded  hello world"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": [".leadinga:b:c"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["key_name-1ΣΊΣΥΦΟΣ"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["aba😀b😀c"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["a:b:ca.b.c"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["atrailing."], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["a..bΣΊΣΥΦΟΣ"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["abHELLO"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": [":a.b.c"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": [":ns:key.path"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["key_name-1a:b:c"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["key_name-1HELLO"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["aabc"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["hello world{name} has {count} items"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["absrc/a/b.ts"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["İstanbul日本語のテキスト"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["a:b:cΣΊΣΥΦΟΣ"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["  padded  ﻿bom"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["abc  padded  "], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": [":key_name-1"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["key_name-1İstanbul"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["src/a/b.tsstraße"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["  padded  {name} has {count} items"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["😀tab\tseparated"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["src/a/b.ts{name} has {count} items"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["a.b.c{name} has {count} items"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["src/a/b.tsa..b"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["abcHELLO"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["./x/**/*.jsona..b"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["日本語のテキストkey_name-1"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["İstanbulhello world"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["tab\tseparatedHELLO"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["abcabc"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["İstanbulé"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["ünïcödésrc/a/b.ts"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["ΣΊΣΥΦΟΣ  padded  "], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["﻿bom:"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["ΣΊΣΥΦΟΣ😀"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["Hello Worldé"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["key_name-1.leading"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["a./x/**/*.json"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["{name} has {count} items{name} has {count} items"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["trailing.a..b"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": [":ünïcödé"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["./x/**/*.jsonemoji 👍🏽 mix"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["a..ba.b.c"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": [":a:b:c"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": [":a..b"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["tab\tseparated😀"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["HELLOa:b:c"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["trailing.ΣΊΣΥΦΟΣ"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["trailing.{name} has {count} items"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["aline1\nline2"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["key_name-1a..b"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["hello worldΣΊΣΥΦΟΣ"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["  padded  .leading"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["HELLO.leading"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": [".leadingé"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["ünïcödéab"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["﻿bomsrc/a/b.ts"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": [".leadingemoji 👍🏽 mix"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["😀  padded  "], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["abcsrc/a/b.ts"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["aΣΊΣΥΦΟΣ"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["hellostraße"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["straßeΣΊΣΥΦΟΣ"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["﻿bomhello"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["ünïcödéünïcödé"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["ünïcödéstraße"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["key_name-1trailing."], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["😀a"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["src/a/b.ts:"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["İstanbula:b:c"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["日本語のテキストHello World"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["a:b:cHELLO"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["hello worldline1\nline2"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["a..bemoji 👍🏽 mix"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["./x/**/*.json日本語のテキスト"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["HELLOünïcödé"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["hello worldstraße"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["hello worldHello World"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["straßehello world"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["a😀b😀ca😀b😀c"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["ünïcödéhello world"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["emoji 👍🏽 mixtab\tseparated"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["straßeünïcödé"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["Hello Worldab"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["line1\nline2:"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["日本語のテキストline1\nline2"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["ΣΊΣΥΦΟΣ./x/**/*.json"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["a.b.cünïcödé"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["ns:key.path日本語のテキスト"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["ünïcödé  padded  "], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["  padded  a..b"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["helloa.b.c"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["ΣΊΣΥΦΟΣHELLO"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["Hello Worlda"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["hello worldabc"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["a😀b😀ca..b"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["ünïcödéa😀b😀c"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["{name} has {count} items😀"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["emoji 👍🏽 mix  padded  "], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["héllo wörld"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["👍🏽 thumbs"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["日本語"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["ılık ırmak"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["👨‍👩‍👧 family"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["a b"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["a😀b"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["a²b x½ y①"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["aⅠb Ⅻ"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["a𐐀b 𝐀bc"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["कि ٣٤"], "ok": "share://invalid", "post": true}
+{"fn": "build_share_code", "args": [["brrainz.harmony", "ludeon.rimworld", "ludeon.rimworld.royalty"]], "ok": "RC-340079A0-eNqLNtRRUgKhaKWkoqLEzLwqvYzEotz8vEqgaE5pSmp-nl5RZm55flFOCqaIXlF-ZWJOSaVSbCwAcGkZgg", "post": true}
+{"fn": "build_share_code", "args": [["Brrainz.Harmony_steam", "UnlimitedHugs.HugsLib"], ["Harmony", "HugsLib"], ["2009463077", "818773962"], "我的清單", "1.5"], "ok": "RC-78A4C4D5-eNqLNtRRetYx8fmslmc7Wp9OW6eko2SoZ6qkEx2tlFRUlJiZV6WXkViUm59XCZQxMjCwNDEzNjA3B3I8oMKxOtFKpXk5mbmZJakpGaXpxXogIiczCajGwtDC3NzY0swIpB4o6gMUjY2NBQDXDyet", "post": true}
+{"fn": "build_share_code", "args": [["a.b", "c.d", "e.f"], ["名稱一", "", "Émoji 🎮"], ["123", "0", ""], "  空白名  ", " 1.6.4633 "], "ok": "RC-F1FF96FF-eNqLNtRRer5y1_OZe59O6FXSUTLUM9MzMTM2VtKJjlZK1EsCCRkBeUpA6ecrNj7Z0aAUq6OUrJcCVKCUqpcGlAGiw525-VmZCh_m961Tio2NBQA0-h7X", "post": true}
+{"fn": "build_share_code", "args": [["x.y_local", "  ", "z.w"], null, ["00", "42"], "", ""], "ok": "RC-71AB176D-eNqLNtRRUgKhaKUKvUogq0qvXCk2FgA89QWg", "post": true}
+{"fn": "build_share_code", "args": [["only.one"], ["只有名稱"], null, "List", ""], "ok": "RC-CCD9A93C-eNqLNtRR8sksLlHSUVLSiY5Wys_LqdTLz0sF85We9q96Nqfz6YTe5ys2KsXGxgIAXwMRww", "post": true}
+{"fn": "build_share_code", "args": [[], null, null, "", ""], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["   ", ""], null, null, "x", "y"], "error": "ValueError: 当前没有可生成分享码的模组条目", "post": true}
+{"fn": "build_share_code", "args": [["author0.mod0", "author1.mod1", "author2.mod2", "author3.mod3", "author4.mod4", "author5.mod5", "author6.mod6", "author7.mod7", "author8.mod8", "author9.mod9", "author10.mod10", "author11.mod11", "author12.mod12", "author13.mod13", "author14.mod14", "author15.mod15", "author16.mod16", "author17.mod17", "author18.mod18", "author19.mod19", "author20.mod20", "author21.mod21", "author22.mod22", "author23.mod23", "author24.mod24", "author25.mod25", "author26.mod26", "author27.mod27", "author28.mod28", "author29.mod29", "author30.mod30", "author31.mod31", "author32.mod32", "author33.mod33", "author34.mod34", "author35.mod35", "author36.mod36", "author37.mod37", "author38.mod38", "author39.mod39", "author40.mod40", "author41.mod41", "author42.mod42", "author43.mod43", "author44.mod44", "author45.mod45", "author46.mod46", "author47.mod47", "author48.mod48", "author49.mod49", "author50.mod50", "author51.mod51", "author52.mod52", "author53.mod53", "author54.mod54", "author55.mod55", "author56.mod56", "author57.mod57", "author58.mod58", "author59.mod59", "author60.mod60", "author61.mod61", "author62.mod62", "author63.mod63", "author64.mod64", "author65.mod65", "author66.mod66", "author67.mod67", "author68.mod68", "author69.mod69", "author70.mod70", "author71.mod71", "author72.mod72", "author73.mod73", "author74.mod74", "author75.mod75", "author76.mod76", "author77.mod77", "author78.mod78", "author79.mod79", "author80.mod80", "author81.mod81", "author82.mod82", "author83.mod83", "author84.mod84", "author85.mod85", "author86.mod86", "author87.mod87", "author88.mod88", "author89.mod89", "author90.mod90", "author91.mod91", "author92.mod92", "author93.mod93", "author94.mod94", "author95.mod95", "author96.mod96", "author97.mod97", "author98.mod98", "author99.mod99", "author100.mod100", "author101.mod101", "author102.mod102", "author103.mod103", "author104.mod104", "author105.mod105", "author106.mod106", "author107.mod107", "author108.mod108", "author109.mod109", "author110.mod110", "author111.mod111", "author112.mod112", "author113.mod113", "author114.mod114", "author115.mod115", "author116.mod116", "author117.mod117", "author118.mod118", "author119.mod119", "author120.mod120", "author121.mod121", "author122.mod122", "author123.mod123", "author124.mod124", "author125.mod125", "author126.mod126", "author127.mod127", "author128.mod128", "author129.mod129", "author130.mod130", "author131.mod131", "author132.mod132", "author133.mod133", "author134.mod134", "author135.mod135", "author136.mod136", "author137.mod137", "author138.mod138", "author139.mod139", "author140.mod140", "author141.mod141", "author142.mod142", "author143.mod143", "author144.mod144", "author145.mod145", "author146.mod146", "author147.mod147", "author148.mod148", "author149.mod149", "author150.mod150", "author151.mod151", "author152.mod152", "author153.mod153", "author154.mod154", "author155.mod155", "author156.mod156", "author157.mod157", "author158.mod158", "author159.mod159", "author160.mod160", "author161.mod161", "author162.mod162", "author163.mod163", "author164.mod164", "author165.mod165", "author166.mod166", "author167.mod167", "author168.mod168", "author169.mod169", "author170.mod170", "author171.mod171", "author172.mod172", "author173.mod173", "author174.mod174", "author175.mod175", "author176.mod176", "author177.mod177", "author178.mod178", "author179.mod179", "author180.mod180", "author181.mod181", "author182.mod182", "author183.mod183", "author184.mod184", "author185.mod185", "author186.mod186", "author187.mod187", "author188.mod188", "author189.mod189", "author190.mod190", "author191.mod191", "author192.mod192", "author193.mod193", "author194.mod194", "author195.mod195", "author196.mod196", "author197.mod197", "author198.mod198", "author199.mod199"], ["Mod 0", "Mod 1", "Mod 2", "Mod 3", "Mod 4", "Mod 5", "Mod 6", "Mod 7", "Mod 8", "Mod 9", "Mod 10", "Mod 11", "Mod 12", "Mod 13", "Mod 14", "Mod 15", "Mod 16", "Mod 17", "Mod 18", "Mod 19", "Mod 20", "Mod 21", "Mod 22", "Mod 23", "Mod 24", "Mod 25", "Mod 26", "Mod 27", "Mod 28", "Mod 29", "Mod 30", "Mod 31", "Mod 32", "Mod 33", "Mod 34", "Mod 35", "Mod 36", "Mod 37", "Mod 38", "Mod 39", "Mod 40", "Mod 41", "Mod 42", "Mod 43", "Mod 44", "Mod 45", "Mod 46", "Mod 47", "Mod 48", "Mod 49", "Mod 50", "Mod 51", "Mod 52", "Mod 53", "Mod 54", "Mod 55", "Mod 56", "Mod 57", "Mod 58", "Mod 59", "Mod 60", "Mod 61", "Mod 62", "Mod 63", "Mod 64", "Mod 65", "Mod 66", "Mod 67", "Mod 68", "Mod 69", "Mod 70", "Mod 71", "Mod 72", "Mod 73", "Mod 74", "Mod 75", "Mod 76", "Mod 77", "Mod 78", "Mod 79", "Mod 80", "Mod 81", "Mod 82", "Mod 83", "Mod 84", "Mod 85", "Mod 86", "Mod 87", "Mod 88", "Mod 89", "Mod 90", "Mod 91", "Mod 92", "Mod 93", "Mod 94", "Mod 95", "Mod 96", "Mod 97", "Mod 98", "Mod 99", "Mod 100", "Mod 101", "Mod 102", "Mod 103", "Mod 104", "Mod 105", "Mod 106", "Mod 107", "Mod 108", "Mod 109", "Mod 110", "Mod 111", "Mod 112", "Mod 113", "Mod 114", "Mod 115", "Mod 116", "Mod 117", "Mod 118", "Mod 119", "Mod 120", "Mod 121", "Mod 122", "Mod 123", "Mod 124", "Mod 125", "Mod 126", "Mod 127", "Mod 128", "Mod 129", "Mod 130", "Mod 131", "Mod 132", "Mod 133", "Mod 134", "Mod 135", "Mod 136", "Mod 137", "Mod 138", "Mod 139", "Mod 140", "Mod 141", "Mod 142", "Mod 143", "Mod 144", "Mod 145", "Mod 146", "Mod 147", "Mod 148", "Mod 149", "Mod 150", "Mod 151", "Mod 152", "Mod 153", "Mod 154", "Mod 155", "Mod 156", "Mod 157", "Mod 158", "Mod 159", "Mod 160", "Mod 161", "Mod 162", "Mod 163", "Mod 164", "Mod 165", "Mod 166", "Mod 167", "Mod 168", "Mod 169", "Mod 170", "Mod 171", "Mod 172", "Mod 173", "Mod 174", "Mod 175", "Mod 176", "Mod 177", "Mod 178", "Mod 179", "Mod 180", "Mod 181", "Mod 182", "Mod 183", "Mod 184", "Mod 185", "Mod 186", "Mod 187", "Mod 188", "Mod 189", "Mod 190", "Mod 191", "Mod 192", "Mod 193", "Mod 194", "Mod 195", "Mod 196", "Mod 197", "Mod 198", "Mod 199"], ["1000000000", "1000000001", "1000000002", "1000000003", "1000000004", "1000000005", "1000000006", "1000000007", "1000000008", "1000000009", "1000000010", "1000000011", "1000000012", "1000000013", "1000000014", "1000000015", "1000000016", "1000000017", "1000000018", "1000000019", "1000000020", "1000000021", "1000000022", "1000000023", "1000000024", "1000000025", "1000000026", "1000000027", "1000000028", "1000000029", "1000000030", "1000000031", "1000000032", "1000000033", "1000000034", "1000000035", "1000000036", "1000000037", "1000000038", "1000000039", "1000000040", "1000000041", "1000000042", "1000000043", "1000000044", "1000000045", "1000000046", "1000000047", "1000000048", "1000000049", "1000000050", "1000000051", "1000000052", "1000000053", "1000000054", "1000000055", "1000000056", "1000000057", "1000000058", "1000000059", "1000000060", "1000000061", "1000000062", "1000000063", "1000000064", "1000000065", "1000000066", "1000000067", "1000000068", "1000000069", "1000000070", "1000000071", "1000000072", "1000000073", "1000000074", "1000000075", "1000000076", "1000000077", "1000000078", "1000000079", "1000000080", "1000000081", "1000000082", "1000000083", "1000000084", "1000000085", "1000000086", "1000000087", "1000000088", "1000000089", "1000000090", "1000000091", "1000000092", "1000000093", "1000000094", "1000000095", "1000000096", "1000000097", "1000000098", "1000000099", "1000000100", "1000000101", "1000000102", "1000000103", "1000000104", "1000000105", "1000000106", "1000000107", "1000000108", "1000000109", "1000000110", "1000000111", "1000000112", "1000000113", "1000000114", "1000000115", "1000000116", "1000000117", "1000000118", "1000000119", "1000000120", "1000000121", "1000000122", "1000000123", "1000000124", "1000000125", "1000000126", "1000000127", "1000000128", "1000000129", "1000000130", "1000000131", "1000000132", "1000000133", "1000000134", "1000000135", "1000000136", "1000000137", "1000000138", "1000000139", "1000000140", "1000000141", "1000000142", "1000000143", "1000000144", "1000000145", "1000000146", "1000000147", "1000000148", "1000000149", "1000000150", "1000000151", "1000000152", "1000000153", "1000000154", "1000000155", "1000000156", "1000000157", "1000000158", "1000000159", "1000000160", "1000000161", "1000000162", "1000000163", "1000000164", "1000000165", "1000000166", "1000000167", "1000000168", "1000000169", "1000000170", "1000000171", "1000000172", "1000000173", "1000000174", "1000000175", "1000000176", "1000000177", "1000000178", "1000000179", "1000000180", "1000000181", "1000000182", "1000000183", "1000000184", "1000000185", "1000000186", "1000000187", "1000000188", "1000000189", "1000000190", "1000000191", "1000000192", "1000000193", "1000000194", "1000000195", "1000000196", "1000000197", "1000000198", "1000000199"], "大量模組", "1.5"], "ok": "RC-2FE03F50-eNpd2UuqbVkRheGuyC0nyfrnezbCFiRZELJgRRJEeyBYtA2CoB2wSSr2wjwRK2KP8NbOZZT2x37Ev37gu2__-tvf__vnv_z7H3_9zz__9O27b3w_v333ww_ffvPHP_z2598_3__u55-er_9-4t8vf_z6559-9Xz78btY8bVCV7wrZNW-Vk1X7V01WfWvVddVf1ddVuNrNXQ13tWQ1fxaTV3NdzVltb5WS1frXS1Z7a_V1tV-V1tW52t1dHXe1ZHV_VpdXd13dfVVtRcfffWJV5_y8vvrrwAkgApgBKgBYYAiYAooA8GAOmAQqAQhgVJgFigGgYFqYByoB-GBgmAiKAlBgppgKKgKoYKyYC4oDAGDyjSTaSrTQqapTDOZpjItZFp5b_ibQ2VavjtUpplMU5kWMk1lmsk0lWkh01SmmUxTmRYyTWWayTSVaSHTVKaZTFOZFjJNZZrJNJVpIdNUpplMU5kWMk1lusl0lekh01Wmm0xXmR4yXWW6yXSV6SHTyweXf3KpTM-PLpXpJtNVpodMV5luMl1lesh0lekm01Wmh0xXmW4yXWV6yHSV6SbTVaaHTFeZbjJdZXrIdJUZJjNUZoTMUJlhMkNlRsgMlRkmM1RmhMxQmWEyQ2VGyIzyreJfKyoz8ntFZYbJDJUZITNUZpjMUJkRMkNlhskMlRkhM1RmmMxQmREyQ2WGyQyVGSEzVGaazFSZGTJTZabJTJWZITNVZprMVJkZMlNlpslMlZkhM1VmmsxUmRkys3zl-3e-ysz80leZaTJTZWbITJWZJjNVZobMVJlpMlNlZshMlZkmM1VmhsxUmWUyS2VWyCyVWSazVGaFzFKZZTJLZVbILJVZJrNUZoXMUpllMktlVsgslVkms1Rmhcwqv8f8B5nKrPxFpjLLZJbKrJBZKrNMZqnMCpmlMstklsqskFkqs01mq8wOma0y22S2yuyQ2SqzTWarzA6ZrTLbZLbK7JDZKrNNZqvMDpmtMttktsrskNkqs01mq8wOmV1-LPuvZZXZ-XNZZbbJbJXZIbNVZpvMVpkdMltljskclTkhc1TmmMxRmRMyR2WOyRyVOSFzVOaYzFGZEzJHZY7JHJU5IXNU5pjMUZkTMkdljskclTkhc1TmmMxRmRMyp1wyfsqozMlbRmWOyRyVOSFzVOaazFWZGzJXZa7JXJW5IXNV5prMVZkbMldlrslclbkhc1XmmsxVmRsyV2WuyVyVuSFzVeaazFWZGzJXZa7JXJW5IXNV5prMVZkbMrecmX5nqszNQ7Nemu-pKTY8n1uzHJuPX5sPus1z8yn35uMH59N0mxfnU07Ox2_Op-s2j86nXJ2Pn53P0G3enU85PB-_PJ-p2zw9n3J7Pn58Pku3eX0-5fx8_P58tm7zAH3KBfr4Cfoc3eYN-pQj9PEr9Lm6zTP0KW5vItBGwKcR_F8keCuBukkmKG5vKNBSwKcU1FTwtgKNBXxiQa0Fby7QXsCnF9Rg8BYDTQZ8kkFtBm800GrApxrUbPB2Aw0HfMJBLQdvOtB2wKcd1Hjw1gPNB3zyQekHeEBACwJZECgJAW8IaEQgIwKt9p038Khb-xSe4uYlAU0JZEqgtAQ8JqA1gawJlJyA9wQ0KJBBgVIU8KSANgWyKVCiAl4V0KxAZgVKV8DDAloWyLJASQt4W0DjAhkXKHUBzwtoXyD7AiUw4IUBTQxkYqA0BjwyoJWBrAz0mubeNqdu_RPnipunBrQ1kK2BEhvw2oDmBjI3UHoDHhzQ4kAWB0pywJsDGh3I6ECpDnh2QLsD2R0o4QEvD2h6INMDpT3g8QGtD2R9oOQHvD-gAYIMEJQCgScItEGQDYISIfAKgWYIMkMwalV9s6q6jU9XLW7eItAYQcYISo3AcwTaI8geQQkSeJFAkwSZJChNAo8SaJUgqwQlS-BdAg0TZJiglAk8TaBtgmwTlDiB1wk0T5B5gtIn8ECBFgqyUFASBd4o0EhBRgpKpcAzBdopyE7BrEH8LeLqNj9JvLh5rEBrBVkrKLkC7xVosCCDBaVY4MkCbRZks6BEC7xaoNmCzBaUboGHC7RckOWCki7wdoHGCzJeUOoFni_QfkH2C0rAwAsGmjDIhEFpGHjEQCsGWTEoGQPvGGjIIEMGqz7LeB9mqNv6PM0obl4z0JxB5gxKz8CDBlo0yKJBSRp400CjBhk1KFUDzxpo1yC7BiVs4GUDTRtk2qC0DTxuoHWDrBuUvIH3DTRwkIGDUjjwxIE2DrJxUCIHXjnQzEFmDkrnwEMHWjrI0sGuj6He51Dqtj8Pooqb5w60d5C9gxI88OKBJg8yeVCaBx490OpBVg9K9sC7Bxo-yPBBKR94-kDbB9k-KPEDrx9o_iDzB6V_4AEELSBkAaEkELyBoBGEjCCUCoJnELSDkB2EEkLwEoKmEDKFcOoTxPcRorqdzzPE4uY9BA0iZBChFBE8iaBNhGwilCiCVxE0i5BZhNJF8DCClhGyjFDSCN5G0DhCxhFKHcHzCNpHyD5CCSR4IUETCZlIKI0EjyRoJSErCSWT4J0EDSVkKKGUEjyVoK2EbCXc-vD3ffqrbvfz-PcXtx9__B8JMGYs", "post": true}
+{"fn": "build_share_code", "args": [["dup.mod", "DUP.MOD", "dup.mod_steam"], ["a", "b", "c"], ["1", "2", "3"], "dups", ""], "ok": "RC-0EABA4F5-eNqLNtRRSiktKFbSUVLSiY4GsfVy81OAXEMgTlSK1UEWMwLiJDQxYyBOVoqNjQUAB2EUNw", "post": true}
+{"fn": "build_share_code", "args": [["türkçe.İ", "kelvin.K", "zero‍width"], ["İstanbul", "K", "a‍b"], null, "Unicode", ""], "ok": "RC-73979755-eNqLNtRRCs3LTM5PSVXSUVLSiY5WKjm8pyj78PJUvcwz7WAxpSMbiksS85JKc5RidaKVslNzyjLz9LIhco9aVoFFq1KL8h819JZnppRkQGQSgdwkpdjYWAAC4SQK", "post": true}
+{"fn": "parse_share_code", "args": ["RC-340079A0-eNqLNtRRUgKhaKWkoqLEzLwqvYzEotz8vEqgaE5pSmp-nl5RZm55flFOCqaIXlF-ZWJOSaVSbCwAcGkZgg"], "ok": {"$repr": "ParsedLoadOrderData", "text": "ParsedLoadOrderData(format='share_code', list_name='Shared Load Order', package_ids=['brrainz.harmony', 'ludeon.rimworld', 'ludeon.rimworld.royalty'], package_tokens=[], mod_names=['', '', ''], workshop_ids=['', '', ''], source_urls=[], warnings=[], errors=[])"}, "post": true}
+{"fn": "parse_share_code", "args": ["RC-78A4C4D5-eNqLNtRRetYx8fmslmc7Wp9OW6eko2SoZ6qkEx2tlFRUlJiZV6WXkViUm59XCZQxMjCwNDEzNjA3B3I8oMKxOtFKpXk5mbmZJakpGaXpxXogIiczCajGwtDC3NzY0swIpB4o6gMUjY2NBQDXDyet"], "ok": {"$repr": "ParsedLoadOrderData", "text": "ParsedLoadOrderData(format='share_code', list_name='我的清單', package_ids=['brrainz.harmony', 'unlimitedhugs.hugslib'], package_tokens=[], mod_names=['Harmony', 'HugsLib'], workshop_ids=['2009463077', '818773962'], source_urls=[], warnings=[], errors=[])"}, "post": true}
+{"fn": "parse_share_code", "args": ["RC-F1FF96FF-eNqLNtRRer5y1_OZe59O6FXSUTLUM9MzMTM2VtKJjlZK1EsCCRkBeUpA6ecrNj7Z0aAUq6OUrJcCVKCUqpcGlAGiw525-VmZCh_m961Tio2NBQA0-h7X"], "ok": {"$repr": "ParsedLoadOrderData", "text": "ParsedLoadOrderData(format='share_code', list_name='空白名', package_ids=['a.b', 'c.d', 'e.f'], package_tokens=[], mod_names=['名稱一', '', 'Émoji 🎮'], workshop_ids=['123', '', ''], source_urls=[], warnings=[], errors=[])"}, "post": true}
+{"fn": "parse_share_code", "args": ["RC-71AB176D-eNqLNtRRUgKhaKUKvUogq0qvXCk2FgA89QWg"], "ok": {"$repr": "ParsedLoadOrderData", "text": "ParsedLoadOrderData(format='share_code', list_name='Shared Load Order', package_ids=['x.y', 'z.w'], package_tokens=[], mod_names=['', ''], workshop_ids=['', ''], source_urls=[], warnings=[], errors=[])"}, "post": true}
+{"fn": "parse_share_code", "args": ["RC-CCD9A93C-eNqLNtRR8sksLlHSUVLSiY5Wys_LqdTLz0sF85We9q96Nqfz6YTe5ys2KsXGxgIAXwMRww"], "ok": {"$repr": "ParsedLoadOrderData", "text": "ParsedLoadOrderData(format='share_code', list_name='List', package_ids=['only.one'], package_tokens=[], mod_names=['只有名稱'], workshop_ids=[''], source_urls=[], warnings=[], errors=[])"}, "post": true}
+{"fn": "parse_share_code", "args": ["RC-2FE03F50-eNpd2UuqbVkRheGuyC0nyfrnezbCFiRZELJgRRJEeyBYtA2CoB2wSSr2wjwRK2KP8NbOZZT2x37Ev37gu2__-tvf__vnv_z7H3_9zz__9O27b3w_v333ww_ffvPHP_z2598_3__u55-er_9-4t8vf_z6559-9Xz78btY8bVCV7wrZNW-Vk1X7V01WfWvVddVf1ddVuNrNXQ13tWQ1fxaTV3NdzVltb5WS1frXS1Z7a_V1tV-V1tW52t1dHXe1ZHV_VpdXd13dfVVtRcfffWJV5_y8vvrrwAkgApgBKgBYYAiYAooA8GAOmAQqAQhgVJgFigGgYFqYByoB-GBgmAiKAlBgppgKKgKoYKyYC4oDAGDyjSTaSrTQqapTDOZpjItZFp5b_ibQ2VavjtUpplMU5kWMk1lmsk0lWkh01SmmUxTmRYyTWWayTSVaSHTVKaZTFOZFjJNZZrJNJVpIdNUpplMU5kWMk1lusl0lekh01Wmm0xXmR4yXWW6yXSV6SHTyweXf3KpTM-PLpXpJtNVpodMV5luMl1lesh0lekm01Wmh0xXmW4yXWV6yHSV6SbTVaaHTFeZbjJdZXrIdJUZJjNUZoTMUJlhMkNlRsgMlRkmM1RmhMxQmWEyQ2VGyIzyreJfKyoz8ntFZYbJDJUZITNUZpjMUJkRMkNlhskMlRkhM1RmmMxQmREyQ2WGyQyVGSEzVGaazFSZGTJTZabJTJWZITNVZprMVJkZMlNlpslMlZkhM1VmmsxUmRkys3zl-3e-ysz80leZaTJTZWbITJWZJjNVZobMVJlpMlNlZshMlZkmM1VmhsxUmWUyS2VWyCyVWSazVGaFzFKZZTJLZVbILJVZJrNUZoXMUpllMktlVsgslVkms1Rmhcwqv8f8B5nKrPxFpjLLZJbKrJBZKrNMZqnMCpmlMstklsqskFkqs01mq8wOma0y22S2yuyQ2SqzTWarzA6ZrTLbZLbK7JDZKrNNZqvMDpmtMttktsrskNkqs01mq8wOmV1-LPuvZZXZ-XNZZbbJbJXZIbNVZpvMVpkdMltljskclTkhc1TmmMxRmRMyR2WOyRyVOSFzVOaYzFGZEzJHZY7JHJU5IXNU5pjMUZkTMkdljskclTkhc1TmmMxRmRMyp1wyfsqozMlbRmWOyRyVOSFzVOaazFWZGzJXZa7JXJW5IXNV5prMVZkbMldlrslclbkhc1XmmsxVmRsyV2WuyVyVuSFzVeaazFWZGzJXZa7JXJW5IXNV5prMVZkbMrecmX5nqszNQ7Nemu-pKTY8n1uzHJuPX5sPus1z8yn35uMH59N0mxfnU07Ox2_Op-s2j86nXJ2Pn53P0G3enU85PB-_PJ-p2zw9n3J7Pn58Pku3eX0-5fx8_P58tm7zAH3KBfr4Cfoc3eYN-pQj9PEr9Lm6zTP0KW5vItBGwKcR_F8keCuBukkmKG5vKNBSwKcU1FTwtgKNBXxiQa0Fby7QXsCnF9Rg8BYDTQZ8kkFtBm800GrApxrUbPB2Aw0HfMJBLQdvOtB2wKcd1Hjw1gPNB3zyQekHeEBACwJZECgJAW8IaEQgIwKt9p038Khb-xSe4uYlAU0JZEqgtAQ8JqA1gawJlJyA9wQ0KJBBgVIU8KSANgWyKVCiAl4V0KxAZgVKV8DDAloWyLJASQt4W0DjAhkXKHUBzwtoXyD7AiUw4IUBTQxkYqA0BjwyoJWBrAz0mubeNqdu_RPnipunBrQ1kK2BEhvw2oDmBjI3UHoDHhzQ4kAWB0pywJsDGh3I6ECpDnh2QLsD2R0o4QEvD2h6INMDpT3g8QGtD2R9oOQHvD-gAYIMEJQCgScItEGQDYISIfAKgWYIMkMwalV9s6q6jU9XLW7eItAYQcYISo3AcwTaI8geQQkSeJFAkwSZJChNAo8SaJUgqwQlS-BdAg0TZJiglAk8TaBtgmwTlDiB1wk0T5B5gtIn8ECBFgqyUFASBd4o0EhBRgpKpcAzBdopyE7BrEH8LeLqNj9JvLh5rEBrBVkrKLkC7xVosCCDBaVY4MkCbRZks6BEC7xaoNmCzBaUboGHC7RckOWCki7wdoHGCzJeUOoFni_QfkH2C0rAwAsGmjDIhEFpGHjEQCsGWTEoGQPvGGjIIEMGqz7LeB9mqNv6PM0obl4z0JxB5gxKz8CDBlo0yKJBSRp400CjBhk1KFUDzxpo1yC7BiVs4GUDTRtk2qC0DTxuoHWDrBuUvIH3DTRwkIGDUjjwxIE2DrJxUCIHXjnQzEFmDkrnwEMHWjrI0sGuj6He51Dqtj8Pooqb5w60d5C9gxI88OKBJg8yeVCaBx490OpBVg9K9sC7Bxo-yPBBKR94-kDbB9k-KPEDrx9o_iDzB6V_4AEELSBkAaEkELyBoBGEjCCUCoJnELSDkB2EEkLwEoKmEDKFcOoTxPcRorqdzzPE4uY9BA0iZBChFBE8iaBNhGwilCiCVxE0i5BZhNJF8DCClhGyjFDSCN5G0DhCxhFKHcHzCNpHyD5CCSR4IUETCZlIKI0EjyRoJSErCSWT4J0EDSVkKKGUEjyVoK2EbCXc-vD3ffqrbvfz-PcXtx9__B8JMGYs"], "ok": {"$repr": "ParsedLoadOrderData", "text": "ParsedLoadOrderData(format='share_code', list_name='大量模組', package_ids=['author0.mod0', 'author1.mod1', 'author2.mod2', 'author3.mod3', 'author4.mod4', 'author5.mod5', 'author6.mod6', 'author7.mod7', 'author8.mod8', 'author9.mod9', 'author10.mod10', 'author11.mod11', 'author12.mod12', 'author13.mod13', 'author14.mod14', 'author15.mod15', 'author16.mod16', 'author17.mod17', 'author18.mod18', 'author19.mod19', 'author20.mod20', 'author21.mod21', 'author22.mod22', 'author23.mod23', 'author24.mod24', 'author25.mod25', 'author26.mod26', 'author27.mod27', 'author28.mod28', 'author29.mod29', 'author30.mod30', 'author31.mod31', 'author32.mod32', 'author33.mod33', 'author34.mod34', 'author35.mod35', 'author36.mod36', 'author37.mod37', 'author38.mod38', 'author39.mod39', 'author40.mod40', 'author41.mod41', 'author42.mod42', 'author43.mod43', 'author44.mod44', 'author45.mod45', 'author46.mod46', 'author47.mod47', 'author48.mod48', 'author49.mod49', 'author50.mod50', 'author51.mod51', 'author52.mod52', 'author53.mod53', 'author54.mod54', 'author55.mod55', 'author56.mod56', 'author57.mod57', 'author58.mod58', 'author59.mod59', 'author60.mod60', 'author61.mod61', 'author62.mod62', 'author63.mod63', 'author64.mod64', 'author65.mod65', 'author66.mod66', 'author67.mod67', 'author68.mod68', 'author69.mod69', 'author70.mod70', 'author71.mod71', 'author72.mod72', 'author73.mod73', 'author74.mod74', 'author75.mod75', 'author76.mod76', 'author77.mod77', 'author78.mod78', 'author79.mod79', 'author80.mod80', 'author81.mod81', 'author82.mod82', 'author83.mod83', 'author84.mod84', 'author85.mod85', 'author86.mod86', 'author87.mod87', 'author88.mod88', 'author89.mod89', 'author90.mod90', 'author91.mod91', 'author92.mod92', 'author93.mod93', 'author94.mod94', 'author95.mod95', 'author96.mod96', 'author97.mod97', 'author98.mod98', 'author99.mod99', 'author100.mod100', 'author101.mod101', 'author102.mod102', 'author103.mod103', 'author104.mod104', 'author105.mod105', 'author106.mod106', 'author107.mod107', 'author108.mod108', 'author109.mod109', 'author110.mod110', 'author111.mod111', 'author112.mod112', 'author113.mod113', 'author114.mod114', 'author115.mod115', 'author116.mod116', 'author117.mod117', 'author118.mod118', 'author119.mod119', 'author120.mod120', 'author121.mod121', 'author122.mod122', 'author123.mod123', 'author124.mod124', 'author125.mod125', 'author126.mod126', 'author127.mod127', 'author128.mod128', 'author129.mod129', 'author130.mod130', 'author131.mod131', 'author132.mod132', 'author133.mod133', 'author134.mod134', 'author135.mod135', 'author136.mod136', 'author137.mod137', 'author138.mod138', 'author139.mod139', 'author140.mod140', 'author141.mod141', 'author142.mod142', 'author143.mod143', 'author144.mod144', 'author145.mod145', 'author146.mod146', 'author147.mod147', 'author148.mod148', 'author149.mod149', 'author150.mod150', 'author151.mod151', 'author152.mod152', 'author153.mod153', 'author154.mod154', 'author155.mod155', 'author156.mod156', 'author157.mod157', 'author158.mod158', 'author159.mod159', 'author160.mod160', 'author161.mod161', 'author162.mod162', 'author163.mod163', 'author164.mod164', 'author165.mod165', 'author166.mod166', 'author167.mod167', 'author168.mod168', 'author169.mod169', 'author170.mod170', 'author171.mod171', 'author172.mod172', 'author173.mod173', 'author174.mod174', 'author175.mod175', 'author176.mod176', 'author177.mod177', 'author178.mod178', 'author179.mod179', 'author180.mod180', 'author181.mod181', 'author182.mod182', 'author183.mod183', 'author184.mod184', 'author185.mod185', 'author186.mod186', 'author187.mod187', 'author188.mod188', 'author189.mod189', 'author190.mod190', 'author191.mod191', 'author192.mod192', 'author193.mod193', 'author194.mod194', 'author195.mod195', 'author196.mod196', 'author197.mod197', 'author198.mod198', 'author199.mod199'], package_tokens=[], mod_names=['Mod 0', 'Mod 1', 'Mod 2', 'Mod 3', 'Mod 4', 'Mod 5', 'Mod 6', 'Mod 7', 'Mod 8', 'Mod 9', 'Mod 10', 'Mod 11', 'Mod 12', 'Mod 13', 'Mod 14', 'Mod 15', 'Mod 16', 'Mod 17', 'Mod 18', 'Mod 19', 'Mod 20', 'Mod 21', 'Mod 22', 'Mod 23', 'Mod 24', 'Mod 25', 'Mod 26', 'Mod 27', 'Mod 28', 'Mod 29', 'Mod 30', 'Mod 31', 'Mod 32', 'Mod 33', 'Mod 34', 'Mod 35', 'Mod 36', 'Mod 37', 'Mod 38', 'Mod 39', 'Mod 40', 'Mod 41', 'Mod 42', 'Mod 43', 'Mod 44', 'Mod 45', 'Mod 46', 'Mod 47', 'Mod 48', 'Mod 49', 'Mod 50', 'Mod 51', 'Mod 52', 'Mod 53', 'Mod 54', 'Mod 55', 'Mod 56', 'Mod 57', 'Mod 58', 'Mod 59', 'Mod 60', 'Mod 61', 'Mod 62', 'Mod 63', 'Mod 64', 'Mod 65', 'Mod 66', 'Mod 67', 'Mod 68', 'Mod 69', 'Mod 70', 'Mod 71', 'Mod 72', 'Mod 73', 'Mod 74', 'Mod 75', 'Mod 76', 'Mod 77', 'Mod 78', 'Mod 79', 'Mod 80', 'Mod 81', 'Mod 82', 'Mod 83', 'Mod 84', 'Mod 85', 'Mod 86', 'Mod 87', 'Mod 88', 'Mod 89', 'Mod 90', 'Mod 91', 'Mod 92', 'Mod 93', 'Mod 94', 'Mod 95', 'Mod 96', 'Mod 97', 'Mod 98', 'Mod 99', 'Mod 100', 'Mod 101', 'Mod 102', 'Mod 103', 'Mod 104', 'Mod 105', 'Mod 106', 'Mod 107', 'Mod 108', 'Mod 109', 'Mod 110', 'Mod 111', 'Mod 112', 'Mod 113', 'Mod 114', 'Mod 115', 'Mod 116', 'Mod 117', 'Mod 118', 'Mod 119', 'Mod 120', 'Mod 121', 'Mod 122', 'Mod 123', 'Mod 124', 'Mod 125', 'Mod 126', 'Mod 127', 'Mod 128', 'Mod 129', 'Mod 130', 'Mod 131', 'Mod 132', 'Mod 133', 'Mod 134', 'Mod 135', 'Mod 136', 'Mod 137', 'Mod 138', 'Mod 139', 'Mod 140', 'Mod 141', 'Mod 142', 'Mod 143', 'Mod 144', 'Mod 145', 'Mod 146', 'Mod 147', 'Mod 148', 'Mod 149', 'Mod 150', 'Mod 151', 'Mod 152', 'Mod 153', 'Mod 154', 'Mod 155', 'Mod 156', 'Mod 157', 'Mod 158', 'Mod 159', 'Mod 160', 'Mod 161', 'Mod 162', 'Mod 163', 'Mod 164', 'Mod 165', 'Mod 166', 'Mod 167', 'Mod 168', 'Mod 169', 'Mod 170', 'Mod 171', 'Mod 172', 'Mod 173', 'Mod 174', 'Mod 175', 'Mod 176', 'Mod 177', 'Mod 178', 'Mod 179', 'Mod 180', 'Mod 181', 'Mod 182', 'Mod 183', 'Mod 184', 'Mod 185', 'Mod 186', 'Mod 187', 'Mod 188', 'Mod 189', 'Mod 190', 'Mod 191', 'Mod 192', 'Mod 193', 'Mod 194', 'Mod 195', 'Mod 196', 'Mod 197', 'Mod 198', 'Mod 199'], workshop_ids=['1000000000', '1000000001', '1000000002', '1000000003', '1000000004', '1000000005', '1000000006', '1000000007', '1000000008', '1000000009', '1000000010', '1000000011', '1000000012', '1000000013', '1000000014', '1000000015', '1000000016', '1000000017', '1000000018', '1000000019', '1000000020', '1000000021', '1000000022', '1000000023', '1000000024', '1000000025', '1000000026', '1000000027', '1000000028', '1000000029', '1000000030', '1000000031', '1000000032', '1000000033', '1000000034', '1000000035', '1000000036', '1000000037', '1000000038', '1000000039', '1000000040', '1000000041', '1000000042', '1000000043', '1000000044', '1000000045', '1000000046', '1000000047', '1000000048', '1000000049', '1000000050', '1000000051', '1000000052', '1000000053', '1000000054', '1000000055', '1000000056', '1000000057', '1000000058', '1000000059', '1000000060', '1000000061', '1000000062', '1000000063', '1000000064', '1000000065', '1000000066', '1000000067', '1000000068', '1000000069', '1000000070', '1000000071', '1000000072', '1000000073', '1000000074', '1000000075', '1000000076', '1000000077', '1000000078', '1000000079', '1000000080', '1000000081', '1000000082', '1000000083', '1000000084', '1000000085', '1000000086', '1000000087', '1000000088', '1000000089', '1000000090', '1000000091', '1000000092', '1000000093', '1000000094', '1000000095', '1000000096', '1000000097', '1000000098', '1000000099', '1000000100', '1000000101', '1000000102', '1000000103', '1000000104', '1000000105', '1000000106', '1000000107', '1000000108', '1000000109', '1000000110', '1000000111', '1000000112', '1000000113', '1000000114', '1000000115', '1000000116', '1000000117', '1000000118', '1000000119', '1000000120', '1000000121', '1000000122', '1000000123', '1000000124', '1000000125', '1000000126', '1000000127', '1000000128', '1000000129', '1000000130', '1000000131', '1000000132', '1000000133', '1000000134', '1000000135', '1000000136', '1000000137', '1000000138', '1000000139', '1000000140', '1000000141', '1000000142', '1000000143', '1000000144', '1000000145', '1000000146', '1000000147', '1000000148', '1000000149', '1000000150', '1000000151', '1000000152', '1000000153', '1000000154', '1000000155', '1000000156', '1000000157', '1000000158', '1000000159', '1000000160', '1000000161', '1000000162', '1000000163', '1000000164', '1000000165', '1000000166', '1000000167', '1000000168', '1000000169', '1000000170', '1000000171', '1000000172', '1000000173', '1000000174', '1000000175', '1000000176', '1000000177', '1000000178', '1000000179', '1000000180', '1000000181', '1000000182', '1000000183', '1000000184', '1000000185', '1000000186', '1000000187', '1000000188', '1000000189', '1000000190', '1000000191', '1000000192', '1000000193', '1000000194', '1000000195', '1000000196', '1000000197', '1000000198', '1000000199'], source_urls=[], warnings=[], errors=[])"}, "post": true}
+{"fn": "parse_share_code", "args": ["RC-0EABA4F5-eNqLNtRRSiktKFbSUVLSiY4GsfVy81OAXEMgTlSK1UEWMwLiJDQxYyBOVoqNjQUAB2EUNw"], "ok": {"$repr": "ParsedLoadOrderData", "text": "ParsedLoadOrderData(format='share_code', list_name='dups', package_ids=['dup.mod'], package_tokens=[], mod_names=['a'], workshop_ids=['1'], source_urls=[], warnings=[], errors=[])"}, "post": true}
+{"fn": "parse_share_code", "args": ["RC-73979755-eNqLNtRRCs3LTM5PSVXSUVLSiY5WKjm8pyj78PJUvcwz7WAxpSMbiksS85JKc5RidaKVslNzyjLz9LIhco9aVoFFq1KL8h819JZnppRkQGQSgdwkpdjYWAAC4SQK"], "ok": {"$repr": "ParsedLoadOrderData", "text": "ParsedLoadOrderData(format='share_code', list_name='Unicode', package_ids=['türkçe.i̇', 'kelvin.k', 'zero\\u200dwidth'], package_tokens=[], mod_names=['İstanbul', 'K', 'a\\u200db'], workshop_ids=['', '', ''], source_urls=[], warnings=[], errors=[])"}, "post": true}
+{"fn": "parse_share_code", "args": ["  RC-340079A\n0-eNqLNtRRUgKhaKWkoqLEzLwqvYzEotz8vEqgaE5pSmp-nl5RZm55flFOCqaIXlF-ZWJOSaVSbCwAcGkZgg\t "], "ok": {"$repr": "ParsedLoadOrderData", "text": "ParsedLoadOrderData(format='share_code', list_name='Shared Load Order', package_ids=['brrainz.harmony', 'ludeon.rimworld', 'ludeon.rimworld.royalty'], package_tokens=[], mod_names=['', '', ''], workshop_ids=['', '', ''], source_urls=[], warnings=[], errors=[])"}, "post": true}
+{"fn": "parse_share_code", "args": ["share://RC/340079A0-eNqLNtRRUgKhaKWkoqLEzLwqvYzEotz8vEqgaE5pSmp-nl5RZm55flFOCqaIXlF-ZWJOSaVSbCwAcGkZgg"], "ok": {"$repr": "ParsedLoadOrderData", "text": "ParsedLoadOrderData(format='share_code', list_name='Shared Load Order', package_ids=['brrainz.harmony', 'ludeon.rimworld', 'ludeon.rimworld.royalty'], package_tokens=[], mod_names=['', '', ''], workshop_ids=['', '', ''], source_urls=[], warnings=[], errors=[])"}, "post": true}
+{"fn": "parse_share_code", "args": ["SHARE://RC/340079A0-eNqLNtRRUgKhaKWkoqLEzLwqvYzEotz8vEqgaE5pSmp-nl5RZm55flFOCqaIXlF-ZWJOSaVSbCwAcGkZgg"], "ok": {"$repr": "ParsedLoadOrderData", "text": "ParsedLoadOrderData(format='share_code', list_name='Shared Load Order', package_ids=['brrainz.harmony', 'ludeon.rimworld', 'ludeon.rimworld.royalty'], package_tokens=[], mod_names=['', '', ''], workshop_ids=['', '', ''], source_urls=[], warnings=[], errors=[])"}, "post": true}
+{"fn": "parse_share_code", "args": ["RC-340079a0-eNqLNtRRUgKhaKWkoqLEzLwqvYzEotz8vEqgaE5pSmp-nl5RZm55flFOCqaIXlF-ZWJOSaVSbCwAcGkZgg"], "ok": {"$repr": "ParsedLoadOrderData", "text": "ParsedLoadOrderData(format='share_code', list_name='Shared Load Order', package_ids=['brrainz.harmony', 'ludeon.rimworld', 'ludeon.rimworld.royalty'], package_tokens=[], mod_names=['', '', ''], workshop_ids=['', '', ''], source_urls=[], warnings=[], errors=[])"}, "post": true}
+{"fn": "parse_share_code", "args": ["RMM1-B8A80DF7-eNqLNtRR8klNT0yuVNJRMtQzUdKJVkrUSwJRyXopQDFLpdjYWAC9bgmR"], "ok": {"$repr": "ParsedLoadOrderData", "text": "ParsedLoadOrderData(format='share_code', list_name='Legacy', package_ids=['a.b', 'c.d'], package_tokens=[], mod_names=['', ''], workshop_ids=['', '9'], source_urls=[], warnings=[], errors=[])"}, "post": true}
+{"fn": "parse_share_code", "args": ["RMM1-EB88E312-eJyLNtRR8klNT0yuVNJRUtKJVkrUS1KKjQUASuUGOA"], "ok": {"$repr": "ParsedLoadOrderData", "text": "ParsedLoadOrderData(format='share_code', list_name='Legacy', package_ids=['a.b'], package_tokens=[], mod_names=[''], workshop_ids=[''], source_urls=[], warnings=[], errors=[])"}, "post": true}
+{"fn": "parse_share_code", "args": ["RC-00000000-eNqLNtRRUgKhaKVEvSSl2FgAH7MD4w"], "error": "ValueError: 分享码校验失败，可能已损坏或复制不完整", "post": true}
+{"fn": "parse_share_code", "args": ["RC-340079A0"], "error": "ValueError: 分享码结构无效", "post": true}
+{"fn": "parse_share_code", "args": ["RC--eNqLNtRRUgKhaKWkoqLEzLwqvYzEotz8vEqgaE5pSmp-nl5RZm55flFOCqaIXlF-ZWJOSaVSbCwAcGkZgg"], "error": "ValueError: 分享码结构无效", "post": true}
+{"fn": "parse_share_code", "args": ["RC-"], "error": "ValueError: 分享码结构无效", "post": true}
+{"fn": "parse_share_code", "args": [""], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["XYZ-1234-abcd"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["rc-340079A0-eNqLNtRRUgKhaKWkoqLEzLwqvYzEotz8vEqgaE5pSmp-nl5RZm55flFOCqaIXlF-ZWJOSaVSbCwAcGkZgg"], "error": "ValueError: 分享码前缀无效，当前支持 RC- 或旧版 RMM1 分享码", "post": true}
+{"fn": "parse_share_code", "args": ["RC-65124491-eNqLNtJRKjNS0lFS0olWStRLUoqNBQArIQSM"], "error": "ValueError: 不支持的分享码版本: 2", "post": true}
+{"fn": "parse_share_code", "args": ["RC-2525883E-eNqLNtRRKs7ILypR0lFSigUAHuAD-g"], "error": "ValueError: 分享码载荷无效", "post": true}
+{"fn": "parse_share_code", "args": ["RC-FAA6CA88-eNqrVipTsjKsBQAIkwIe"], "error": "ValueError: 分享码载荷无效", "post": true}
+{"fn": "parse_share_code", "args": ["RC-92F05801-eNqLNtRRyssvycksLlHSUQKiRL0kpVgAS2sGOA"], "error": "ValueError: 分享码模组列表无效", "post": true}
+{"fn": "parse_share_code", "args": ["RC-D8A5F7FC-eNqLNtRRSs0tKKlU0lFS0omOjQUALAQE3Q"], "error": "ValueError: 分享码中没有可用的模组条目", "post": true}
+{"fn": "parse_share_code", "args": ["RC-63A3026E-eNqLNtRRSspJzMtW0lFS0okGYiUFBRAjvrgkNTFXKTY2FgCejglL"], "error": "ValueError: 分享码中没有可用的模组条目", "post": true}
+{"fn": "parse_share_code", "args": ["RC-7B402983-eNqLNtRRSkpMUcgsSc1V0lFS0olWStRLUtIxjY0FAGd8Bzo"], "error": "ValueError: 分享码里的模组条目格式无效", "post": true}
+{"fn": "parse_share_code", "args": ["RC-ECD5F861-eNqLNtRRSkpMUcgsSc01UtJRUtKJjo6NjQUATaMGjg"], "error": "ValueError: 分享码里的模组条目格式无效", "post": true}
+{"fn": "parse_share_code", "args": ["RC-0203F8C3-eNqLNtTJK83J0VFS0olWStRLUoqNBQA2rgVa"], "ok": {"$repr": "ParsedLoadOrderData", "text": "ParsedLoadOrderData(format='share_code', list_name='Shared Load Order', package_ids=['a.b'], package_tokens=[], mod_names=[''], workshop_ids=[''], source_urls=[], warnings=[], errors=[])"}, "post": true}
+{"fn": "parse_share_code", "args": ["RC-BB6E2430-eNqLNtQx0FFS0olWStRLUoqNBQAd1APP"], "ok": {"$repr": "ParsedLoadOrderData", "text": "ParsedLoadOrderData(format='share_code', list_name='Shared Load Order', package_ids=['a.b'], package_tokens=[], mod_names=[''], workshop_ids=[''], source_urls=[], warnings=[], errors=[])"}, "post": true}
+{"fn": "parse_share_code", "args": ["RC-E116206C-eNqLNtRRUlBQ0lFS0olWStRLUoqNBQAlCQQj"], "ok": {"$repr": "ParsedLoadOrderData", "text": "ParsedLoadOrderData(format='share_code', list_name='Shared Load Order', package_ids=['a.b'], package_tokens=[], mod_names=[''], workshop_ids=[''], source_urls=[], warnings=[], errors=[])"}, "post": true}
+{"fn": "parse_share_code", "args": ["RC-920867B9-eNqLNtQz0FFKy8lPLFEoSy1S0lFS0olWStRLUoqNBQBxKgfE"], "ok": {"$repr": "ParsedLoadOrderData", "text": "ParsedLoadOrderData(format='share_code', list_name='float ver', package_ids=['a.b'], package_tokens=[], mod_names=[''], workshop_ids=[''], source_urls=[], warnings=[], errors=[])"}, "post": true}
+{"fn": "parse_share_code", "args": ["RC-ED6A220F-eNqLLikqTdVRSsrPz1EoSy1S0lFS0olWStRLUoqNBQCF7giL"], "ok": {"$repr": "ParsedLoadOrderData", "text": "ParsedLoadOrderData(format='share_code', list_name='bool ver', package_ids=['a.b'], package_tokens=[], mod_names=[''], workshop_ids=[''], source_urls=[], warnings=[], errors=[])"}, "post": true}
+{"fn": "parse_share_code", "args": ["RC-1071D285-eNqLNtRRyivNVcgsSc0tVtJRUtKJjlZK1EtS0jE0MtYxMTWL1YlWStZLUdLJK83JARMgkVS9NKBiAyBWUMhTUFACibnrecQHh7g6-irFxsYCAClfF4I"], "ok": {"$repr": "ParsedLoadOrderData", "text": "ParsedLoadOrderData(format='share_code', list_name='num items', package_ids=['a.b', 'c.d', 'e.f', 'g.h'], package_tokens=[], mod_names=['456', 'None', 'n', ''], workshop_ids=['123', '', '', ''], source_urls=[], warnings=[], errors=[])"}, "post": true}
+{"fn": "parse_share_code", "args": ["RC-1B134076-eNqLNtRRSq0oKUpU0lFS0olWStRLUoqFCcUCAIE6CJs"], "ok": {"$repr": "ParsedLoadOrderData", "text": "ParsedLoadOrderData(format='share_code', list_name='extra', package_ids=['a.b'], package_tokens=[], mod_names=[''], workshop_ids=[''], source_urls=[], warnings=[], errors=[])"}, "post": true}
+{"fn": "parse_share_code", "args": ["RC-950984F2-eNqLNtRRSiktUNJRUtKJVkrUSwKyHPWcEBxDIK5QitVRStZLUYqNBQAUTAtU"], "ok": {"$repr": "ParsedLoadOrderData", "text": "ParsedLoadOrderData(format='share_code', list_name='dup', package_ids=['a.b', 'c.d'], package_tokens=[], mod_names=['', ''], workshop_ids=['', ''], source_urls=[], warnings=[], errors=[])"}, "post": true}
+{"fn": "parse_share_code", "args": ["RC-083C660F-eNqLNtRRejqh9_mKjUo6Sko60UrPVix8vrVF78mOBqXYWADNKQ3N"], "ok": {"$repr": "ParsedLoadOrderData", "text": "ParsedLoadOrderData(format='share_code', list_name='名稱', package_ids=['模組.一'], package_tokens=[], mod_names=[''], workshop_ids=[''], source_urls=[], warnings=[], errors=[])"}, "post": true}
+{"fn": "parse_share_code", "args": ["RC-54AC1917-bm90IHpsaWIgZGF0YQ"], "error": "error: Error -3 while decompressing data: incorrect header check", "post": true}
+{"fn": "parse_share_code", "args": ["RC-BD9994C2-eJz7_w8AAv4B_g"], "error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte", "post": true}
+{"fn": "parse_share_code", "args": ["RC-EF652A51-eJyrTkpMUcgqzs8DABFYA30"], "error": "JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)", "post": true}
+{"fn": "parse_share_code", "args": ["RC-340079A0-eNqLNtRRUgKhaKWkoqLEzLwqvYzEotz8vEqgaE5pSmp-nl5RZm55flFOCqaIXlF-ZWJOSaVSbCwAcGk"], "error": "ValueError: 分享码校验失败，可能已损坏或复制不完整", "post": true}
+{"fn": "parse_share_code", "args": ["RC-340079A0-eNqLNtRRUgKhaKWkoqLEzLwqvYzEotz8vEqgaE5pSmp-nl5RZm55flFOCqaIXlF-ZWJOSaVSbCwAcGkZgg!!"], "error": "Error: Incorrect padding", "post": true}
+{"fn": "parse_share_code", "args": ["RC-340079A0-eNqLNtRRUgKhaKWkoqLEzLwqvYzEotz8vEqgaE5pSmp-nl5RZm55flFOCqaIXlF-ZWJOSaVSbCwAcGkZgg="], "ok": {"$repr": "ParsedLoadOrderData", "text": "ParsedLoadOrderData(format='share_code', list_name='Shared Load Order', package_ids=['brrainz.harmony', 'ludeon.rimworld', 'ludeon.rimworld.royalty'], package_tokens=[], mod_names=['', '', ''], workshop_ids=['', '', ''], source_urls=[], warnings=[], errors=[])"}, "post": true}
+{"fn": "parse_share_code", "args": ["RC-340079A0-a"], "error": "Error: Invalid base64-encoded string: number of data characters (1) cannot be 1 more than a multiple of 4", "post": true}
+{"fn": "parse_share_code", "args": ["RC-ABC-DEF-GHI"], "error": "ValueError: 分享码校验失败，可能已损坏或复制不完整", "post": true}
+{"fn": "describe_share_code", "args": ["RC-340079A0-eNqLNtRRUgKhaKWkoqLEzLwqvYzEotz8vEqgaE5pSmp-nl5RZm55flFOCqaIXlF-ZWJOSaVSbCwAcGkZgg"], "ok": "share://RC/340079A0", "post": true}
+{"fn": "describe_share_code", "args": ["RC-78A4C4D5-eNqLNtRRetYx8fmslmc7Wp9OW6eko2SoZ6qkEx2tlFRUlJiZV6WXkViUm59XCZQxMjCwNDEzNjA3B3I8oMKxOtFKpXk5mbmZJakpGaXpxXogIiczCajGwtDC3NzY0swIpB4o6gMUjY2NBQDXDyet"], "ok": "share://RC/78A4C4D5", "post": true}
+{"fn": "describe_share_code", "args": ["RC-F1FF96FF-eNqLNtRRer5y1_OZe59O6FXSUTLUM9MzMTM2VtKJjlZK1EsCCRkBeUpA6ecrNj7Z0aAUq6OUrJcCVKCUqpcGlAGiw525-VmZCh_m961Tio2NBQA0-h7X"], "ok": "share://RC/F1FF96FF", "post": true}
+{"fn": "describe_share_code", "args": ["RC-71AB176D-eNqLNtRRUgKhaKUKvUogq0qvXCk2FgA89QWg"], "ok": "share://RC/71AB176D", "post": true}
+{"fn": "describe_share_code", "args": ["RC-CCD9A93C-eNqLNtRR8sksLlHSUVLSiY5Wys_LqdTLz0sF85We9q96Nqfz6YTe5ys2KsXGxgIAXwMRww"], "ok": "share://RC/CCD9A93C", "post": true}
+{"fn": "describe_share_code", "args": ["RC-2FE03F50-eNpd2UuqbVkRheGuyC0nyfrnezbCFiRZELJgRRJEeyBYtA2CoB2wSSr2wjwRK2KP8NbOZZT2x37Ev37gu2__-tvf__vnv_z7H3_9zz__9O27b3w_v333ww_ffvPHP_z2598_3__u55-er_9-4t8vf_z6559-9Xz78btY8bVCV7wrZNW-Vk1X7V01WfWvVddVf1ddVuNrNXQ13tWQ1fxaTV3NdzVltb5WS1frXS1Z7a_V1tV-V1tW52t1dHXe1ZHV_VpdXd13dfVVtRcfffWJV5_y8vvrrwAkgApgBKgBYYAiYAooA8GAOmAQqAQhgVJgFigGgYFqYByoB-GBgmAiKAlBgppgKKgKoYKyYC4oDAGDyjSTaSrTQqapTDOZpjItZFp5b_ibQ2VavjtUpplMU5kWMk1lmsk0lWkh01SmmUxTmRYyTWWayTSVaSHTVKaZTFOZFjJNZZrJNJVpIdNUpplMU5kWMk1lusl0lekh01Wmm0xXmR4yXWW6yXSV6SHTyweXf3KpTM-PLpXpJtNVpodMV5luMl1lesh0lekm01Wmh0xXmW4yXWV6yHSV6SbTVaaHTFeZbjJdZXrIdJUZJjNUZoTMUJlhMkNlRsgMlRkmM1RmhMxQmWEyQ2VGyIzyreJfKyoz8ntFZYbJDJUZITNUZpjMUJkRMkNlhskMlRkhM1RmmMxQmREyQ2WGyQyVGSEzVGaazFSZGTJTZabJTJWZITNVZprMVJkZMlNlpslMlZkhM1VmmsxUmRkys3zl-3e-ysz80leZaTJTZWbITJWZJjNVZobMVJlpMlNlZshMlZkmM1VmhsxUmWUyS2VWyCyVWSazVGaFzFKZZTJLZVbILJVZJrNUZoXMUpllMktlVsgslVkms1Rmhcwqv8f8B5nKrPxFpjLLZJbKrJBZKrNMZqnMCpmlMstklsqskFkqs01mq8wOma0y22S2yuyQ2SqzTWarzA6ZrTLbZLbK7JDZKrNNZqvMDpmtMttktsrskNkqs01mq8wOmV1-LPuvZZXZ-XNZZbbJbJXZIbNVZpvMVpkdMltljskclTkhc1TmmMxRmRMyR2WOyRyVOSFzVOaYzFGZEzJHZY7JHJU5IXNU5pjMUZkTMkdljskclTkhc1TmmMxRmRMyp1wyfsqozMlbRmWOyRyVOSFzVOaazFWZGzJXZa7JXJW5IXNV5prMVZkbMldlrslclbkhc1XmmsxVmRsyV2WuyVyVuSFzVeaazFWZGzJXZa7JXJW5IXNV5prMVZkbMrecmX5nqszNQ7Nemu-pKTY8n1uzHJuPX5sPus1z8yn35uMH59N0mxfnU07Ox2_Op-s2j86nXJ2Pn53P0G3enU85PB-_PJ-p2zw9n3J7Pn58Pku3eX0-5fx8_P58tm7zAH3KBfr4Cfoc3eYN-pQj9PEr9Lm6zTP0KW5vItBGwKcR_F8keCuBukkmKG5vKNBSwKcU1FTwtgKNBXxiQa0Fby7QXsCnF9Rg8BYDTQZ8kkFtBm800GrApxrUbPB2Aw0HfMJBLQdvOtB2wKcd1Hjw1gPNB3zyQekHeEBACwJZECgJAW8IaEQgIwKt9p038Khb-xSe4uYlAU0JZEqgtAQ8JqA1gawJlJyA9wQ0KJBBgVIU8KSANgWyKVCiAl4V0KxAZgVKV8DDAloWyLJASQt4W0DjAhkXKHUBzwtoXyD7AiUw4IUBTQxkYqA0BjwyoJWBrAz0mubeNqdu_RPnipunBrQ1kK2BEhvw2oDmBjI3UHoDHhzQ4kAWB0pywJsDGh3I6ECpDnh2QLsD2R0o4QEvD2h6INMDpT3g8QGtD2R9oOQHvD-gAYIMEJQCgScItEGQDYISIfAKgWYIMkMwalV9s6q6jU9XLW7eItAYQcYISo3AcwTaI8geQQkSeJFAkwSZJChNAo8SaJUgqwQlS-BdAg0TZJiglAk8TaBtgmwTlDiB1wk0T5B5gtIn8ECBFgqyUFASBd4o0EhBRgpKpcAzBdopyE7BrEH8LeLqNj9JvLh5rEBrBVkrKLkC7xVosCCDBaVY4MkCbRZks6BEC7xaoNmCzBaUboGHC7RckOWCki7wdoHGCzJeUOoFni_QfkH2C0rAwAsGmjDIhEFpGHjEQCsGWTEoGQPvGGjIIEMGqz7LeB9mqNv6PM0obl4z0JxB5gxKz8CDBlo0yKJBSRp400CjBhk1KFUDzxpo1yC7BiVs4GUDTRtk2qC0DTxuoHWDrBuUvIH3DTRwkIGDUjjwxIE2DrJxUCIHXjnQzEFmDkrnwEMHWjrI0sGuj6He51Dqtj8Pooqb5w60d5C9gxI88OKBJg8yeVCaBx490OpBVg9K9sC7Bxo-yPBBKR94-kDbB9k-KPEDrx9o_iDzB6V_4AEELSBkAaEkELyBoBGEjCCUCoJnELSDkB2EEkLwEoKmEDKFcOoTxPcRorqdzzPE4uY9BA0iZBChFBE8iaBNhGwilCiCVxE0i5BZhNJF8DCClhGyjFDSCN5G0DhCxhFKHcHzCNpHyD5CCSR4IUETCZlIKI0EjyRoJSErCSWT4J0EDSVkKKGUEjyVoK2EbCXc-vD3ffqrbvfz-PcXtx9__B8JMGYs"], "ok": "share://RC/2FE03F50", "post": true}
+{"fn": "describe_share_code", "args": ["RC-0EABA4F5-eNqLNtRRSiktKFbSUVLSiY4GsfVy81OAXEMgTlSK1UEWMwLiJDQxYyBOVoqNjQUAB2EUNw"], "ok": "share://RC/0EABA4F5", "post": true}
+{"fn": "describe_share_code", "args": ["RC-73979755-eNqLNtRRCs3LTM5PSVXSUVLSiY5WKjm8pyj78PJUvcwz7WAxpSMbiksS85JKc5RidaKVslNzyjLz9LIhco9aVoFFq1KL8h819JZnppRkQGQSgdwkpdjYWAAC4SQK"], "ok": "share://RC/73979755", "post": true}
+{"fn": "describe_share_code", "args": ["  RC-340079A\n0-eNqLNtRRUgKhaKWkoqLEzLwqvYzEotz8vEqgaE5pSmp-nl5RZm55flFOCqaIXlF-ZWJOSaVSbCwAcGkZgg\t "], "ok": "share://RC/340079A0", "post": true}
+{"fn": "describe_share_code", "args": ["share://RC/340079A0-eNqLNtRRUgKhaKWkoqLEzLwqvYzEotz8vEqgaE5pSmp-nl5RZm55flFOCqaIXlF-ZWJOSaVSbCwAcGkZgg"], "ok": "share://RC/340079A0", "post": true}
+{"fn": "describe_share_code", "args": ["SHARE://RC/340079A0-eNqLNtRRUgKhaKWkoqLEzLwqvYzEotz8vEqgaE5pSmp-nl5RZm55flFOCqaIXlF-ZWJOSaVSbCwAcGkZgg"], "ok": "share://RC/340079A0", "post": true}
+{"fn": "describe_share_code", "args": ["RC-340079a0-eNqLNtRRUgKhaKWkoqLEzLwqvYzEotz8vEqgaE5pSmp-nl5RZm55flFOCqaIXlF-ZWJOSaVSbCwAcGkZgg"], "ok": "share://RC/340079A0", "post": true}
+{"fn": "describe_share_code", "args": ["RMM1-B8A80DF7-eNqLNtRR8klNT0yuVNJRMtQzUdKJVkrUSwJRyXopQDFLpdjYWAC9bgmR"], "ok": "share://RMM1/B8A80DF7", "post": true}
+{"fn": "describe_share_code", "args": ["RMM1-EB88E312-eJyLNtRR8klNT0yuVNJRUtKJVkrUS1KKjQUASuUGOA"], "ok": "share://RMM1/EB88E312", "post": true}
+{"fn": "describe_share_code", "args": ["RC-00000000-eNqLNtRRUgKhaKVEvSSl2FgAH7MD4w"], "ok": "share://RC/00000000", "post": true}
+{"fn": "describe_share_code", "args": ["RC-340079A0"], "ok": "share://RC/340079A0", "post": true}
+{"fn": "describe_share_code", "args": ["RC--eNqLNtRRUgKhaKWkoqLEzLwqvYzEotz8vEqgaE5pSmp-nl5RZm55flFOCqaIXlF-ZWJOSaVSbCwAcGkZgg"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["RC-"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": [""], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["XYZ-1234-abcd"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["rc-340079A0-eNqLNtRRUgKhaKWkoqLEzLwqvYzEotz8vEqgaE5pSmp-nl5RZm55flFOCqaIXlF-ZWJOSaVSbCwAcGkZgg"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["RC-65124491-eNqLNtJRKjNS0lFS0olWStRLUoqNBQArIQSM"], "ok": "share://RC/65124491", "post": true}
+{"fn": "describe_share_code", "args": ["RC-2525883E-eNqLNtRRKs7ILypR0lFSigUAHuAD-g"], "ok": "share://RC/2525883E", "post": true}
+{"fn": "describe_share_code", "args": ["RC-FAA6CA88-eNqrVipTsjKsBQAIkwIe"], "ok": "share://RC/FAA6CA88", "post": true}
+{"fn": "describe_share_code", "args": ["RC-92F05801-eNqLNtRRyssvycksLlHSUQKiRL0kpVgAS2sGOA"], "ok": "share://RC/92F05801", "post": true}
+{"fn": "describe_share_code", "args": ["RC-D8A5F7FC-eNqLNtRRSs0tKKlU0lFS0omOjQUALAQE3Q"], "ok": "share://RC/D8A5F7FC", "post": true}
+{"fn": "describe_share_code", "args": ["RC-63A3026E-eNqLNtRRSspJzMtW0lFS0okGYiUFBRAjvrgkNTFXKTY2FgCejglL"], "ok": "share://RC/63A3026E", "post": true}
+{"fn": "describe_share_code", "args": ["RC-7B402983-eNqLNtRRSkpMUcgsSc1V0lFS0olWStRLUtIxjY0FAGd8Bzo"], "ok": "share://RC/7B402983", "post": true}
+{"fn": "describe_share_code", "args": ["RC-ECD5F861-eNqLNtRRSkpMUcgsSc01UtJRUtKJjo6NjQUATaMGjg"], "ok": "share://RC/ECD5F861", "post": true}
+{"fn": "describe_share_code", "args": ["RC-0203F8C3-eNqLNtTJK83J0VFS0olWStRLUoqNBQA2rgVa"], "ok": "share://RC/0203F8C3", "post": true}
+{"fn": "describe_share_code", "args": ["RC-BB6E2430-eNqLNtQx0FFS0olWStRLUoqNBQAd1APP"], "ok": "share://RC/BB6E2430", "post": true}
+{"fn": "describe_share_code", "args": ["RC-E116206C-eNqLNtRRUlBQ0lFS0olWStRLUoqNBQAlCQQj"], "ok": "share://RC/E116206C", "post": true}
+{"fn": "describe_share_code", "args": ["RC-920867B9-eNqLNtQz0FFKy8lPLFEoSy1S0lFS0olWStRLUoqNBQBxKgfE"], "ok": "share://RC/920867B9", "post": true}
+{"fn": "describe_share_code", "args": ["RC-ED6A220F-eNqLLikqTdVRSsrPz1EoSy1S0lFS0olWStRLUoqNBQCF7giL"], "ok": "share://RC/ED6A220F", "post": true}
+{"fn": "describe_share_code", "args": ["RC-1071D285-eNqLNtRRyivNVcgsSc0tVtJRUtKJjlZK1EtS0jE0MtYxMTWL1YlWStZLUdLJK83JARMgkVS9NKBiAyBWUMhTUFACibnrecQHh7g6-irFxsYCAClfF4I"], "ok": "share://RC/1071D285", "post": true}
+{"fn": "describe_share_code", "args": ["RC-1B134076-eNqLNtRRSq0oKUpU0lFS0olWStRLUoqFCcUCAIE6CJs"], "ok": "share://RC/1B134076", "post": true}
+{"fn": "describe_share_code", "args": ["RC-950984F2-eNqLNtRRSiktUNJRUtKJVkrUSwKyHPWcEBxDIK5QitVRStZLUYqNBQAUTAtU"], "ok": "share://RC/950984F2", "post": true}
+{"fn": "describe_share_code", "args": ["RC-083C660F-eNqLNtRRejqh9_mKjUo6Sko60UrPVix8vrVF78mOBqXYWADNKQ3N"], "ok": "share://RC/083C660F", "post": true}
+{"fn": "describe_share_code", "args": ["RC-54AC1917-bm90IHpsaWIgZGF0YQ"], "ok": "share://RC/54AC1917", "post": true}
+{"fn": "describe_share_code", "args": ["RC-BD9994C2-eJz7_w8AAv4B_g"], "ok": "share://RC/BD9994C2", "post": true}
+{"fn": "describe_share_code", "args": ["RC-EF652A51-eJyrTkpMUcgqzs8DABFYA30"], "ok": "share://RC/EF652A51", "post": true}
+{"fn": "describe_share_code", "args": ["RC-340079A0-eNqLNtRRUgKhaKWkoqLEzLwqvYzEotz8vEqgaE5pSmp-nl5RZm55flFOCqaIXlF-ZWJOSaVSbCwAcGk"], "ok": "share://RC/340079A0", "post": true}
+{"fn": "describe_share_code", "args": ["RC-340079A0-eNqLNtRRUgKhaKWkoqLEzLwqvYzEotz8vEqgaE5pSmp-nl5RZm55flFOCqaIXlF-ZWJOSaVSbCwAcGkZgg!!"], "ok": "share://RC/340079A0", "post": true}
+{"fn": "describe_share_code", "args": ["RC-340079A0-eNqLNtRRUgKhaKWkoqLEzLwqvYzEotz8vEqgaE5pSmp-nl5RZm55flFOCqaIXlF-ZWJOSaVSbCwAcGkZgg="], "ok": "share://RC/340079A0", "post": true}
+{"fn": "describe_share_code", "args": ["RC-340079A0-a"], "ok": "share://RC/340079A0", "post": true}
+{"fn": "describe_share_code", "args": ["RC-ABC-DEF-GHI"], "ok": "share://RC/ABC", "post": true}
+{"fn": "describe_share_code", "args": ["share://"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["share://RC/"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["share://XYZ/abc"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["RMM1-"], "ok": "share://invalid", "post": true}
+{"fn": "describe_share_code", "args": ["RMM1-abc"], "ok": "share://RMM1/ABC", "post": true}
+{"fn": "describe_share_code", "args": ["RMM1-abc-"], "ok": "share://RMM1/ABC", "post": true}
+{"fn": "describe_share_code", "args": ["RC-abc-def"], "ok": "share://RC/ABC", "post": true}
+{"fn": "build_share_code", "args": [["brrainz.harmony"]], "ok": "RC-FD086AA3-eNqLNtRRUgKhaKWkoqLEzLwqvYzEotz8vEql2FgAdvoJFg", "post": true}
+{"fn": "build_share_code", "args": [["brrainz.harmony"], ["Harmony"], ["2009463077"]], "ok": "RC-79EEA407-eNqLNtRRUgKh6GilpKKixMy8Kr2MxKLc_LxKoLCRgYGliZmxgbk5kOMBFY6NjQUAne4Pkg", "post": true}
+{"fn": "build_share_code", "args": [["brrainz.harmony", "ludeon.rimworld", "unlimitedhugs.hugslib"], ["Harmony", "Core", "HugsLib"], ["2009463077", "0", "818773962"], "My Shared Order", "1.5.4104"], "ok": "RC-D7260DC3-eNotjMsKgzAQRX9FZh1CoqnRdTcuKl10GbJQEmogD5gaiv36jqVwGZhzLtdIBvPRPLYFvWvu6DwCA8kvXEmhgBkDK-IS8odTJZV8kG6FGFXfCa3pmf7YMgOxOl8yx5DeBaMjS7kW9D9bcwwp7N5t9fni54lhpcIgB627sW_PNaI3otbaLzLrL2M", "post": true}
+{"fn": "describe_share_code", "args": ["RC-FD086AA3-eNqLNtRRUgKhaKWkoqLEzLwqvYzEotz8vEql2FgAdvoJFg"], "ok": "share://RC/FD086AA3", "post": true}
+{"fn": "parse_share_code", "args": ["RMM1-FD086AA3-eNqLNtRRUgKhaKWkoqLEzLwqvYzEotz8vEql2FgAdvoJFg"], "ok": {"$repr": "ParsedLoadOrderData", "text": "ParsedLoadOrderData(format='share_code', list_name='Shared Load Order', package_ids=['brrainz.harmony'], package_tokens=[], mod_names=[''], workshop_ids=[''], source_urls=[], warnings=[], errors=[])"}, "post": true}
+{"fn": "parse_share_code", "args": ["RC-FD086AA3-eNqLNtRRUgKhaKWkoqLEzLwqvYzEotz8vEql2FgAdvoJFA"], "error": "ValueError: 分享码校验失败，可能已损坏或复制不完整", "post": true}
+{"fn": "parse_share_code", "args": ["  RC-79EEA407-\neNqLNtRRUgKh6GilpKKixMy8Kr2MxKLc_LxKoLCRgYGliZmxgbk5kOMBFY6NjQUAne4Pkg  "], "ok": {"$repr": "ParsedLoadOrderData", "text": "ParsedLoadOrderData(format='share_code', list_name='Shared Load Order', package_ids=['brrainz.harmony'], package_tokens=[], mod_names=['Harmony'], workshop_ids=['2009463077'], source_urls=[], warnings=[], errors=[])"}, "post": true}
+{"fn": "parse_share_code", "args": ["RC-D7260DC3-eNotjMsKgzAQRX9FZh1CoqnRdTcuKl10GbJQEmogD5gaiv36jqVwGZhzLtdIBvPRPLYFvWvu6DwCA8kvXEmhgBkDK-IS8odTJZV8kG6FGFXfCa3pmf7YMgOxOl8yx5DeBaMjS7kW9D9bcwwp7N5t9fni54lhpcIgB627sW_PNaI3otbaLzLrL2M"], "ok": {"$repr": "ParsedLoadOrderData", "text": "ParsedLoadOrderData(format='share_code', list_name='My Shared Order', package_ids=['brrainz.harmony', 'ludeon.rimworld', 'unlimitedhugs.hugslib'], package_tokens=[], mod_names=['Harmony', 'Core', 'HugsLib'], workshop_ids=['2009463077', '', '818773962'], source_urls=[], warnings=[], errors=[])"}, "post": true}
