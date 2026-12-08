@@ -1,0 +1,182 @@
+//! 強型別 `settings.toml` 設定結構與原子寫入。
+
+use crate::StorageError;
+use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
+use std::fs;
+use std::path::Path;
+
+/// 應用程式頂層設定（敏感憑證僅存識別鍵，實際密文置於系統 Keyring）。
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Default)]
+#[serde(default)]
+pub struct AppSettings {
+    pub general: GeneralSettings,
+    pub network: NetworkSettings,
+    pub ai: AiSettings,
+    pub theme: ThemeSettings,
+    pub keybindings: KeybindingOverrides,
+    pub window: WindowState,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GeneralSettings {
+    pub language: String,
+    pub active_profile_id: Option<String>,
+    pub steam_root: String,
+    pub steamcmd_dir: String,
+    pub library_mods_dir: String,
+    pub debug_mode: bool,
+}
+
+impl Default for GeneralSettings {
+    fn default() -> Self {
+        Self {
+            language: "zh-CN".to_string(),
+            active_profile_id: None,
+            steam_root: String::new(),
+            steamcmd_dir: String::new(),
+            library_mods_dir: String::new(),
+            debug_mode: false,
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct NetworkSettings {
+    pub proxy_mode: String,
+    pub proxy_url: String,
+    pub use_proxy_on_ai: bool,
+    pub github_mirror_mode: String,
+    pub github_mirror_url: String,
+    pub hosts_enabled: bool,
+}
+
+impl Default for NetworkSettings {
+    fn default() -> Self {
+        Self {
+            proxy_mode: "system".to_string(),
+            proxy_url: String::new(),
+            use_proxy_on_ai: false,
+            github_mirror_mode: "auto".to_string(),
+            github_mirror_url: String::new(),
+            hosts_enabled: false,
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct AiSettings {
+    pub provider: String,
+    pub base_url: String,
+    pub model: String,
+    pub endpoint_mode: String,
+    pub temperature: Option<f64>,
+    pub max_output_tokens: Option<u32>,
+    pub api_key_ref: String,
+}
+
+impl Default for AiSettings {
+    fn default() -> Self {
+        Self {
+            provider: "openai_compatible".to_string(),
+            base_url: "https://api.openai.com/v1".to_string(),
+            model: String::new(),
+            endpoint_mode: "auto".to_string(),
+            temperature: None,
+            max_output_tokens: None,
+            api_key_ref: "rimcrow.ai.default".to_string(),
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ThemeSettings {
+    pub theme_id: String,
+    pub mode: String,
+    pub font_family: String,
+}
+
+impl Default for ThemeSettings {
+    fn default() -> Self {
+        Self {
+            theme_id: "default".to_string(),
+            mode: "dark".to_string(),
+            font_family: String::new(),
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(default)]
+pub struct KeybindingOverrides {
+    pub bindings: BTreeMap<String, String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct WindowState {
+    pub x: Option<f32>,
+    pub y: Option<f32>,
+    pub width: f32,
+    pub height: f32,
+    pub maximized: bool,
+}
+
+impl Default for WindowState {
+    fn default() -> Self {
+        Self {
+            x: None,
+            y: None,
+            width: 1280.0,
+            height: 800.0,
+            maximized: false,
+        }
+    }
+}
+
+/// 讀取 `settings.toml`；若檔案不存在則回傳預設值。
+pub fn load_settings(path: &Path) -> Result<AppSettings, StorageError> {
+    if !path.exists() {
+        return Ok(AppSettings::default());
+    }
+    let content = fs::read_to_string(path)?;
+    Ok(toml::from_str(&content)?)
+}
+
+/// 以暫存檔寫入後原子替換，避免寫入中斷損毀設定檔。
+pub fn save_settings_atomic(path: &Path, settings: &AppSettings) -> Result<(), StorageError> {
+    if let Some(parent) = path.parent() {
+        fs::create_dir_all(parent)?;
+    }
+    let serialized = toml::to_string_pretty(settings)?;
+    let tmp_path = path.with_extension("toml.tmp");
+    fs::write(&tmp_path, serialized)?;
+    fs::rename(&tmp_path, path)?;
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use tempfile::tempdir;
+
+    #[test]
+    fn settings_toml_roundtrip() {
+        let dir = tempdir().unwrap();
+        let path = dir.path().join("settings.toml");
+        let mut s = AppSettings::default();
+        s.general.language = "zh-TW".into();
+        s.window.maximized = true;
+        s.keybindings
+            .bindings
+            .insert("app.sort".into(), "ctrl-s".into());
+
+        save_settings_atomic(&path, &s).unwrap();
+        let loaded = load_settings(&path).unwrap();
+        assert_eq!(loaded, s);
+    }
+}

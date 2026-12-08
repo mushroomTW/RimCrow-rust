@@ -1,0 +1,30 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/rimcrow-core",
+    "crates/rimcrow-platform",
+    "crates/rimcrow-storage",
+    "crates/rimcrow-legacy-import",
+    "crates/rimcrow-engine",
+    "crates/rimcrow-services",
+    "crates/rimcrow-ai",
+    "crates/rimcrow-ui",
+]
+exclude = [
+    "platform-rs",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[workspace.dependencies]
+gpui = { package = "gpui-pre", version = "=0.3.16" }
+gpui_platform = { package = "gpui-pre-platform", version = "=0.3.16", default-features = false, features = [
+    "font-kit",
+    "wayland",
+    "x11",
+    "runtime_shaders",
+] }
+gpui-component = "0.13.0"

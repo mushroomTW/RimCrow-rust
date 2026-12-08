@@ -1,0 +1,305 @@
+//! RimCrow GPUI 應用程式核心狀態模組（拆分為核心狀態、Mod 操作與工具／設定操作）。
+
+mod mod_ops;
+mod tools_ops;
+
+use crate::i18n::LocaleCatalog;
+use rimcrow_core::{GameProfile, ModAsset};
+use rimcrow_engine::load_order::LoadOrderBackupInfo;
+use rimcrow_engine::scanner::ModIssue;
+use rimcrow_engine::sorter::{SortConfig, SortWarning};
+use rimcrow_services::game::LogErrorGroup;
+use rimcrow_services::text_search::TextSearchHit;
+use rimcrow_services::texture_opt::TextureScanSummary;
+use rimcrow_storage::{AppPaths, AppSettings, MainDatabase, settings::load_settings};
+use std::collections::HashMap;
+use std::path::{Path, PathBuf};
+use std::sync::OnceLock;
+
+pub(super) const AI_KEYRING_ACCOUNT: &str = "ai_api_key";
+
+/// 取得共用的 Tokio Multi-Thread Runtime，供背景非同步網路與 AI 呼叫使用。
+pub fn shared_runtime() -> &'static tokio::runtime::Runtime {
+    static RT: OnceLock<tokio::runtime::Runtime> = OnceLock::new();
+    RT.get_or_init(|| {
+        tokio::runtime::Builder::new_multi_thread()
+            .enable_all()
+            .build()
+            .expect("建立 Tokio Runtime 失敗")
+    })
+}
+
+/// 清單顯示排序模式。
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ListSortMode {
+    Default,
+    Name,
+    Author,
+}
+
+impl ListSortMode {
+    pub fn next(self) -> Self {
+        match self {
+            Self::Default => Self::Name,
+            Self::Name => Self::Author,
+            Self::Author => Self::Default,
+        }
+    }
+
+    pub fn label(self) -> &'static str {
+        match self {
+            Self::Default => "預設",
+            Self::Name => "名稱",
+            Self::Author => "作者",
+        }
+    }
+}
+
+/// AI 對話角色。
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ChatRole {
+    User,
+    Assistant,
+}
+
+impl ChatRole {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::User => "user",
+            Self::Assistant => "assistant",
+        }
+    }
+}
+
+/// UI 對話訊息結構。
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct UiChatMessage {
+    pub role: ChatRole,
+    pub content: String,
+}
+
+impl UiChatMessage {
+    pub fn new(role: ChatRole, content: impl Into<String>) -> Self {
+        Self {
+            role,
+            content: content.into(),
+        }
+    }
+}
+
+/// 主應用程式狀態。
+pub struct RimCrowState {
+    pub paths: Option<AppPaths>,
+    pub settings: AppSettings,
+    pub db: Option<MainDatabase>,
+    pub locales: LocaleCatalog,
+    pub profiles: Vec<GameProfile>,
+    pub active_profile_idx: usize,
+    pub assets_by_id: HashMap<String, ModAsset>,
+    pub active_ids: Vec<String>,
+    pub inactive_ids: Vec<String>,
+    pub temp_ids: Vec<String>,
+    pub selected_mod_id: Option<String>,
+    pub is_dirty: bool,
+    pub simple_view: bool,
+    pub inactive_sort_mode: ListSortMode,
+    pub inactive_sort_asc: bool,
+    pub active_sort_mode: ListSortMode,
+    pub active_sort_asc: bool,
+    pub issues: Vec<ModIssue>,
+    pub sort_config: SortConfig,
+    pub sort_warnings: Vec<SortWarning>,
+    pub backups: Vec<LoadOrderBackupInfo>,
+    pub search_hits: Vec<TextSearchHit>,
+    pub texture_summaries: Vec<TextureScanSummary>,
+    pub orphaned_configs: Vec<PathBuf>,
+    pub log_groups: Vec<LogErrorGroup>,
+    pub ai_messages: Vec<UiChatMessage>,
+    pub ai_busy: bool,
+    pub share_code_output: String,
+    pub workshop_lookup_result: String,
+    pub legacy_import_summary: String,
+    pub status_message: String,
+    pub dark_mode: bool,
+}
+
+impl RimCrowState {
+    pub fn bootstrap() -> Self {
+        let paths = AppPaths::resolve(None).ok();
+        let settings = paths
+            .as_ref()
+            .and_then(|p| load_settings(&p.settings_toml_path()).ok())
+            .unwrap_or_default();
+        let db = paths
+            .as_ref()
+            .and_then(|p| MainDatabase::open(&p.main_db_path()).ok());
+        let profiles = db
+            .as_ref()
+            .and_then(|d| d.list_profiles().ok())
+            .unwrap_or_default();
+        let dark_mode = settings.theme.mode != "light";
+        let locales = LocaleCatalog::load(&settings.general.language);
+
+        let mut state = Self {
+            paths,
+            settings,
+            db,
+            locales,
+            profiles,
+            active_profile_idx: 0,
+            assets_by_id: HashMap::new(),
+            active_ids: Vec::new(),
+            inactive_ids: Vec::new(),
+            temp_ids: Vec::new(),
+            selected_mod_id: None,
+            is_dirty: false,
+            simple_view: true,
+            inactive_sort_mode: ListSortMode::Default,
+            inactive_sort_asc: true,
+            active_sort_mode: ListSortMode::Default,
+            active_sort_asc: true,
+            issues: Vec::new(),
+            sort_config: SortConfig::default(),
+            sort_warnings: Vec::new(),
+            backups: Vec::new(),
+            search_hits: Vec::new(),
+            texture_summaries: Vec::new(),
+            orphaned_configs: Vec::new(),
+            log_groups: Vec::new(),
+            ai_messages: vec![UiChatMessage::new(
+                ChatRole::Assistant,
+                "歡迎使用 RimCrow Rust 原生診斷助手。請先於主頁掃描 Mod 或載入 Player.log。",
+            )],
+            ai_busy: false,
+            share_code_output: String::new(),
+            workshop_lookup_result: String::new(),
+            legacy_import_summary: String::new(),
+            status_message: "就緒".into(),
+            dark_mode,
+        };
+        state.reload_backups();
+        if state.profiles.is_empty() {
+            let (def_install, def_user) = Self::detect_default_rimworld_paths();
+            if Path::new(&def_install).is_dir() && Path::new(&def_user).is_dir() {
+                state.create_or_update_profile("Default", &def_install, &def_user, "");
+                state.scan_mods();
+            }
+        } else {
+            state.scan_mods();
+        }
+        state
+    }
+
+    pub fn current_profile(&self) -> Option<&GameProfile> {
+        self.profiles.get(self.active_profile_idx)
+    }
+
+    /// 透過 `rimcrow-platform` 跨平台偵測本機 RimWorld 預設安裝與使用者資料目錄。
+    pub fn detect_default_rimworld_paths() -> (String, String) {
+        let detected = rimcrow_platform::detect_default_rimworld_paths();
+        let install = detected
+            .game_dir
+            .map(|p| p.display().to_string())
+            .unwrap_or_default();
+        let user_data = detected
+            .config_dir
+            .and_then(|c| c.parent().map(|p| p.display().to_string()))
+            .unwrap_or_default();
+        (install, user_data)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use rimcrow_engine::load_order::{parse_mods_config_xml, write_mods_config_xml_atomic};
+    use tempfile::tempdir;
+
+    fn dummy_state() -> RimCrowState {
+        RimCrowState {
+            paths: None,
+            settings: AppSettings::default(),
+            db: Some(MainDatabase::open_in_memory().unwrap()),
+            locales: LocaleCatalog::load("zh-TW"),
+            profiles: Vec::new(),
+            active_profile_idx: 0,
+            assets_by_id: HashMap::new(),
+            active_ids: Vec::new(),
+            inactive_ids: Vec::new(),
+            temp_ids: Vec::new(),
+            selected_mod_id: None,
+            is_dirty: false,
+            simple_view: true,
+            inactive_sort_mode: ListSortMode::Default,
+            inactive_sort_asc: true,
+            active_sort_mode: ListSortMode::Default,
+            active_sort_asc: true,
+            issues: Vec::new(),
+            sort_config: SortConfig::default(),
+            sort_warnings: Vec::new(),
+            backups: Vec::new(),
+            search_hits: Vec::new(),
+            texture_summaries: Vec::new(),
+            orphaned_configs: Vec::new(),
+            log_groups: Vec::new(),
+            ai_messages: Vec::new(),
+            ai_busy: false,
+            share_code_output: String::new(),
+            workshop_lookup_result: String::new(),
+            legacy_import_summary: String::new(),
+            status_message: String::new(),
+            dark_mode: true,
+        }
+    }
+
+    #[test]
+    fn share_code_roundtrip_and_deactivate_non_core() {
+        let mut st = dummy_state();
+        st.active_ids = vec!["ludeon.rimworld".into(), "brrainz.harmony".into()];
+        st.generate_share_code();
+        let code = st.share_code_output.clone();
+        assert!(code.starts_with("RC-"));
+
+        st.deactivate_all_non_core();
+        assert_eq!(st.active_ids, vec!["ludeon.rimworld".to_string()]);
+
+        st.import_share_code(&code);
+        assert_eq!(
+            st.active_ids,
+            vec!["ludeon.rimworld".to_string(), "brrainz.harmony".to_string()]
+        );
+    }
+
+    #[test]
+    fn profile_crud_and_backup_restore() {
+        let dir = tempdir().unwrap();
+        let user_data = dir.path().join("UserData");
+        let cfg_dir = user_data.join("Config");
+        std::fs::create_dir_all(&cfg_dir).unwrap();
+        let backup_file = dir.path().join("backup_ModsConfig.xml");
+        write_mods_config_xml_atomic(
+            &backup_file,
+            "1.5.4104",
+            &["ludeon.rimworld".into(), "brrainz.harmony".into()],
+            &[],
+        )
+        .unwrap();
+
+        let mut st = dummy_state();
+        st.create_or_update_profile(
+            "主測試檔",
+            "C:\\RimWorld",
+            user_data.to_str().unwrap(),
+            "1.5",
+        );
+        assert_eq!(st.profiles.len(), 1);
+
+        st.restore_backup(&backup_file);
+        assert_eq!(st.active_ids.len(), 2);
+        let (_, saved) = parse_mods_config_xml(&cfg_dir.join("ModsConfig.xml")).unwrap();
+        assert_eq!(saved, vec!["ludeon.rimworld", "brrainz.harmony"]);
+
+        st.delete_current_profile();
+        assert!(st.profiles.is_empty());
+    }
+}

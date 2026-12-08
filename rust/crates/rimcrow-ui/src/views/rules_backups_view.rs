@@ -1,0 +1,174 @@
+//! 排序策略、規則警告、備份輪換與 `RC-` 分享碼視圖。
+
+use crate::views::RimCrowApp;
+use gpui::{Context, IntoElement, ParentElement as _, Styled as _, div};
+use gpui_component::button::{Button, ButtonVariants as _};
+use gpui_component::input::Input;
+use gpui_component::{ActiveTheme as _, Sizable as _, StyledExt as _};
+use rimcrow_engine::sorter::SortStrategy;
+
+pub fn render_rules_backups_view(
+    app: &RimCrowApp,
+    cx: &mut Context<RimCrowApp>,
+) -> impl IntoElement {
+    let border = cx.theme().border;
+    let muted_fg = cx.theme().muted_foreground;
+    let strategy = app.state.sort_config.strategy;
+    let follow_deps = app.state.sort_config.regular_mods_follow_dependencies;
+    let follow_lang = app.state.sort_config.language_packs_follow_targets;
+
+    div()
+        .flex()
+        .flex_col()
+        .flex_1()
+        .p_3()
+        .gap_3()
+        .child(
+            div()
+                .flex()
+                .items_center()
+                .gap_2()
+                .child(div().font_semibold().child("排序策略："))
+                .child(
+                    Button::new("strat-classic")
+                        .small()
+                        .label("Classic 經典")
+                        .on_click(cx.listener(|this, _, _, cx| {
+                            this.state.sort_config.strategy = SortStrategy::Classic;
+                            cx.notify();
+                        })),
+                )
+                .child(
+                    Button::new("strat-edge")
+                        .small()
+                        .label("EdgeEnhanced 邊緣增強")
+                        .on_click(cx.listener(|this, _, _, cx| {
+                            this.state.sort_config.strategy = SortStrategy::EdgeEnhanced;
+                            cx.notify();
+                        })),
+                )
+                .child(
+                    div()
+                        .text_xs()
+                        .text_color(muted_fg)
+                        .child(format!("目前：{strategy:?}")),
+                ),
+        )
+        .child(
+            div()
+                .flex()
+                .gap_2()
+                .child(
+                    Button::new("toggle-follow-deps")
+                        .small()
+                        .label(format!(
+                            "依賴貼邊: {}",
+                            if follow_deps { "開" } else { "關" }
+                        ))
+                        .on_click(cx.listener(|this, _, _, cx| {
+                            this.state.sort_config.regular_mods_follow_dependencies =
+                                !this.state.sort_config.regular_mods_follow_dependencies;
+                            cx.notify();
+                        })),
+                )
+                .child(
+                    Button::new("toggle-follow-lang")
+                        .small()
+                        .label(format!(
+                            "語言包貼邊: {}",
+                            if follow_lang { "開" } else { "關" }
+                        ))
+                        .on_click(cx.listener(|this, _, _, cx| {
+                            this.state.sort_config.language_packs_follow_targets =
+                                !this.state.sort_config.language_packs_follow_targets;
+                            cx.notify();
+                        })),
+                )
+                .child(
+                    Button::new("gen-share-code")
+                        .small()
+                        .primary()
+                        .label("產生 RC- 分享碼")
+                        .on_click(cx.listener(|this, _, _, cx| {
+                            this.state.generate_share_code();
+                            cx.notify();
+                        })),
+                ),
+        )
+        .child(
+            div()
+                .flex()
+                .items_center()
+                .gap_2()
+                .child(
+                    div()
+                        .flex_1()
+                        .child(Input::new(&app.modal_inputs.share_code).small()),
+                )
+                .child(
+                    Button::new("import-share-code")
+                        .small()
+                        .primary()
+                        .label("匯入分享碼")
+                        .on_click(cx.listener(|this, _, _, cx| {
+                            let code = this.modal_inputs.share_code.read(cx).value().to_string();
+                            this.state.import_share_code(&code);
+                            cx.notify();
+                        })),
+                ),
+        )
+        .child(
+            div()
+                .border_1()
+                .border_color(border)
+                .rounded_md()
+                .p_2()
+                .child(if app.state.share_code_output.is_empty() {
+                    "尚未產生分享碼".to_string()
+                } else {
+                    app.state.share_code_output.clone()
+                }),
+        )
+        .child(
+            div()
+                .font_semibold()
+                .child(format!("排序警告 ({})", app.state.sort_warnings.len())),
+        )
+        .children(
+            app.state
+                .sort_warnings
+                .iter()
+                .take(15)
+                .map(|w| div().text_xs().child(format!("[{}] {}", w.code, w.message))),
+        )
+        .child(
+            div()
+                .font_semibold()
+                .child(format!("ModsConfig 備份 ({})", app.state.backups.len())),
+        )
+        .children(
+            app.state
+                .backups
+                .iter()
+                .take(15)
+                .enumerate()
+                .map(|(idx, b)| {
+                    let b_path = b.path.clone();
+                    div()
+                        .flex()
+                        .items_center()
+                        .justify_between()
+                        .text_xs()
+                        .child(format!("{} ({} bytes)", b.name, b.size_bytes))
+                        .child(
+                            Button::new(("restore-backup", idx))
+                                .xsmall()
+                                .label("還原")
+                                .on_click(cx.listener(move |this, _, _, cx| {
+                                    this.state.restore_backup(&b_path);
+                                    cx.notify();
+                                })),
+                        )
+                }),
+        )
+}

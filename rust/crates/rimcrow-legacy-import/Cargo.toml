@@ -1,0 +1,16 @@
+[package]
+name = "rimcrow-legacy-import"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+rimcrow-core = { path = "../rimcrow-core" }
+rimcrow-storage = { path = "../rimcrow-storage" }
+rusqlite = { version = "0.43.0", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+
+[dev-dependencies]
+tempfile = "3"

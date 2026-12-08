@@ -1,0 +1,6 @@
+{"fn": "is_windows", "args": [], "ok": true, "post": true}
+{"fn": "is_macos", "args": [], "ok": false, "post": true}
+{"fn": "is_linux", "args": [], "ok": false, "post": true}
+{"fn": "supports_win32_ctypes", "args": [], "ok": true, "post": true}
+{"fn": "monitoring_mode", "args": [], "ok": "windows", "post": true}
+{"fn": "supports_process_monitoring", "args": [], "ok": true, "post": true}

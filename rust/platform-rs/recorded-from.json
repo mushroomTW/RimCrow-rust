@@ -1,0 +1,27 @@
+{
+  "unit": "backend/platform/",
+  "files": 2,
+  "fingerprint": "b29a162d79841931",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 6,
+  "cases_hash": "0ab16cdf500aa0db",
+  "coverage": {
+    "lines": 36,
+    "reached": 18,
+    "files": [
+      {
+        "file": "backend/platform/runtime.py",
+        "lines": 36,
+        "reached": 18,
+        "missed": "32-38, 42-45, 47-53"
+      }
+    ]
+  },
+  "generated": 6,
+  "dropped": 0,
+  "inapplicable": 0
+}

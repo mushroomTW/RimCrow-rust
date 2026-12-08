@@ -1,0 +1,92 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "backend/platform/",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "platform-rs",
+  "exports": [
+    {
+      "name": "is_windows",
+      "file": "backend/platform/runtime.py",
+      "line": 7,
+      "params": [],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "is_macos",
+      "file": "backend/platform/runtime.py",
+      "line": 11,
+      "params": [],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "is_linux",
+      "file": "backend/platform/runtime.py",
+      "line": 15,
+      "params": [],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "supports_win32_ctypes",
+      "file": "backend/platform/runtime.py",
+      "line": 19,
+      "params": [],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "monitoring_mode",
+      "file": "backend/platform/runtime.py",
+      "line": 23,
+      "params": [],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "supports_process_monitoring",
+      "file": "backend/platform/runtime.py",
+      "line": 27,
+      "params": [],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "open_uri",
+      "file": "backend/platform/runtime.py",
+      "line": 31,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "get_restart_command",
+      "file": "backend/platform/runtime.py",
+      "line": 41,
+      "reason": "reads the environment (`os.path.abspath`): the recording would hold this machine's value"
+    }
+  ],
+  "end_state": "scaffold"
+}
