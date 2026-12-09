@@ -5,6 +5,7 @@ pub mod i18n;
 pub mod models;
 pub mod package_tokens;
 pub mod path_utils;
+pub mod py_text;
 pub mod redaction;
 pub mod text_decode;
 pub mod versioning;

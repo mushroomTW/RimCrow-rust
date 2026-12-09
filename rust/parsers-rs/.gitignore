@@ -1,0 +1,13 @@
+target/
+*.node
+pkg/
+.rust-anything/
+*.so
+*.pyd
+__pycache__/
+# 錄製輸入為本機絕對路徑的測試檔（rust-anything 在暫存目錄執行，相對路徑無法使用），
+# 因此測試檔、輸入與錄製結果都由 gen_inputs.py 與 record 在每個 checkout 重新產生，不納入版本控制。
+fixtures/
+inputs.jsonl
+cases.jsonl
+recorded-from.json

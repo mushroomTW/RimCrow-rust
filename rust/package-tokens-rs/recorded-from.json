@@ -1,0 +1,27 @@
+{
+  "unit": "backend/load_order/package_tokens.py",
+  "files": 2,
+  "fingerprint": "c22cc0aeb32a8944",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 568,
+  "cases_hash": "b7bccd6b54653890",
+  "coverage": {
+    "lines": 52,
+    "reached": 52,
+    "files": [
+      {
+        "file": "backend/load_order/package_tokens.py",
+        "lines": 52,
+        "reached": 52,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 568,
+  "dropped": 0,
+  "inapplicable": 0
+}

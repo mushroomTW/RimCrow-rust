@@ -1,0 +1,1359 @@
+{"fn": "extract_major_game_version", "args": ["日本語のテキスト"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["./x/**/*.jsonHELLO"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["tab\tseparated"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["abcünïcödé"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": [""], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": [":"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["ab"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["a..b"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["😀"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["ns:key.path"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["﻿bom"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["line1\nline2"], "ok": "1", "post": true}
+{"fn": "extract_major_game_version", "args": ["  padded  "], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["é"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["hello"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["straße"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["İstanbul"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["a:b:ca:b:c"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["key_name-1"], "ok": "1", "post": true}
+{"fn": "extract_major_game_version", "args": [".leading"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["trailing.{name} has {count} items"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["ΣΊΣΥΦΟΣ"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["abHello World"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["src/a/b.tsa"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["İstanbul  padded  "], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["Hello World"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": [":ünïcödé"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["src/a/b.ts"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["./x/**/*.jsontrailing."], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["trailing."], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["ünïcödé"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["{name} has {count} itemsa:b:c"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["a😀b😀c"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["HELLO"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["abc"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["hello world"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["a"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["aba..b"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["trailing.tab\tseparated"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["./x/**/*.json"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["{name} has {count} items"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["a.b.c"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["a:b:c日本語のテキスト"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["emoji 👍🏽 mix"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["a:b:c"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["日本語のテキスト﻿bom"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["a😀b😀csrc/a/b.ts"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["ΣΊΣΥΦΟΣİstanbul"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["😀trailing."], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["key_name-1hello"], "ok": "1", "post": true}
+{"fn": "extract_major_game_version", "args": ["hello worlda"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["  padded  key_name-1"], "ok": "1", "post": true}
+{"fn": "extract_major_game_version", "args": ["İstanbul😀"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["a.b.ca:b:c"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["Hello Worldab"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["ünïcödéa😀b😀c"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["ΣΊΣΥΦΟΣé"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["abé"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["a.b.chello world"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["éa..b"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["a:b:cHELLO"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["ünïcödéa:b:c"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["abcΣΊΣΥΦΟΣ"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["  padded  .leading"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["Hello WorldHello World"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["abcé"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["abab"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["straßea:b:c"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["aba😀b😀c"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["a😀b😀c  padded  "], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["日本語のテキスト{name} has {count} items"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["abchello world"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["straße.leading"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["straßea😀b😀c"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["hello world日本語のテキスト"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": [":tab\tseparated"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["hello worldünïcödé"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["éabc"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["helloline1\nline2"], "ok": "1", "post": true}
+{"fn": "extract_major_game_version", "args": ["a.b.ca"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["straßeline1\nline2"], "ok": "1", "post": true}
+{"fn": "extract_major_game_version", "args": ["﻿bomİstanbul"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["emoji 👍🏽 mixa.b.c"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": [".leadinga"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["﻿bomHELLO"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["İstanbul.leading"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["éa:b:c"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["a:b:cstraße"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["﻿bomsrc/a/b.ts"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": [".leadingab"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["a😀b😀ca"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["trailing.trailing."], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["﻿bomabc"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": [".leading﻿bom"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["ΣΊΣΥΦΟΣtab\tseparated"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["key_name-1ΣΊΣΥΦΟΣ"], "ok": "1", "post": true}
+{"fn": "extract_major_game_version", "args": ["aa.b.c"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["emoji 👍🏽 mixHello World"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": [":{name} has {count} items"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["emoji 👍🏽 mixa"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["straßesrc/a/b.ts"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["ünïcödéhello world"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["😀Hello World"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["a.b.c:"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["İstanbula..b"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["straßehello"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["tab\tseparatedstraße"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["İstanbultrailing."], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["ahello world"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["  padded  ./x/**/*.json"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["ΣΊΣΥΦΟΣ﻿bom"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["İstanbulabc"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["src/a/b.tstrailing."], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["İstanbulab"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["emoji 👍🏽 mixünïcödé"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["a:b:cemoji 👍🏽 mix"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["hello world  padded  "], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["éemoji 👍🏽 mix"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["straßens:key.path"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["HELLOΣΊΣΥΦΟΣ"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["./x/**/*.json﻿bom"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["😀./x/**/*.json"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["a😀b😀cHELLO"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["İstanbula.b.c"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["src/a/b.tsa..b"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["./x/**/*.jsonİstanbul"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["ns:key.pathns:key.path"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["emoji 👍🏽 mixhello world"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": [":HELLO"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["tab\tseparateda"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["{name} has {count} items{name} has {count} items"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["Hello Worldtrailing."], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["helloa:b:c"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["{name} has {count} items.leading"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["ab./x/**/*.json"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["a.b.c﻿bom"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["ékey_name-1"], "ok": "1", "post": true}
+{"fn": "extract_major_game_version", "args": ["emoji 👍🏽 mix:"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["./x/**/*.jsonhello"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["key_name-1HELLO"], "ok": "1", "post": true}
+{"fn": "extract_major_game_version", "args": ["line1\nline2a😀b😀c"], "ok": "1", "post": true}
+{"fn": "extract_major_game_version", "args": [".leadingns:key.path"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["a.leading"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["a..b{name} has {count} items"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["İstanbul﻿bom"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["ΣΊΣΥΦΟΣabc"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["ns:key.pathHello World"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["HELLOhello world"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["atab\tseparated"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["éHello World"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["ΣΊΣΥΦΟΣkey_name-1"], "ok": "1", "post": true}
+{"fn": "extract_major_game_version", "args": [".leadinghello world"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["trailing.ab"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["ünïcödéstraße"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["日本語のテキストünïcödé"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["a:b:c😀"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["日本語のテキストhello world"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["key_name-1line1\nline2"], "ok": "1", "post": true}
+{"fn": "extract_major_game_version", "args": [":hello world"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["key_name-1straße"], "ok": "1", "post": true}
+{"fn": "extract_major_game_version", "args": ["a日本語のテキスト"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["ünïcödé.leading"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["İstanbulkey_name-1"], "ok": "1", "post": true}
+{"fn": "extract_major_game_version", "args": ["line1\nline2a:b:c"], "ok": "1", "post": true}
+{"fn": "extract_major_game_version", "args": ["HELLOsrc/a/b.ts"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["{name} has {count} itemsa"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["aabc"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["line1\nline2emoji 👍🏽 mix"], "ok": "1", "post": true}
+{"fn": "extract_major_game_version", "args": [".leading{name} has {count} items"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["{name} has {count} items  padded  "], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["./x/**/*.jsonHello World"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["trailing.hello"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["hello worldtrailing."], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["  padded  ns:key.path"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["src/a/b.ts.leading"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["abc  padded  "], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["a..b😀"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["ünïcödé./x/**/*.json"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["a😀b😀cİstanbul"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["İstanbulHELLO"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["HELLOhello"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["Hello World😀"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": [":Hello World"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["trailing.a😀b😀c"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["日本語のテキストstraße"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["straße日本語のテキスト"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["日本語のテキスト./x/**/*.json"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["src/a/b.tshello"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["src/a/b.tsΣΊΣΥΦΟΣ"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["a.b.chello"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["tab\tseparated  padded  "], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["./x/**/*.jsonab"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["helloΣΊΣΥΦΟΣ"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["a😀b😀ca..b"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["emoji 👍🏽 mix😀"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["tab\tseparatedemoji 👍🏽 mix"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["astraße"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": [".leadingkey_name-1"], "ok": "1", "post": true}
+{"fn": "extract_major_game_version", "args": [":ns:key.path"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["  padded  tab\tseparated"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["héllo wörld"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["👍🏽 thumbs"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["日本語"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["ılık ırmak"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["👨‍👩‍👧 family"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["a b"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["a😀b"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["a²b x½ y①"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["aⅠb Ⅻ"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["a𐐀b 𝐀bc"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["कि ٣٤"], "ok": "٣٤", "post": true}
+{"fn": "extract_major_game_version", "args": ["Iı İi"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["K K k"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["ſ s S"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["x‍y 👨‍👩‍👧"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["a b c　d"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["١٢٣ ٤٥"], "ok": "١٢٣", "post": true}
+{"fn": "extract_major_game_version", "args": ["𝟘𝟙 ²³"], "ok": "𝟘𝟙", "post": true}
+{"fn": "extract_major_game_version", "args": ["snake_case foo-bar o'neil"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["ǅungla Ǆ"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["one\r\ntwo threefour"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["café café"], "ok": "", "post": true}
+{"fn": "extract_major_game_version", "args": ["ΣΑΣ σας ς"], "ok": "", "post": true}
+{"fn": "matches_major_game_version", "args": ["Hello World", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["a..b", "😀"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["ΦΟΣemoji 👍🏽 mix", "ΣΊΣΥΦΟΣemoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["ab", "a.b.c"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["", "a.b.cline1\nline2"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["HELLOa:b:c", "abcsrc/a/b.ts"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["  padded  ", " "], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["hello", ".leading"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["  padded  ", "src/a/b.ts"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["line1\nline2Hello World", "trailing."], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["trailing.", "Hello World"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["src/a/b.ts", "İstanbul"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["key_name-1", "😀"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["a..b", "key_name-1"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["{name} has {count} items", "ns:key.path"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["a😀b😀c", ".leading"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["ünïcödé", "a"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["é", "a..b"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["abc", "tab\tseparated"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["a", "a"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["a.b.c", "tab\tseparatedtrailing."], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": [".le", ".leading"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["key_name-1", "./x/**/*.json"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["日本語のテキスト./x/**/*.json", "HELLO"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["src/a/b.ts", "a😀b😀c"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["a:b:c", "a😀b😀c😀"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["Hello World", "İstanbulünïcödé"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": [".leading", "emoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["😀", "😀"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["İstanbul", "{name} has {count} items"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["ns:key.path", "Hello World"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["b:c", "a:b:c"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["hello", ":"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["straße", "ß"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["src/a/b.tsΣΊΣΥΦΟΣ", "Φ"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": [".leading", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["😀ab", "ab"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["ns:key.path", "straße😀"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["a", "﻿bom  padded  "], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["abc", "a:b:c"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["helloa", "a..b"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["a:b:c", "hello"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["a:b:c", "tab\tseparated"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["ΣΊΣΥΦΟΣ", "aline1\nline2"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["Hello World", "a.b.c"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["a😀b😀c", "a😀b😀c"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["hello日本語のテキスト", "a..b"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["straße", "a..b"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["﻿bom", "om"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": [":", ":"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["﻿bomline1\nline2", "line1\nline2ünïcödé"], "ok": true, "post": true}
+{"fn": "matches_major_game_version", "args": ["ns:key.path", "emoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["", "HELLO"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["日本", "日本語のテキスト"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["{name} has {count} items", ":hello"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["日本語のテキスト", "😀"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["key_name-1", "ns:key.pathemoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["a:b:c", "line1\nline2.leading"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["NS:K", "ns:key.path"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["ding", ".leading"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": [".leading", "hello"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["hello", "src/a/b.ts"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["Hello World", "éhello"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["ΣΊΣΥΦΟΣ", "key_name-1a.b.c"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["a", "line1\nline2"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["abc", "Hello World"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["é", "﻿bom"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": [":", "a:b:c"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["﻿bom", "﻿"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["trailing.", "NG."], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["/b.", "src/a/b.ts"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["src/a/b.tsabc", "İstanbul"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": [".leading", "ns:key.patha.b.c"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": [".leading", "ading"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["abkey_name-1", "BKEY_NA"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["hello world", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["İstanbul", "İsta"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["a..b", "hello worldΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["a😀b😀c", "straßeline1\nline2"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["..", "a..b"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["line1\nline2", "a😀b😀c"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["hello world", "a.b.c"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["ab", "  padded  "], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["a", "é"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["a", "abc"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["﻿bom:", "m:"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["é", "É"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["ΣΊΣΥΦΟΣhello", "a"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["line1\nline2", "ab"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["a:b:c", "trailing.line1\nline2"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["c", "a:b:c"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": [":😀", "line1\nline2"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["abcΣΊΣΥΦΟΣ", "ab"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["x", "emoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["a:b:c", "😀"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["m", "key_name-1"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["a..b", "a"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["trailing.", "hello world"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["straßekey_name-1", "abc"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["﻿bom", "tab\tseparated"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["line1\nline2", "Hello World"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["İstanbul", "Hello World"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["日本語のテキスト", "ス"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["a..b", "a😀b😀c"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["ne", "line1\nline2"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["hello world", "tab\tseparated"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["ünïcödé", "key_name-1"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["a:b:c", "c"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["./x/**/*.json.leading", "./x/**/*.json"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["ello w", "hellohello world"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["İstanbulhello", "./x/**/*.json"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["﻿boma:b:c", "ma:b"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["abc", "ünïcödékey_name-1"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["  padded  ", "key_name-1"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["key_name-1ns:key.path", "Hello World"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["Υ", "ΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["./x/**/*.json", "Hello World"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": [":trailing.", "abkey_name-1"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["日本語のテキスト", "key_name-1a..b"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["ns:key.path", "a:b:chello world"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["./x/**/*.jsonΣΊΣΥΦΟΣ", "a😀b😀cline1\nline2"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["a.b.c", ".b."], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["ns:key.path", "ünïcödé"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["", "a..b"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["atrailing.", "a..bHELLO"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["./x/**/*.json", "*/*.js"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["emoji 👍🏽 mix", "trailing."], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["tab\tseparated", "  padded  "], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["a:b:c  p", "a:b:c  padded  "], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["ab", "tab\tseparatedabc"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["abc.leading", ".leading"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["./x/**/*.json", ".leadingünïcödé"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["日本語のテキストa:b:c", "hello world.leading"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["  padded  ", "trailing.ΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["ns:key.path", "TH"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["a.b.c", "A"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["src/a/b.ts", "ab"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["Hello Worldİstanbul", "HELLO"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["hello", "a:b:cns:key.path"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["straße", "😀"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["İstanbul./x/**/*.json", "{name} has {count} items"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["line1\nline2", "in"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["ji 👍🏽 ", "emoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["tab\tseparated", ".leading"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["rai", "trailing."], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["  padded  ", "a..b"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["tab\tseparated", "ns:key.patha"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["key_name-1", "a.b.c"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["hello world", "  padded  "], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["a.b.c", "hello"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["abc", "emoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["İstanbul", "straße"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["a:b:c", "line1\nline2"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["O", "HELLO"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["a😀b😀c", "ab"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["line1\nline2", "İstanbul"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["abé", "tab\tseparatedab"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["ab", "ab"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["straße﻿bom", "İstanbula"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["abc", "a..b"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["line1\nline2", "trailing."], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["  padded  ", "ded "], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["key_name-1trailing.", "  padded  "], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["a:b:cstraße", "hello world"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["O", "src/a/b.tsHELLO"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["item", "{name} has {count} items"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["HELLO", "src/a/b.ts"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["  padded  ", "d "], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["./x/**/*.json", "﻿bom"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["ΊΣΥΦΟΣ", "helloΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["HELLO", "  padded  "], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["abcHELLO", ".leading"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["src/a/b.ts", "a.b.c"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["y.pa", "ns:key.path"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["ns:key.path", "trailing."], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["", "ab"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["  padded  ", "﻿bom"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": [".leading", "a:b:c"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["hello world", ".leading"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["trailing.{name} has {count} items", "a..b"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["a:b:c", "src/a/b.ts"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["a.b.c", "hello world"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["key_name-1", "abcsrc/a/b.ts"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["İstanbul", "  padded  ns:key.path"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["", "ünïcödé"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["emoji 👍🏽 mix", "Hello World"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["abc", "ns:key.path"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": [".leading", "﻿bomemoji 👍🏽 mix"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["eadin", ".leading"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["日本語のテキスト", "  padded  "], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["trailing.abc", "HELLOa..b"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["./x/**/*.jsonab", "HELLO"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["straße", "a"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["日本語のテキストa:b:c", "trailing.a"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["WORLD", "hello world"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["ELLO", "{name} has {count} itemshello"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["İstanbul", "tab\tseparated"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["./x/**/*.json", "ΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["a..b", "..b"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["a..b", "src/a/b.ts"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["héllo wörld", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["👍🏽 thumbs", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["日本語", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["é", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["İstanbul", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["straße", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["ılık ırmak", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["👨‍👩‍👧 family", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["a b", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["ΣΊΣΥΦΟΣ", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["a😀b", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["﻿bom", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["a²b x½ y①", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["aⅠb Ⅻ", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["a𐐀b 𝐀bc", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["कि ٣٤", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["Iı İi", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["K K k", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["ſ s S", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["x‍y 👨‍👩‍👧", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["a b c　d", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["١٢٣ ٤٥", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["𝟘𝟙 ²³", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["snake_case foo-bar o'neil", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["ǅungla Ǆ", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["one\r\ntwo threefour", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["café café", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["ΣΑΣ σας ς", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["Hello World", "héllo wörld"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["Hello World", "👍🏽 thumbs"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["Hello World", "日本語"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["Hello World", "é"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["Hello World", "İstanbul"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["Hello World", "straße"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["Hello World", "ılık ırmak"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["Hello World", "👨‍👩‍👧 family"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["Hello World", "a b"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["Hello World", "ΣΊΣΥΦΟΣ"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["Hello World", "a😀b"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["Hello World", "﻿bom"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["Hello World", "a²b x½ y①"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["Hello World", "aⅠb Ⅻ"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["Hello World", "a𐐀b 𝐀bc"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["Hello World", "कि ٣٤"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["Hello World", "Iı İi"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["Hello World", "K K k"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["Hello World", "ſ s S"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["Hello World", "x‍y 👨‍👩‍👧"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["Hello World", "a b c　d"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["Hello World", "١٢٣ ٤٥"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["Hello World", "𝟘𝟙 ²³"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["Hello World", "snake_case foo-bar o'neil"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["Hello World", "ǅungla Ǆ"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["Hello World", "one\r\ntwo threefour"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["Hello World", "café café"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["Hello World", "ΣΑΣ σας ς"], "ok": false, "post": true}
+{"fn": "version_preference_key", "args": ["HELLO", ["a.b.c"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["ab", []], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["key_name-1ns:key.path", []], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["tab\tseparatedtab\tseparated", {"$undefined": true}], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["😀", {"$undefined": true}], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["abc", ["line1\nline2", "日本語のテキスト", "ünïcödé"]], "ok": {"$tuple": [0, 1, 0, 1]}, "post": true}
+{"fn": "version_preference_key", "args": ["a:b:c", {"$undefined": true}], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["key_name-1", ["ΣΊΣΥΦΟΣ"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["emoji 👍🏽 mix", ["hello", "Hello World", ".leading"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["line1\nline2﻿bom", ["src/a/b.ts", "a..b", "trailing."]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["ns:key.path", {"$undefined": true}], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["key_name-1", ["日本語のテキスト", "HELLOhello"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["  padded  ", []], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": [":", {"$undefined": true}], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["straße", ["Hello Worldsrc/a/b.ts", "ΣΊΣΥΦΟΣ"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["emoji 👍🏽 mix", ["a", "😀", "hello"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["./x/**/*.jsonab", ["a:b:c", "a:b:c", "ünïcödé"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["😀", []], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["ΣΊΣΥΦΟΣns:key.path", {"$undefined": true}], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["", ["a:b:c", "hello", ".leading"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["日本語のテキストa..b", ["ns:key.path"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["key_name-1", ["ab", "a..b"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["HELLOa😀b😀c", ["line1\nline2emoji 👍🏽 mix", "Hello World", "a:b:c"]], "ok": {"$tuple": [0, 1, 0, 1]}, "post": true}
+{"fn": "version_preference_key", "args": ["a.b.c", []], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["line1\nline2", ["😀", "😀"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["tab\tseparated", []], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["﻿bom", {"$undefined": true}], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["emoji 👍🏽 mixa", ["straße", "﻿bom"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["a..b", []], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["﻿bom", [":", "straße", ":"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["a..b😀", ["emoji 👍🏽 mix", "trailing."]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["ab", ["ab", "a😀b😀c", "tab\tseparatedhello world"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["emoji 👍🏽 mix", ["abc", "trailing.", "straße"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["HELLO", ["hello worldemoji 👍🏽 mix", "hello world", "ns:key.path"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["src/a/b.ts", ["key_name-1", "İstanbul", "﻿bom"]], "ok": {"$tuple": [0, 1, 0, 1]}, "post": true}
+{"fn": "version_preference_key", "args": ["key_name-1", ["tab\tseparated", "key_name-1", "😀"]], "ok": {"$tuple": [3, 1, 0, 1]}, "post": true}
+{"fn": "version_preference_key", "args": ["HELLO", ["./x/**/*.json", "{name} has {count} items", "ns:key.path"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["İstanbul", {"$undefined": true}], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["key_name-1", {"$undefined": true}], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["hello worldΣΊΣΥΦΟΣ", ["ΣΊΣΥΦΟΣa", "abc", "😀a😀b😀c"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["ab", ["./x/**/*.json", "ünïcödé", "HELLO日本語のテキスト"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["日本語のテキストtrailing.", ["src/a/b.ts", "straße"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["hello world😀", [".leadinghello world", "HELLOİstanbul", "a.b.c"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["{name} has {count} items", ["emoji 👍🏽 mix", "tab\tseparated", "Hello World"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["😀", ["ünïcödé"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["hello world", ["a:b:c", "  padded  ", "İstanbul"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["ΣΊΣΥΦΟΣ", {"$undefined": true}], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["./x/**/*.json", ["Hello Worldkey_name-1"]], "ok": {"$tuple": [0, 1, 0, 1]}, "post": true}
+{"fn": "version_preference_key", "args": [".leading", ["ΣΊΣΥΦΟΣ", "a.b.ckey_name-1", "hello world"]], "ok": {"$tuple": [0, 1, 0, 1]}, "post": true}
+{"fn": "version_preference_key", "args": ["aba", ["  padded  ", "  padded  ", "line1\nline2"]], "ok": {"$tuple": [0, 1, 0, 1]}, "post": true}
+{"fn": "version_preference_key", "args": ["ünïcödé", ["ΣΊΣΥΦΟΣünïcödé"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["src/a/b.ts", []], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["a.b.c", {"$undefined": true}], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["ab", {"$undefined": true}], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["", {"$undefined": true}], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["Hello World", ["src/a/b.tshello", ".leading", "ünïcödé😀"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["hello world", ["hello world"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["line1\nline2a", ["src/a/b.ts"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["{name} has {count} items", ["﻿bom"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["Hello World", []], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["Hello World", ["a:b:c", "  padded  "]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["hello world", ["hello"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["ünïcödé", []], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["ns:key.pathtrailing.", ["日本語のテキストa.b.c", "hello worldhello", "key_name-1"]], "ok": {"$tuple": [0, 1, 0, 1]}, "post": true}
+{"fn": "version_preference_key", "args": [".leadingHello World", ["emoji 👍🏽 mix", "key_name-1"]], "ok": {"$tuple": [0, 1, 0, 1]}, "post": true}
+{"fn": "version_preference_key", "args": [".leading", {"$undefined": true}], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["hello world", {"$undefined": true}], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["hello", ["line1\nline2", "emoji 👍🏽 mixkey_name-1", "a"]], "ok": {"$tuple": [0, 1, 0, 1]}, "post": true}
+{"fn": "version_preference_key", "args": ["  padded  ", ["./x/**/*.json", "key_name-1"]], "ok": {"$tuple": [0, 1, 0, 1]}, "post": true}
+{"fn": "version_preference_key", "args": ["./x/**/*.json", [":"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["a:b:c", ["é"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["emoji 👍🏽 mix", ["abc"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["trailing.", ["é"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["a..b", [":"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["Hello World", {"$undefined": true}], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["hello", ["straße", "İstanbul"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["tab\tseparatedtrailing.", {"$undefined": true}], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["ΣΊΣΥΦΟΣ", ["trailing."]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["Hello World", [".leadingé", "ünïcödé"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["key_name-1", ["ünïcödé", ""]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["a:b:c", ["  padded  "]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["a..b", ["a😀b😀c", "日本語のテキスト"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["emoji 👍🏽 mix", ["{name} has {count} items", "./x/**/*.json{name} has {count} items", "trailing.hello"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["é", {"$undefined": true}], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["日本語のテキスト", ["ünïcödé"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["emoji 👍🏽 mix", []], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["emoji 👍🏽 mix", {"$undefined": true}], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["ΣΊΣΥΦΟΣ", []], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["straße", ["./x/**/*.json", ""]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["straße", {"$undefined": true}], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["a😀b😀c", {"$undefined": true}], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["{name} has {count} items", ["a.b.csrc/a/b.ts", "a.b.c", "HELLO"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["HELLO", {"$undefined": true}], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["src/a/b.ts", {"$undefined": true}], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["straße", []], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["a..b", {"$undefined": true}], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["hello world", ["HELLO", "﻿bom", "﻿bom"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": [".leadinga:b:c", ["abc", "日本語のテキスト"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["HELLOsrc/a/b.ts", {"$undefined": true}], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["{name} has {count} items﻿bom", []], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["line1\nline2a..b", ["{name} has {count} items", "key_name-1ünïcödé", "hello world"]], "ok": {"$tuple": [3, 1, 0, 1]}, "post": true}
+{"fn": "version_preference_key", "args": ["hello", ["日本語のテキスト", "日本語のテキスト", "é"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["a.b.c", ["./x/**/*.json", "日本語のテキスト", "日本語のテキスト"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["Hello World", ["a😀b😀c", "tab\tseparated"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["a:b:c", ["ünïcödé", "ab"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["key_name-1", ["éabc", "{name} has {count} itemsline1\nline2", "hello"]], "ok": {"$tuple": [3, 1, 0, 1]}, "post": true}
+{"fn": "version_preference_key", "args": ["a..bsrc/a/b.ts", ["İstanbul", "日本語のテキスト", "ünïcödé"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["😀", ["é"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["a😀b😀c", ["İstanbul", "  padded  ünïcödé"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": [".leading", []], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["a.b.c", ["tab\tseparated", "trailing."]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["a.b.c", ["日本語のテキスト{name} has {count} items", "trailing."]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["İstanbul", ["src/a/b.ts", "trailing.😀", "trailing."]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["a😀b😀c", ["  padded  ", ":", "a"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": [":ns:key.path", {"$undefined": true}], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["  padded  ", ["ünïcödé", "hello", "hello world"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["trailing.", {"$undefined": true}], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["emoji 👍🏽 mix", ["ünïcödé"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["İstanbul", ["tab\tseparated", "a:b:c", "😀"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["HELLO:", []], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": [":", []], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["tab\tseparated", {"$undefined": true}], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["ns:key.path", []], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": [".leading", ["key_name-1emoji 👍🏽 mix", "😀", "line1\nline2"]], "ok": {"$tuple": [0, 1, 0, 1]}, "post": true}
+{"fn": "version_preference_key", "args": ["trailing.日本語のテキスト", ["{name} has {count} items", "./x/**/*.json"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["a", []], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["HELLO", ["a..b", "tab\tseparated"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["日本語のテキスト", ["hello", "a"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["é", []], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["emoji 👍🏽 mix  padded  ", ["﻿bom"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["ab", ["emoji 👍🏽 mix"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["hello worlda:b:c", ["ab"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["{name} has {count} items", {"$undefined": true}], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["ab", ["😀", "src/a/b.ts", "😀"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["./x/**/*.json", ["trailing.", "./x/**/*.json", "{name} has {count} items"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["abc", ["😀", "日本語のテキスト"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["ns:key.path", ["abc", "日本語のテキスト", "é"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["ahello", {"$undefined": true}], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["key_name-1", []], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["hello", {"$undefined": true}], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["hello world", ["emoji 👍🏽 mix", "./x/**/*.jsona.b.c", "a"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": [":", ["emoji 👍🏽 mix", "tab\tseparated", "  padded  "]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["{name} has {count} items", ["a.b.c", "ΣΊΣΥΦΟΣ"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": [".leading", ["key_name-1", "./x/**/*.json./x/**/*.json", "a:b:c"]], "ok": {"$tuple": [0, 1, 0, 1]}, "post": true}
+{"fn": "version_preference_key", "args": ["tab\tseparateda", {"$undefined": true}], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["é", ["Hello World", "abc"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": [".leading日本語のテキスト", {"$undefined": true}], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["", ["ünïcödé"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["Hello World", ["a"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["a😀b😀c", ["straßea😀b😀c", "HELLO"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["./x/**/*.json", {"$undefined": true}], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["a", ["﻿bom", "a", "Hello World"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["key_name-1ns:key.path", {"$undefined": true}], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["line1\nline2", ["hello", "İstanbul", ":"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["ns:key.path", ["hello", "  padded  ", "a"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["😀", ["ΣΊΣΥΦΟΣ", "日本語のテキスト"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["key_name-1", [":", "日本語のテキスト", "HELLO"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["﻿bom", ["./x/**/*.json"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["{name} has {count} items", ["abc", "trailing."]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["line1\nline2", ["日本語のテキストhello world"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["a..b", ["  padded  "]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["./x/**/*.jsontrailing.", ["é"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["a.b.c", ["hello"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["Hello World", ["tab\tseparated"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["abc", {"$undefined": true}], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["a..b", ["key_name-1ns:key.path", "straße", "HELLO"]], "ok": {"$tuple": [0, 1, 0, 1]}, "post": true}
+{"fn": "version_preference_key", "args": ["é", ["tab\tseparated"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["İstanbul", ["HELLO", ""]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["abc", []], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["ünïcödé", {"$undefined": true}], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["a😀b😀c", []], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["a.b.c", ["😀"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["İstanbul", ["İstanbul", "﻿bom", "a.b.c"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["trailing.HELLO", ["a😀b😀c", "key_name-1", "İstanbulHello World"]], "ok": {"$tuple": [0, 1, 0, 1]}, "post": true}
+{"fn": "version_preference_key", "args": ["  padded  ", ["src/a/b.ts"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": [".leadinga.b.c", ["key_name-1", "日本語のテキスト", "HELLO"]], "ok": {"$tuple": [0, 1, 0, 1]}, "post": true}
+{"fn": "version_preference_key", "args": ["hello world", ["﻿bom", "straße", "ab😀"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["ünïcödé", ["emoji 👍🏽 mix"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["HELLO", ["日本語のテキスト", "{name} has {count} items", "a:b:ca"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["ünïcödéns:key.path", ["abcHELLO", "ΣΊΣΥΦΟΣ"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["Hello World", ["hello world", "ns:key.path"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["straße", ["İstanbul", "hello world", "a..b"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["tab\tseparatedabc", {"$undefined": true}], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["emoji 👍🏽 mix", ["ünïcödé", "ünïcödéabc", "absrc/a/b.ts"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": [":", ["abc", "﻿bom"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["abchello", []], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["emoji 👍🏽 mix", ["hello worldhello"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["﻿bom", ["ns:key.path", "ab"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["a:b:c", ["ünïcödé"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["a", {"$undefined": true}], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["  padded  ", ["ésrc/a/b.ts", ".leading"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["a.b.c", ["HELLO"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["hello", ["./x/**/*.json"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": [".leading", ["HELLO"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["line1\nline2ünïcödé", {"$undefined": true}], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["ΣΊΣΥΦΟΣ", ["emoji 👍🏽 mix", "日本語のテキスト"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["abc", ["Hello World", "straße", ":"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["日本語のテキスト", ["HELLO", "İstanbul", "😀hello world"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["key_name-1", ["ΣΊΣΥΦΟΣ", "  padded  ", "a"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["﻿bom", []], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["héllo wörld", ["a.b.c"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["👍🏽 thumbs", ["a.b.c"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["日本語", ["a.b.c"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["", ["a.b.c"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["é", ["a.b.c"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["İstanbul", ["a.b.c"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["straße", ["a.b.c"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["ılık ırmak", ["a.b.c"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["👨‍👩‍👧 family", ["a.b.c"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["a b", ["a.b.c"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["ΣΊΣΥΦΟΣ", ["a.b.c"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["a😀b", ["a.b.c"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["﻿bom", ["a.b.c"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["a²b x½ y①", ["a.b.c"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["aⅠb Ⅻ", ["a.b.c"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["a𐐀b 𝐀bc", ["a.b.c"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["कि ٣٤", ["a.b.c"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["Iı İi", ["a.b.c"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["K K k", ["a.b.c"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["ſ s S", ["a.b.c"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["x‍y 👨‍👩‍👧", ["a.b.c"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["a b c　d", ["a.b.c"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["١٢٣ ٤٥", ["a.b.c"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["𝟘𝟙 ²³", ["a.b.c"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["snake_case foo-bar o'neil", ["a.b.c"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["ǅungla Ǆ", ["a.b.c"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["one\r\ntwo threefour", ["a.b.c"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["café café", ["a.b.c"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["ΣΑΣ σας ς", ["a.b.c"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["HELLO", []], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "version_preference_key", "args": ["HELLO", ["b", "a", "B", "é", "10", "9", "a"]], "ok": {"$tuple": [0, 10, 0, 2]}, "post": true}
+{"fn": "score_version_support", "args": ["日本語のテキスト", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": [".leading", ["straße", "a..b"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": [":src/a/b.ts", ["tab\tseparated", "a:b:c"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["HELLO", ["İstanbul", "İstanbul", "tab\tseparated./x/**/*.json"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["tab\tseparated{name} has {count} items", ["abemoji 👍🏽 mix"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["a..b", []], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["line1\nline2日本語のテキスト", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["src/a/b.ts", ["hello"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["hello world", ["İstanbultrailing.", "ΣΊΣΥΦΟΣ", "日本語のテキスト"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["hello world", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["trailing.", ["./x/**/*.json", "abc", ""]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["line1\nline2", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["hello日本語のテキスト", []], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": [":", ["a😀b😀cünïcödé", "ab", "a😀b😀c"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["İstanbul", ["", "﻿bomtab\tseparated", "a..bhello world"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["a..b", ["hello"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["ΣΊΣΥΦΟΣ", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["src/a/b.ts", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["a", ["line1\nline2"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["hello", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["İstanbul", []], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["  padded  ", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["src/a/b.tsline1\nline2", ["Hello World", "  padded  日本語のテキスト"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["key_name-1", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": [".leadinghello", []], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": [".leading", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["a:b:c", ["trailing.", "hello", "ns:key.pathabc"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["HELLOhello world", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["Hello World", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["Hello World", ["./x/**/*.json", "hello world"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["tab\tseparated", ["😀", "HELLO"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["trailing.", []], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["{name} has {count} items", []], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["HELLOhello", [".leadingstraße"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["ns:key.path", ["hello world", "trailing."]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["İstanbul", ["key_name-1"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["HELLO", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["tab\tseparatedstraße", []], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["😀", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["a😀b😀cHELLO", []], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["emoji 👍🏽 mix", ["tab\tseparated"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["ΣΊΣΥΦΟΣ", ["", "", "a"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["a😀b😀c", ["a.b.c", ":", "trailing."]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["é", []], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["Hello World", ["ns:key.path"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["ΣΊΣΥΦΟΣhello", ["hello world"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["hello world", ["ünïcödé", "hello"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["emoji 👍🏽 mix", []], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["日本語のテキストns:key.path", []], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["tab\tseparated", ["日本語のテキスト", "İstanbul", "HELLO"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["İstanbul", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["😀", ["tab\tseparated😀", "trailing.İstanbul", "﻿bomΣΊΣΥΦΟΣ"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["tab\tseparated", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["src/a/b.ts", ["key_name-1", "straße", "İstanbul"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["a:b:c", ["./x/**/*.json", "straße", "ünïcödékey_name-1"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["straße", ["ab"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["a", ["src/a/b.ts", "a:b:c"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["key_name-1", ["日本語のテキスト", "İstanbul", "a.b.c"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["hello worldHELLO", ["a:b:c"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["hello", ["日本語のテキスト"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["日本語のテキスト", ["ns:key.path"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["İstanbul", ["straße", "hello world"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["", []], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["  padded  ", ["日本語のテキスト"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["ns:key.path", []], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["line1\nline2", ["a😀b😀c", "ns:key.path"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["line1\nline2", []], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["é", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["abc", []], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["key_name-1", [".leading", "ns:key.path"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["tab\tseparated", ["line1\nline2abc", "abab"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["straße", ["ΣΊΣΥΦΟΣ", ""]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["a.b.c", ["﻿bomİstanbul", "Hello World", "abc"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["İstanbul", ["trailing.", "a.b.c", ""]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": [":", []], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["hello", ["a:b:cHELLO", "ns:key.path", "src/a/b.ts"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["a:b:c", ["ns:key.path"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["{name} has {count} items", ["  padded  ", "a.b.c", "trailing.HELLO"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["é", ["tab\tseparatedns:key.path", "key_name-1", "{name} has {count} items  padded  "]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["trailing.", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["﻿bom", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["ab﻿bom", ["trailing."]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["a.b.c", ["straße", "a.b.c"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["a.b.cemoji 👍🏽 mix", ["src/a/b.ts", "a.b.cHELLO"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["a..b", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["日本語のテキスト", ["a😀b😀c"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["./x/**/*.json", ["HELLO", "😀", "a.b.c"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["helloa😀b😀c", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["emoji 👍🏽 mixa.b.c", []], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["ΣΊΣΥΦΟΣ", []], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["ünïcödé", []], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["a", ["HELLO", "日本語のテキスト", "hello"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["ünïcödé", ["tab\tseparated", "日本語のテキストa", "a"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["{name} has {count} items", ["日本語のテキスト"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["😀", ["😀", "a.b.c"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["hello", ["./x/**/*.json"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["a:b:c.leading", [".leading日本語のテキスト"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["emoji 👍🏽 mix", ["src/a/b.ts", "src/a/b.ts"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["{name} has {count} items", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["  padded  ", ["HELLO", "hello world"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["line1\nline2", ["HELLO", "ns:key.pathİstanbul"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["a", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["é", [":", "HELLO"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["hello world", ["", "aba:b:c"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["Hello Worlda", []], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["a:b:c", ["a😀b😀c", "ΣΊΣΥΦΟΣ", "é"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["key_name-1key_name-1", ["ΣΊΣΥΦΟΣ", "ΣΊΣΥΦΟΣa:b:c"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["a😀b😀c", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["a.b.c", ["HELLO"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["a😀b😀ckey_name-1", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["a:b:c", []], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["ab", ["ΣΊΣΥΦΟΣ", "日本語のテキスト", "é"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["a..bemoji 👍🏽 mix", []], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["hello", []], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["hello", ["a😀b😀c"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["HELLO", ["Hello World"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["HELLO", []], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": [":", ["İstanbul", "Hello World", "emoji 👍🏽 mix"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["é", ["./x/**/*.json", "a:b:c", "ΣΊΣΥΦΟΣ"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["İstanbul", ["hello world", "  padded  ./x/**/*.json"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["İstanbul", ["tab\tseparatedΣΊΣΥΦΟΣ", "a"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["  padded  ", []], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["tab\tseparated", ["ünïcödé"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["{name} has {count} items", ["a:b:c"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["emoji 👍🏽 mix", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["hello worlda.b.c", ["😀", ".leading", "ab"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["a.b.c", ["emoji 👍🏽 mixtrailing.", "./x/**/*.json"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["ns:key.path", ["ünïcödé", "tab\tseparated"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["straße", ["hello"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["key_name-1", []], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["./x/**/*.json", ["é", "é"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["a😀b😀c./x/**/*.json", ["hello", "emoji 👍🏽 mix"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["a:b:c", ["é"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["Hello World", ["emoji 👍🏽 mix", "key_name-1", "a😀b😀c.leading"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["éemoji 👍🏽 mix", ["a..b"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["hello", ["abc", "src/a/b.ts", "éhello world"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["line1\nline2abc", ["HELLO", "{name} has {count} items", "abc"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["./x/**/*.json", []], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["日本語のテキスト", []], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["Hello World", ["key_name-1a😀b😀c", "ns:key.path", "a😀b😀c"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["a.b.c", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["src/a/b.ts", ["./x/**/*.json", "ΣΊΣΥΦΟΣtrailing.", "ns:key.path"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["tab\tseparated", ["a.b.c", "  padded  "]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["straßea😀b😀c", ["{name} has {count} itemsa:b:c", "src/a/b.tsstraße", "abc"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["emoji 👍🏽 mix", ["trailing."]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["ns:key.path.leading", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["a.b.c./x/**/*.json", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["ünïcödéabc", ["a.b.c", "a..b", "a..b日本語のテキスト"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["Hello World", []], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["ns:key.pathünïcödé", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["./x/**/*.json", ["aünïcödé", "line1\nline2"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["key_name-1", ["tab\tseparated", "hello", "ünïcödéline1\nline2"]], "ok": 2, "post": true}
+{"fn": "score_version_support", "args": ["a.b.c", ["日本語のテキスト", "ünïcödé"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["日本語のテキスト", ["Hello World", "ab"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": [":", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["﻿bomhello world", []], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": [":ΣΊΣΥΦΟΣ", ["﻿bomé"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["﻿bom", ["😀"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["﻿bom", ["key_name-1", "src/a/b.ts", "ab"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["./x/**/*.json", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["a", ["", "é", "tab\tseparated"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["日本語のテキストHello World", ["日本語のテキスト", "ünïcödé"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["abc", ["a.b.c", "﻿bom", "a.b.c"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["﻿bom", ["a..b", "İstanbul", "key_name-1"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["a.b.c", []], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["abc", ["straße", "a.b.c", "  padded  "]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["éa.b.c", []], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["hello world", ["😀", "HELLO", "tab\tseparated"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["straße", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["İstanbul", ["{name} has {count} items", "a..btab\tseparated", "./x/**/*.json"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["a.b.c./x/**/*.json", ["é"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["key_name-1a..b", ["Hello World", "HELLOhello world", "key_name-1"]], "ok": 2, "post": true}
+{"fn": "score_version_support", "args": ["é", [".leading", "abc", "ab"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["﻿bomemoji 👍🏽 mix", ["﻿bom", "./x/**/*.jsonHello World"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["a😀b😀c", []], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["a:b:c", ["  padded  "]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["a..b", ["ns:key.pathstraße", "a.b.c"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["﻿bom", ["straße", "key_name-1"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["ababc", []], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["a..b", ["ab"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["key_name-1a😀b😀c", []], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["tab\tseparatedabc", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["straße😀", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["{name} has {count} itemsa😀b😀c", ["hello", "﻿bom"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["straße", ["İstanbula..b"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["trailing.", ["", "😀", "a:b:c"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": [":", ["  padded  ", ":", "😀"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["😀ΣΊΣΥΦΟΣ", ["{name} has {count} items", "emoji 👍🏽 mix", "İstanbul"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["abca.b.c", ["line1\nline2", "straße"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["ab", []], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["  padded  ", ["key_name-1", "ésrc/a/b.ts", "{name} has {count} items"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["😀", []], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["😀", ["tab\tseparated", "hello world"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["tab\tseparated", ["straße"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["a😀b😀c", ["﻿bom"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["{name} has {count} items", ["trailing."]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["ns:key.pathtrailing.", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["a:b:c", [".leading"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["ünïcödé", ["src/a/b.ts", "abc", "a.b.cünïcödé"]], "ok": 0, "post": true}
+{"fn": "score_version_support", "args": ["héllo wörld", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["👍🏽 thumbs", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["日本語", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["ılık ırmak", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["👨‍👩‍👧 family", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["a b", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["a😀b", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["a²b x½ y①", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["aⅠb Ⅻ", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["a𐐀b 𝐀bc", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["कि ٣٤", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["Iı İi", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["K K k", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["ſ s S", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["x‍y 👨‍👩‍👧", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["a b c　d", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["١٢٣ ٤٥", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["𝟘𝟙 ²³", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["snake_case foo-bar o'neil", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["ǅungla Ǆ", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["one\r\ntwo threefour", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["café café", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["ΣΑΣ σας ς", {"$undefined": true}], "ok": 1, "post": true}
+{"fn": "score_version_support", "args": ["日本語のテキスト", ["b", "a", "B", "é", "10", "9", "a"]], "ok": 0, "post": true}
+{"fn": "extract_major_game_version", "args": ["1.5.4069 rev95"], "ok": "1.5", "post": true}
+{"fn": "matches_major_game_version", "args": ["1.5.4069 rev95", "1.5"], "ok": true, "post": true}
+{"fn": "matches_major_game_version", "args": ["1.5.4069 rev95", "1.5.4069"], "ok": true, "post": true}
+{"fn": "matches_major_game_version", "args": ["1.5.4069 rev95", "1.6"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["1.5.4069 rev95", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["1.5.4069 rev95", "abc"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["1.5.4069 rev95", "١.٥"], "ok": false, "post": true}
+{"fn": "extract_major_game_version", "args": ["1.6"], "ok": "1.6", "post": true}
+{"fn": "matches_major_game_version", "args": ["1.6", "1.5"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["1.6", "1.5.4069"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["1.6", "1.6"], "ok": true, "post": true}
+{"fn": "matches_major_game_version", "args": ["1.6", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["1.6", "abc"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["1.6", "١.٥"], "ok": false, "post": true}
+{"fn": "extract_major_game_version", "args": ["1"], "ok": "1", "post": true}
+{"fn": "matches_major_game_version", "args": ["1", "1.5"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["1", "1.5.4069"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["1", "1.6"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["1", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["1", "abc"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["1", "١.٥"], "ok": false, "post": true}
+{"fn": "extract_major_game_version", "args": [""], "ok": "", "post": true}
+{"fn": "matches_major_game_version", "args": ["", "1.5"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["", "1.5.4069"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["", "1.6"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["", "abc"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["", "١.٥"], "ok": false, "post": true}
+{"fn": "extract_major_game_version", "args": ["   "], "ok": "", "post": true}
+{"fn": "matches_major_game_version", "args": ["   ", "1.5"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["   ", "1.5.4069"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["   ", "1.6"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["   ", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["   ", "abc"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["   ", "١.٥"], "ok": false, "post": true}
+{"fn": "extract_major_game_version", "args": ["abc"], "ok": "", "post": true}
+{"fn": "matches_major_game_version", "args": ["abc", "1.5"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["abc", "1.5.4069"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["abc", "1.6"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["abc", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["abc", "abc"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["abc", "١.٥"], "ok": false, "post": true}
+{"fn": "extract_major_game_version", "args": ["v1.4"], "ok": "1.4", "post": true}
+{"fn": "matches_major_game_version", "args": ["v1.4", "1.5"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["v1.4", "1.5.4069"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["v1.4", "1.6"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["v1.4", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["v1.4", "abc"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["v1.4", "١.٥"], "ok": false, "post": true}
+{"fn": "extract_major_game_version", "args": ["1."], "ok": "1", "post": true}
+{"fn": "matches_major_game_version", "args": ["1.", "1.5"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["1.", "1.5.4069"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["1.", "1.6"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["1.", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["1.", "abc"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["1.", "١.٥"], "ok": false, "post": true}
+{"fn": "extract_major_game_version", "args": [".5"], "ok": "5", "post": true}
+{"fn": "matches_major_game_version", "args": [".5", "1.5"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": [".5", "1.5.4069"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": [".5", "1.6"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": [".5", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": [".5", "abc"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": [".5", "١.٥"], "ok": false, "post": true}
+{"fn": "extract_major_game_version", "args": ["10.20.30"], "ok": "10.20", "post": true}
+{"fn": "matches_major_game_version", "args": ["10.20.30", "1.5"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["10.20.30", "1.5.4069"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["10.20.30", "1.6"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["10.20.30", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["10.20.30", "abc"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["10.20.30", "١.٥"], "ok": false, "post": true}
+{"fn": "extract_major_game_version", "args": ["1.5beta"], "ok": "1.5", "post": true}
+{"fn": "matches_major_game_version", "args": ["1.5beta", "1.5"], "ok": true, "post": true}
+{"fn": "matches_major_game_version", "args": ["1.5beta", "1.5.4069"], "ok": true, "post": true}
+{"fn": "matches_major_game_version", "args": ["1.5beta", "1.6"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["1.5beta", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["1.5beta", "abc"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["1.5beta", "١.٥"], "ok": false, "post": true}
+{"fn": "extract_major_game_version", "args": ["١.٥"], "ok": "١.٥", "post": true}
+{"fn": "matches_major_game_version", "args": ["١.٥", "1.5"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["١.٥", "1.5.4069"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["١.٥", "1.6"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["١.٥", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["١.٥", "abc"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["١.٥", "١.٥"], "ok": true, "post": true}
+{"fn": "extract_major_game_version", "args": ["１.５"], "ok": "１.５", "post": true}
+{"fn": "matches_major_game_version", "args": ["１.５", "1.5"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["１.５", "1.5.4069"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["１.５", "1.6"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["１.５", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["１.５", "abc"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["１.５", "١.٥"], "ok": false, "post": true}
+{"fn": "extract_major_game_version", "args": ["²1.5"], "ok": "1.5", "post": true}
+{"fn": "matches_major_game_version", "args": ["²1.5", "1.5"], "ok": true, "post": true}
+{"fn": "matches_major_game_version", "args": ["²1.5", "1.5.4069"], "ok": true, "post": true}
+{"fn": "matches_major_game_version", "args": ["²1.5", "1.6"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["²1.5", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["²1.5", "abc"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["²1.5", "١.٥"], "ok": false, "post": true}
+{"fn": "extract_major_game_version", "args": ["1².5"], "ok": "1", "post": true}
+{"fn": "matches_major_game_version", "args": ["1².5", "1.5"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["1².5", "1.5.4069"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["1².5", "1.6"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["1².5", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["1².5", "abc"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["1².5", "١.٥"], "ok": false, "post": true}
+{"fn": "extract_major_game_version", "args": [" 1.5 "], "ok": "1.5", "post": true}
+{"fn": "matches_major_game_version", "args": [" 1.5 ", "1.5"], "ok": true, "post": true}
+{"fn": "matches_major_game_version", "args": [" 1.5 ", "1.5.4069"], "ok": true, "post": true}
+{"fn": "matches_major_game_version", "args": [" 1.5 ", "1.6"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": [" 1.5 ", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": [" 1.5 ", "abc"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": [" 1.5 ", "١.٥"], "ok": false, "post": true}
+{"fn": "extract_major_game_version", "args": ["1.06"], "ok": "1.06", "post": true}
+{"fn": "matches_major_game_version", "args": ["1.06", "1.5"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["1.06", "1.5.4069"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["1.06", "1.6"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["1.06", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["1.06", "abc"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["1.06", "١.٥"], "ok": false, "post": true}
+{"fn": "extract_major_game_version", "args": ["01.5"], "ok": "01.5", "post": true}
+{"fn": "matches_major_game_version", "args": ["01.5", "1.5"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["01.5", "1.5.4069"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["01.5", "1.6"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["01.5", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["01.5", "abc"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["01.5", "١.٥"], "ok": false, "post": true}
+{"fn": "extract_major_game_version", "args": ["99999999999999999999.1"], "ok": "99999999999999999999.1", "post": true}
+{"fn": "matches_major_game_version", "args": ["99999999999999999999.1", "1.5"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["99999999999999999999.1", "1.5.4069"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["99999999999999999999.1", "1.6"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["99999999999999999999.1", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["99999999999999999999.1", "abc"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["99999999999999999999.1", "١.٥"], "ok": false, "post": true}
+{"fn": "extract_major_game_version", "args": ["1.99999999999999999999"], "ok": "1.99999999999999999999", "post": true}
+{"fn": "matches_major_game_version", "args": ["1.99999999999999999999", "1.5"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["1.99999999999999999999", "1.5.4069"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["1.99999999999999999999", "1.6"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["1.99999999999999999999", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["1.99999999999999999999", "abc"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["1.99999999999999999999", "١.٥"], "ok": false, "post": true}
+{"fn": "extract_major_game_version", "args": ["0.0"], "ok": "0.0", "post": true}
+{"fn": "matches_major_game_version", "args": ["0.0", "1.5"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["0.0", "1.5.4069"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["0.0", "1.6"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["0.0", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["0.0", "abc"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["0.0", "١.٥"], "ok": false, "post": true}
+{"fn": "extract_major_game_version", "args": ["0"], "ok": "0", "post": true}
+{"fn": "matches_major_game_version", "args": ["0", "1.5"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["0", "1.5.4069"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["0", "1.6"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["0", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["0", "abc"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["0", "١.٥"], "ok": false, "post": true}
+{"fn": "extract_major_game_version", "args": ["Core 1.3.3389"], "ok": "1.3", "post": true}
+{"fn": "matches_major_game_version", "args": ["Core 1.3.3389", "1.5"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["Core 1.3.3389", "1.5.4069"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["Core 1.3.3389", "1.6"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["Core 1.3.3389", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["Core 1.3.3389", "abc"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["Core 1.3.3389", "١.٥"], "ok": false, "post": true}
+{"fn": "extract_major_game_version", "args": ["१.६"], "ok": "१.६", "post": true}
+{"fn": "matches_major_game_version", "args": ["१.६", "1.5"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["१.६", "1.5.4069"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["१.६", "1.6"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["१.६", ""], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["१.६", "abc"], "ok": false, "post": true}
+{"fn": "matches_major_game_version", "args": ["१.६", "١.٥"], "ok": false, "post": true}
+{"fn": "version_preference_key", "args": ["1.5", null], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "score_version_support", "args": ["1.5", null], "ok": 1, "post": true}
+{"fn": "version_preference_key", "args": ["1.5", []], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "score_version_support", "args": ["1.5", []], "ok": 1, "post": true}
+{"fn": "version_preference_key", "args": ["1.5", ["1.5"]], "ok": {"$tuple": [3, 1, 5, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["1.5", ["1.5"]], "ok": 2, "post": true}
+{"fn": "version_preference_key", "args": ["1.5", ["1.4", "1.5", "1.6"]], "ok": {"$tuple": [3, 1, 6, 3]}, "post": true}
+{"fn": "score_version_support", "args": ["1.5", ["1.4", "1.5", "1.6"]], "ok": 2, "post": true}
+{"fn": "version_preference_key", "args": ["1.5", ["1.3"]], "ok": {"$tuple": [0, 1, 3, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["1.5", ["1.3"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["1.5", ["", "  "]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "score_version_support", "args": ["1.5", ["", "  "]], "ok": 1, "post": true}
+{"fn": "version_preference_key", "args": ["1.5", ["abc"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "score_version_support", "args": ["1.5", ["abc"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["1.5", ["1.6", "1.6.1"]], "ok": {"$tuple": [2, 1, 6, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["1.5", ["1.6", "1.6.1"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["1.5", ["1.5", "abc", "1.4"]], "ok": {"$tuple": [3, 1, 5, 2]}, "post": true}
+{"fn": "score_version_support", "args": ["1.5", ["1.5", "abc", "1.4"]], "ok": 2, "post": true}
+{"fn": "version_preference_key", "args": ["1.5", ["2.0"]], "ok": {"$tuple": [2, 2, 0, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["1.5", ["2.0"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["1.5", ["１.５"]], "ok": {"$tuple": [3, 1, 5, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["1.5", ["１.５"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["1.5", ["1"]], "ok": {"$tuple": [0, 1, 0, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["1.5", ["1"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["1.5", ["0.9", "1.0"]], "ok": {"$tuple": [0, 1, 0, 2]}, "post": true}
+{"fn": "score_version_support", "args": ["1.5", ["0.9", "1.0"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["1.5", ["v1.5 rev1"]], "ok": {"$tuple": [3, 1, 5, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["1.5", ["v1.5 rev1"]], "ok": 2, "post": true}
+{"fn": "version_preference_key", "args": ["1.5", ["99999999999999999999.1"]], "ok": {"$tuple": [2, {"$int": "99999999999999999999"}, 1, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["1.5", ["99999999999999999999.1"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["1.5", ["1.10", "1.9"]], "ok": {"$tuple": [2, 1, 10, 2]}, "post": true}
+{"fn": "score_version_support", "args": ["1.5", ["1.10", "1.9"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["1.6.4500", null], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "score_version_support", "args": ["1.6.4500", null], "ok": 1, "post": true}
+{"fn": "version_preference_key", "args": ["1.6.4500", []], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "score_version_support", "args": ["1.6.4500", []], "ok": 1, "post": true}
+{"fn": "version_preference_key", "args": ["1.6.4500", ["1.5"]], "ok": {"$tuple": [0, 1, 5, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["1.6.4500", ["1.5"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["1.6.4500", ["1.4", "1.5", "1.6"]], "ok": {"$tuple": [3, 1, 6, 3]}, "post": true}
+{"fn": "score_version_support", "args": ["1.6.4500", ["1.4", "1.5", "1.6"]], "ok": 2, "post": true}
+{"fn": "version_preference_key", "args": ["1.6.4500", ["1.3"]], "ok": {"$tuple": [0, 1, 3, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["1.6.4500", ["1.3"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["1.6.4500", ["", "  "]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "score_version_support", "args": ["1.6.4500", ["", "  "]], "ok": 1, "post": true}
+{"fn": "version_preference_key", "args": ["1.6.4500", ["abc"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "score_version_support", "args": ["1.6.4500", ["abc"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["1.6.4500", ["1.6", "1.6.1"]], "ok": {"$tuple": [3, 1, 6, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["1.6.4500", ["1.6", "1.6.1"]], "ok": 2, "post": true}
+{"fn": "version_preference_key", "args": ["1.6.4500", ["1.5", "abc", "1.4"]], "ok": {"$tuple": [0, 1, 5, 2]}, "post": true}
+{"fn": "score_version_support", "args": ["1.6.4500", ["1.5", "abc", "1.4"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["1.6.4500", ["2.0"]], "ok": {"$tuple": [2, 2, 0, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["1.6.4500", ["2.0"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["1.6.4500", ["１.５"]], "ok": {"$tuple": [0, 1, 5, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["1.6.4500", ["１.５"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["1.6.4500", ["1"]], "ok": {"$tuple": [0, 1, 0, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["1.6.4500", ["1"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["1.6.4500", ["0.9", "1.0"]], "ok": {"$tuple": [0, 1, 0, 2]}, "post": true}
+{"fn": "score_version_support", "args": ["1.6.4500", ["0.9", "1.0"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["1.6.4500", ["v1.5 rev1"]], "ok": {"$tuple": [0, 1, 5, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["1.6.4500", ["v1.5 rev1"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["1.6.4500", ["99999999999999999999.1"]], "ok": {"$tuple": [2, {"$int": "99999999999999999999"}, 1, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["1.6.4500", ["99999999999999999999.1"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["1.6.4500", ["1.10", "1.9"]], "ok": {"$tuple": [2, 1, 10, 2]}, "post": true}
+{"fn": "score_version_support", "args": ["1.6.4500", ["1.10", "1.9"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["", null], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "score_version_support", "args": ["", null], "ok": 1, "post": true}
+{"fn": "version_preference_key", "args": ["", []], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "score_version_support", "args": ["", []], "ok": 1, "post": true}
+{"fn": "version_preference_key", "args": ["", ["1.5"]], "ok": {"$tuple": [0, 1, 5, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["", ["1.5"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["", ["1.4", "1.5", "1.6"]], "ok": {"$tuple": [0, 1, 6, 3]}, "post": true}
+{"fn": "score_version_support", "args": ["", ["1.4", "1.5", "1.6"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["", ["1.3"]], "ok": {"$tuple": [0, 1, 3, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["", ["1.3"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["", ["", "  "]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "score_version_support", "args": ["", ["", "  "]], "ok": 1, "post": true}
+{"fn": "version_preference_key", "args": ["", ["abc"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "score_version_support", "args": ["", ["abc"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["", ["1.6", "1.6.1"]], "ok": {"$tuple": [0, 1, 6, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["", ["1.6", "1.6.1"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["", ["1.5", "abc", "1.4"]], "ok": {"$tuple": [0, 1, 5, 2]}, "post": true}
+{"fn": "score_version_support", "args": ["", ["1.5", "abc", "1.4"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["", ["2.0"]], "ok": {"$tuple": [0, 2, 0, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["", ["2.0"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["", ["１.５"]], "ok": {"$tuple": [0, 1, 5, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["", ["１.５"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["", ["1"]], "ok": {"$tuple": [0, 1, 0, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["", ["1"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["", ["0.9", "1.0"]], "ok": {"$tuple": [0, 1, 0, 2]}, "post": true}
+{"fn": "score_version_support", "args": ["", ["0.9", "1.0"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["", ["v1.5 rev1"]], "ok": {"$tuple": [0, 1, 5, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["", ["v1.5 rev1"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["", ["99999999999999999999.1"]], "ok": {"$tuple": [0, {"$int": "99999999999999999999"}, 1, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["", ["99999999999999999999.1"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["", ["1.10", "1.9"]], "ok": {"$tuple": [0, 1, 10, 2]}, "post": true}
+{"fn": "score_version_support", "args": ["", ["1.10", "1.9"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["abc", null], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "score_version_support", "args": ["abc", null], "ok": 1, "post": true}
+{"fn": "version_preference_key", "args": ["abc", []], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "score_version_support", "args": ["abc", []], "ok": 1, "post": true}
+{"fn": "version_preference_key", "args": ["abc", ["1.5"]], "ok": {"$tuple": [0, 1, 5, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["abc", ["1.5"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["abc", ["1.4", "1.5", "1.6"]], "ok": {"$tuple": [0, 1, 6, 3]}, "post": true}
+{"fn": "score_version_support", "args": ["abc", ["1.4", "1.5", "1.6"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["abc", ["1.3"]], "ok": {"$tuple": [0, 1, 3, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["abc", ["1.3"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["abc", ["", "  "]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "score_version_support", "args": ["abc", ["", "  "]], "ok": 1, "post": true}
+{"fn": "version_preference_key", "args": ["abc", ["abc"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "score_version_support", "args": ["abc", ["abc"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["abc", ["1.6", "1.6.1"]], "ok": {"$tuple": [0, 1, 6, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["abc", ["1.6", "1.6.1"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["abc", ["1.5", "abc", "1.4"]], "ok": {"$tuple": [0, 1, 5, 2]}, "post": true}
+{"fn": "score_version_support", "args": ["abc", ["1.5", "abc", "1.4"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["abc", ["2.0"]], "ok": {"$tuple": [0, 2, 0, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["abc", ["2.0"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["abc", ["１.５"]], "ok": {"$tuple": [0, 1, 5, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["abc", ["１.５"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["abc", ["1"]], "ok": {"$tuple": [0, 1, 0, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["abc", ["1"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["abc", ["0.9", "1.0"]], "ok": {"$tuple": [0, 1, 0, 2]}, "post": true}
+{"fn": "score_version_support", "args": ["abc", ["0.9", "1.0"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["abc", ["v1.5 rev1"]], "ok": {"$tuple": [0, 1, 5, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["abc", ["v1.5 rev1"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["abc", ["99999999999999999999.1"]], "ok": {"$tuple": [0, {"$int": "99999999999999999999"}, 1, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["abc", ["99999999999999999999.1"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["abc", ["1.10", "1.9"]], "ok": {"$tuple": [0, 1, 10, 2]}, "post": true}
+{"fn": "score_version_support", "args": ["abc", ["1.10", "1.9"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["1", null], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "score_version_support", "args": ["1", null], "ok": 1, "post": true}
+{"fn": "version_preference_key", "args": ["1", []], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "score_version_support", "args": ["1", []], "ok": 1, "post": true}
+{"fn": "version_preference_key", "args": ["1", ["1.5"]], "ok": {"$tuple": [2, 1, 5, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["1", ["1.5"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["1", ["1.4", "1.5", "1.6"]], "ok": {"$tuple": [2, 1, 6, 3]}, "post": true}
+{"fn": "score_version_support", "args": ["1", ["1.4", "1.5", "1.6"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["1", ["1.3"]], "ok": {"$tuple": [2, 1, 3, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["1", ["1.3"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["1", ["", "  "]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "score_version_support", "args": ["1", ["", "  "]], "ok": 1, "post": true}
+{"fn": "version_preference_key", "args": ["1", ["abc"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "score_version_support", "args": ["1", ["abc"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["1", ["1.6", "1.6.1"]], "ok": {"$tuple": [2, 1, 6, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["1", ["1.6", "1.6.1"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["1", ["1.5", "abc", "1.4"]], "ok": {"$tuple": [2, 1, 5, 2]}, "post": true}
+{"fn": "score_version_support", "args": ["1", ["1.5", "abc", "1.4"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["1", ["2.0"]], "ok": {"$tuple": [2, 2, 0, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["1", ["2.0"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["1", ["１.５"]], "ok": {"$tuple": [2, 1, 5, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["1", ["１.５"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["1", ["1"]], "ok": {"$tuple": [3, 1, 0, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["1", ["1"]], "ok": 2, "post": true}
+{"fn": "version_preference_key", "args": ["1", ["0.9", "1.0"]], "ok": {"$tuple": [3, 1, 0, 2]}, "post": true}
+{"fn": "score_version_support", "args": ["1", ["0.9", "1.0"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["1", ["v1.5 rev1"]], "ok": {"$tuple": [2, 1, 5, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["1", ["v1.5 rev1"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["1", ["99999999999999999999.1"]], "ok": {"$tuple": [2, {"$int": "99999999999999999999"}, 1, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["1", ["99999999999999999999.1"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["1", ["1.10", "1.9"]], "ok": {"$tuple": [2, 1, 10, 2]}, "post": true}
+{"fn": "score_version_support", "args": ["1", ["1.10", "1.9"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["2.0", null], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "score_version_support", "args": ["2.0", null], "ok": 1, "post": true}
+{"fn": "version_preference_key", "args": ["2.0", []], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "score_version_support", "args": ["2.0", []], "ok": 1, "post": true}
+{"fn": "version_preference_key", "args": ["2.0", ["1.5"]], "ok": {"$tuple": [0, 1, 5, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["2.0", ["1.5"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["2.0", ["1.4", "1.5", "1.6"]], "ok": {"$tuple": [0, 1, 6, 3]}, "post": true}
+{"fn": "score_version_support", "args": ["2.0", ["1.4", "1.5", "1.6"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["2.0", ["1.3"]], "ok": {"$tuple": [0, 1, 3, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["2.0", ["1.3"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["2.0", ["", "  "]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "score_version_support", "args": ["2.0", ["", "  "]], "ok": 1, "post": true}
+{"fn": "version_preference_key", "args": ["2.0", ["abc"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "score_version_support", "args": ["2.0", ["abc"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["2.0", ["1.6", "1.6.1"]], "ok": {"$tuple": [0, 1, 6, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["2.0", ["1.6", "1.6.1"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["2.0", ["1.5", "abc", "1.4"]], "ok": {"$tuple": [0, 1, 5, 2]}, "post": true}
+{"fn": "score_version_support", "args": ["2.0", ["1.5", "abc", "1.4"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["2.0", ["2.0"]], "ok": {"$tuple": [3, 2, 0, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["2.0", ["2.0"]], "ok": 2, "post": true}
+{"fn": "version_preference_key", "args": ["2.0", ["１.５"]], "ok": {"$tuple": [0, 1, 5, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["2.0", ["１.５"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["2.0", ["1"]], "ok": {"$tuple": [0, 1, 0, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["2.0", ["1"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["2.0", ["0.9", "1.0"]], "ok": {"$tuple": [0, 1, 0, 2]}, "post": true}
+{"fn": "score_version_support", "args": ["2.0", ["0.9", "1.0"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["2.0", ["v1.5 rev1"]], "ok": {"$tuple": [0, 1, 5, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["2.0", ["v1.5 rev1"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["2.0", ["99999999999999999999.1"]], "ok": {"$tuple": [2, {"$int": "99999999999999999999"}, 1, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["2.0", ["99999999999999999999.1"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["2.0", ["1.10", "1.9"]], "ok": {"$tuple": [0, 1, 10, 2]}, "post": true}
+{"fn": "score_version_support", "args": ["2.0", ["1.10", "1.9"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["1.10", null], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "score_version_support", "args": ["1.10", null], "ok": 1, "post": true}
+{"fn": "version_preference_key", "args": ["1.10", []], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "score_version_support", "args": ["1.10", []], "ok": 1, "post": true}
+{"fn": "version_preference_key", "args": ["1.10", ["1.5"]], "ok": {"$tuple": [0, 1, 5, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["1.10", ["1.5"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["1.10", ["1.4", "1.5", "1.6"]], "ok": {"$tuple": [0, 1, 6, 3]}, "post": true}
+{"fn": "score_version_support", "args": ["1.10", ["1.4", "1.5", "1.6"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["1.10", ["1.3"]], "ok": {"$tuple": [0, 1, 3, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["1.10", ["1.3"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["1.10", ["", "  "]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "score_version_support", "args": ["1.10", ["", "  "]], "ok": 1, "post": true}
+{"fn": "version_preference_key", "args": ["1.10", ["abc"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "score_version_support", "args": ["1.10", ["abc"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["1.10", ["1.6", "1.6.1"]], "ok": {"$tuple": [0, 1, 6, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["1.10", ["1.6", "1.6.1"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["1.10", ["1.5", "abc", "1.4"]], "ok": {"$tuple": [0, 1, 5, 2]}, "post": true}
+{"fn": "score_version_support", "args": ["1.10", ["1.5", "abc", "1.4"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["1.10", ["2.0"]], "ok": {"$tuple": [2, 2, 0, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["1.10", ["2.0"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["1.10", ["１.５"]], "ok": {"$tuple": [0, 1, 5, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["1.10", ["１.５"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["1.10", ["1"]], "ok": {"$tuple": [0, 1, 0, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["1.10", ["1"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["1.10", ["0.9", "1.0"]], "ok": {"$tuple": [0, 1, 0, 2]}, "post": true}
+{"fn": "score_version_support", "args": ["1.10", ["0.9", "1.0"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["1.10", ["v1.5 rev1"]], "ok": {"$tuple": [0, 1, 5, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["1.10", ["v1.5 rev1"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["1.10", ["99999999999999999999.1"]], "ok": {"$tuple": [2, {"$int": "99999999999999999999"}, 1, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["1.10", ["99999999999999999999.1"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["1.10", ["1.10", "1.9"]], "ok": {"$tuple": [3, 1, 10, 2]}, "post": true}
+{"fn": "score_version_support", "args": ["1.10", ["1.10", "1.9"]], "ok": 2, "post": true}
+{"fn": "version_preference_key", "args": ["１.５", null], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "score_version_support", "args": ["１.５", null], "ok": 1, "post": true}
+{"fn": "version_preference_key", "args": ["１.５", []], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "score_version_support", "args": ["１.５", []], "ok": 1, "post": true}
+{"fn": "version_preference_key", "args": ["１.５", ["1.5"]], "ok": {"$tuple": [3, 1, 5, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["１.５", ["1.5"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["１.５", ["1.4", "1.5", "1.6"]], "ok": {"$tuple": [3, 1, 6, 3]}, "post": true}
+{"fn": "score_version_support", "args": ["１.５", ["1.4", "1.5", "1.6"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["１.５", ["1.3"]], "ok": {"$tuple": [0, 1, 3, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["１.５", ["1.3"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["１.５", ["", "  "]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "score_version_support", "args": ["１.５", ["", "  "]], "ok": 1, "post": true}
+{"fn": "version_preference_key", "args": ["１.５", ["abc"]], "ok": {"$tuple": [1, -1, -1, 0]}, "post": true}
+{"fn": "score_version_support", "args": ["１.５", ["abc"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["１.５", ["1.6", "1.6.1"]], "ok": {"$tuple": [2, 1, 6, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["１.５", ["1.6", "1.6.1"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["１.５", ["1.5", "abc", "1.4"]], "ok": {"$tuple": [3, 1, 5, 2]}, "post": true}
+{"fn": "score_version_support", "args": ["１.５", ["1.5", "abc", "1.4"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["１.５", ["2.0"]], "ok": {"$tuple": [2, 2, 0, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["１.５", ["2.0"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["１.５", ["１.５"]], "ok": {"$tuple": [3, 1, 5, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["１.５", ["１.５"]], "ok": 2, "post": true}
+{"fn": "version_preference_key", "args": ["１.５", ["1"]], "ok": {"$tuple": [0, 1, 0, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["１.５", ["1"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["１.５", ["0.9", "1.0"]], "ok": {"$tuple": [0, 1, 0, 2]}, "post": true}
+{"fn": "score_version_support", "args": ["１.５", ["0.9", "1.0"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["１.５", ["v1.5 rev1"]], "ok": {"$tuple": [3, 1, 5, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["１.５", ["v1.5 rev1"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["１.５", ["99999999999999999999.1"]], "ok": {"$tuple": [2, {"$int": "99999999999999999999"}, 1, 1]}, "post": true}
+{"fn": "score_version_support", "args": ["１.５", ["99999999999999999999.1"]], "ok": 0, "post": true}
+{"fn": "version_preference_key", "args": ["１.５", ["1.10", "1.9"]], "ok": {"$tuple": [2, 1, 10, 2]}, "post": true}
+{"fn": "score_version_support", "args": ["１.５", ["1.10", "1.9"]], "ok": 0, "post": true}

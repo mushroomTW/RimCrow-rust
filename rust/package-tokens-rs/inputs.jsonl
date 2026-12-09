@@ -1,0 +1,316 @@
+{"fn": "parse_package_token", "args": ["Brrainz.Harmony"]}
+{"fn": "parse_package_token", "args": ["brrainz.harmony_steam"]}
+{"fn": "parse_package_token", "args": [" Ludeon.RimWorld_LOCAL "]}
+{"fn": "parse_package_token", "args": ["_steam"]}
+{"fn": "parse_package_token", "args": ["_local"]}
+{"fn": "parse_package_token", "args": ["a_steam_steam"]}
+{"fn": "parse_package_token", "args": ["a_local_steam"]}
+{"fn": "parse_package_token", "args": ["a_steam_local"]}
+{"fn": "parse_package_token", "args": ["x_Steam"]}
+{"fn": "parse_package_token", "args": ["UnlimitedHugs.HugsLib_steam"]}
+{"fn": "parse_package_token", "args": ["İstanbul.mod"]}
+{"fn": "parse_package_token", "args": ["K.mod_steam"]}
+{"fn": "parse_package_token", "args": ["ẞ.mod"]}
+{"fn": "parse_package_token", "args": ["ǅ.mod"]}
+{"fn": "parse_package_token", "args": ["ß_STEAM"]}
+{"fn": "parse_package_token", "args": ["Σ.mod"]}
+{"fn": "parse_package_token", "args": ["\u001c\u001dabc\u001e\u001f"]}
+{"fn": "parse_package_token", "args": ["　my.mod　"]}
+{"fn": "parse_package_token", "args": [" nb.mod "]}
+{"fn": "parse_package_token", "args": ["​zw.mod"]}
+{"fn": "parse_package_token", "args": ["next"]}
+{"fn": "parse_package_token", "args": [""]}
+{"fn": "parse_package_token", "args": ["   "]}
+{"fn": "parse_package_token", "args": [0]}
+{"fn": "parse_package_token", "args": [1]}
+{"fn": "parse_package_token", "args": [12.5]}
+{"fn": "parse_package_token", "args": [true]}
+{"fn": "parse_package_token", "args": [false]}
+{"fn": "parse_package_token", "args": [null]}
+{"fn": "parse_package_token", "args": [[]]}
+{"fn": "parse_package_token", "args": [["a"]]}
+{"fn": "parse_package_token", "args": [{}]}
+{"fn": "parse_package_token", "args": [{"k": "v"}]}
+{"fn": "parse_package_token", "args": [-0.0]}
+{"fn": "parse_package_token", "args": [1e+20]}
+{"fn": "parse_package_token", "args": ["a.mod_steam "]}
+{"fn": "parse_package_token", "args": ["\tmixed.Case_Local\n"]}
+{"fn": "parse_package_token", "args": ["模組.中文_steam"]}
+{"fn": "parse_package_token", "args": ["ＦＵＬＬ.ｗｉｄｔｈ_steam"]}
+{"fn": "strip_package_token_suffix", "args": ["Brrainz.Harmony"]}
+{"fn": "strip_package_token_suffix", "args": ["brrainz.harmony_steam"]}
+{"fn": "strip_package_token_suffix", "args": [" Ludeon.RimWorld_LOCAL "]}
+{"fn": "strip_package_token_suffix", "args": ["_steam"]}
+{"fn": "strip_package_token_suffix", "args": ["_local"]}
+{"fn": "strip_package_token_suffix", "args": ["a_steam_steam"]}
+{"fn": "strip_package_token_suffix", "args": ["a_local_steam"]}
+{"fn": "strip_package_token_suffix", "args": ["a_steam_local"]}
+{"fn": "strip_package_token_suffix", "args": ["x_Steam"]}
+{"fn": "strip_package_token_suffix", "args": ["UnlimitedHugs.HugsLib_steam"]}
+{"fn": "strip_package_token_suffix", "args": ["İstanbul.mod"]}
+{"fn": "strip_package_token_suffix", "args": ["K.mod_steam"]}
+{"fn": "strip_package_token_suffix", "args": ["ẞ.mod"]}
+{"fn": "strip_package_token_suffix", "args": ["ǅ.mod"]}
+{"fn": "strip_package_token_suffix", "args": ["ß_STEAM"]}
+{"fn": "strip_package_token_suffix", "args": ["Σ.mod"]}
+{"fn": "strip_package_token_suffix", "args": ["\u001c\u001dabc\u001e\u001f"]}
+{"fn": "strip_package_token_suffix", "args": ["　my.mod　"]}
+{"fn": "strip_package_token_suffix", "args": [" nb.mod "]}
+{"fn": "strip_package_token_suffix", "args": ["​zw.mod"]}
+{"fn": "strip_package_token_suffix", "args": ["next"]}
+{"fn": "strip_package_token_suffix", "args": [""]}
+{"fn": "strip_package_token_suffix", "args": ["   "]}
+{"fn": "strip_package_token_suffix", "args": [0]}
+{"fn": "strip_package_token_suffix", "args": [1]}
+{"fn": "strip_package_token_suffix", "args": [12.5]}
+{"fn": "strip_package_token_suffix", "args": [true]}
+{"fn": "strip_package_token_suffix", "args": [false]}
+{"fn": "strip_package_token_suffix", "args": [null]}
+{"fn": "strip_package_token_suffix", "args": [[]]}
+{"fn": "strip_package_token_suffix", "args": [["a"]]}
+{"fn": "strip_package_token_suffix", "args": [{}]}
+{"fn": "strip_package_token_suffix", "args": [{"k": "v"}]}
+{"fn": "strip_package_token_suffix", "args": [-0.0]}
+{"fn": "strip_package_token_suffix", "args": [1e+20]}
+{"fn": "strip_package_token_suffix", "args": ["a.mod_steam "]}
+{"fn": "strip_package_token_suffix", "args": ["\tmixed.Case_Local\n"]}
+{"fn": "strip_package_token_suffix", "args": ["模組.中文_steam"]}
+{"fn": "strip_package_token_suffix", "args": ["ＦＵＬＬ.ｗｉｄｔｈ_steam"]}
+{"fn": "is_steam_package_token", "args": ["Brrainz.Harmony"]}
+{"fn": "is_steam_package_token", "args": ["brrainz.harmony_steam"]}
+{"fn": "is_steam_package_token", "args": [" Ludeon.RimWorld_LOCAL "]}
+{"fn": "is_steam_package_token", "args": ["_steam"]}
+{"fn": "is_steam_package_token", "args": ["_local"]}
+{"fn": "is_steam_package_token", "args": ["a_steam_steam"]}
+{"fn": "is_steam_package_token", "args": ["a_local_steam"]}
+{"fn": "is_steam_package_token", "args": ["a_steam_local"]}
+{"fn": "is_steam_package_token", "args": ["x_Steam"]}
+{"fn": "is_steam_package_token", "args": ["UnlimitedHugs.HugsLib_steam"]}
+{"fn": "is_steam_package_token", "args": ["İstanbul.mod"]}
+{"fn": "is_steam_package_token", "args": ["K.mod_steam"]}
+{"fn": "is_steam_package_token", "args": ["ẞ.mod"]}
+{"fn": "is_steam_package_token", "args": ["ǅ.mod"]}
+{"fn": "is_steam_package_token", "args": ["ß_STEAM"]}
+{"fn": "is_steam_package_token", "args": ["Σ.mod"]}
+{"fn": "is_steam_package_token", "args": ["\u001c\u001dabc\u001e\u001f"]}
+{"fn": "is_steam_package_token", "args": ["　my.mod　"]}
+{"fn": "is_steam_package_token", "args": [" nb.mod "]}
+{"fn": "is_steam_package_token", "args": ["​zw.mod"]}
+{"fn": "is_steam_package_token", "args": ["next"]}
+{"fn": "is_steam_package_token", "args": [""]}
+{"fn": "is_steam_package_token", "args": ["   "]}
+{"fn": "is_steam_package_token", "args": [0]}
+{"fn": "is_steam_package_token", "args": [1]}
+{"fn": "is_steam_package_token", "args": [12.5]}
+{"fn": "is_steam_package_token", "args": [true]}
+{"fn": "is_steam_package_token", "args": [false]}
+{"fn": "is_steam_package_token", "args": [null]}
+{"fn": "is_steam_package_token", "args": [[]]}
+{"fn": "is_steam_package_token", "args": [["a"]]}
+{"fn": "is_steam_package_token", "args": [{}]}
+{"fn": "is_steam_package_token", "args": [{"k": "v"}]}
+{"fn": "is_steam_package_token", "args": [-0.0]}
+{"fn": "is_steam_package_token", "args": [1e+20]}
+{"fn": "is_steam_package_token", "args": ["a.mod_steam "]}
+{"fn": "is_steam_package_token", "args": ["\tmixed.Case_Local\n"]}
+{"fn": "is_steam_package_token", "args": ["模組.中文_steam"]}
+{"fn": "is_steam_package_token", "args": ["ＦＵＬＬ.ｗｉｄｔｈ_steam"]}
+{"fn": "build_steam_package_token", "args": ["Brrainz.Harmony"]}
+{"fn": "build_steam_package_token", "args": ["brrainz.harmony_steam"]}
+{"fn": "build_steam_package_token", "args": [" Ludeon.RimWorld_LOCAL "]}
+{"fn": "build_steam_package_token", "args": ["_steam"]}
+{"fn": "build_steam_package_token", "args": ["_local"]}
+{"fn": "build_steam_package_token", "args": ["a_steam_steam"]}
+{"fn": "build_steam_package_token", "args": ["a_local_steam"]}
+{"fn": "build_steam_package_token", "args": ["a_steam_local"]}
+{"fn": "build_steam_package_token", "args": ["x_Steam"]}
+{"fn": "build_steam_package_token", "args": ["UnlimitedHugs.HugsLib_steam"]}
+{"fn": "build_steam_package_token", "args": ["İstanbul.mod"]}
+{"fn": "build_steam_package_token", "args": ["K.mod_steam"]}
+{"fn": "build_steam_package_token", "args": ["ẞ.mod"]}
+{"fn": "build_steam_package_token", "args": ["ǅ.mod"]}
+{"fn": "build_steam_package_token", "args": ["ß_STEAM"]}
+{"fn": "build_steam_package_token", "args": ["Σ.mod"]}
+{"fn": "build_steam_package_token", "args": ["\u001c\u001dabc\u001e\u001f"]}
+{"fn": "build_steam_package_token", "args": ["　my.mod　"]}
+{"fn": "build_steam_package_token", "args": [" nb.mod "]}
+{"fn": "build_steam_package_token", "args": ["​zw.mod"]}
+{"fn": "build_steam_package_token", "args": ["next"]}
+{"fn": "build_steam_package_token", "args": [""]}
+{"fn": "build_steam_package_token", "args": ["   "]}
+{"fn": "build_steam_package_token", "args": [0]}
+{"fn": "build_steam_package_token", "args": [1]}
+{"fn": "build_steam_package_token", "args": [12.5]}
+{"fn": "build_steam_package_token", "args": [true]}
+{"fn": "build_steam_package_token", "args": [false]}
+{"fn": "build_steam_package_token", "args": [null]}
+{"fn": "build_steam_package_token", "args": [[]]}
+{"fn": "build_steam_package_token", "args": [["a"]]}
+{"fn": "build_steam_package_token", "args": [{}]}
+{"fn": "build_steam_package_token", "args": [{"k": "v"}]}
+{"fn": "build_steam_package_token", "args": [-0.0]}
+{"fn": "build_steam_package_token", "args": [1e+20]}
+{"fn": "build_steam_package_token", "args": ["a.mod_steam "]}
+{"fn": "build_steam_package_token", "args": ["\tmixed.Case_Local\n"]}
+{"fn": "build_steam_package_token", "args": ["模組.中文_steam"]}
+{"fn": "build_steam_package_token", "args": ["ＦＵＬＬ.ｗｉｄｔｈ_steam"]}
+{"fn": "select_mod_instance", "args": [null, null]}
+{"fn": "select_mod_instance", "args": [null, ""]}
+{"fn": "select_mod_instance", "args": [null, "a.b_steam"]}
+{"fn": "select_mod_instance", "args": [null, "A.B_STEAM"]}
+{"fn": "select_mod_instance", "args": [null, "a.b_local"]}
+{"fn": "select_mod_instance", "args": [null, "a.b"]}
+{"fn": "select_mod_instance", "args": [null, "other.mod_steam"]}
+{"fn": "select_mod_instance", "args": [null, "  "]}
+{"fn": "select_mod_instance", "args": [null, 0]}
+{"fn": "select_mod_instance", "args": [null, "_steam"]}
+{"fn": "select_mod_instance", "args": [[], null]}
+{"fn": "select_mod_instance", "args": [[], ""]}
+{"fn": "select_mod_instance", "args": [[], "a.b_steam"]}
+{"fn": "select_mod_instance", "args": [[], "A.B_STEAM"]}
+{"fn": "select_mod_instance", "args": [[], "a.b_local"]}
+{"fn": "select_mod_instance", "args": [[], "a.b"]}
+{"fn": "select_mod_instance", "args": [[], "other.mod_steam"]}
+{"fn": "select_mod_instance", "args": [[], "  "]}
+{"fn": "select_mod_instance", "args": [[], 0]}
+{"fn": "select_mod_instance", "args": [[], "_steam"]}
+{"fn": "select_mod_instance", "args": ["str", null]}
+{"fn": "select_mod_instance", "args": ["str", ""]}
+{"fn": "select_mod_instance", "args": ["str", "a.b_steam"]}
+{"fn": "select_mod_instance", "args": ["str", "A.B_STEAM"]}
+{"fn": "select_mod_instance", "args": ["str", "a.b_local"]}
+{"fn": "select_mod_instance", "args": ["str", "a.b"]}
+{"fn": "select_mod_instance", "args": ["str", "other.mod_steam"]}
+{"fn": "select_mod_instance", "args": ["str", "  "]}
+{"fn": "select_mod_instance", "args": ["str", 0]}
+{"fn": "select_mod_instance", "args": ["str", "_steam"]}
+{"fn": "select_mod_instance", "args": [0, null]}
+{"fn": "select_mod_instance", "args": [0, ""]}
+{"fn": "select_mod_instance", "args": [0, "a.b_steam"]}
+{"fn": "select_mod_instance", "args": [0, "A.B_STEAM"]}
+{"fn": "select_mod_instance", "args": [0, "a.b_local"]}
+{"fn": "select_mod_instance", "args": [0, "a.b"]}
+{"fn": "select_mod_instance", "args": [0, "other.mod_steam"]}
+{"fn": "select_mod_instance", "args": [0, "  "]}
+{"fn": "select_mod_instance", "args": [0, 0]}
+{"fn": "select_mod_instance", "args": [0, "_steam"]}
+{"fn": "select_mod_instance", "args": [{}, null]}
+{"fn": "select_mod_instance", "args": [{}, ""]}
+{"fn": "select_mod_instance", "args": [{}, "a.b_steam"]}
+{"fn": "select_mod_instance", "args": [{}, "A.B_STEAM"]}
+{"fn": "select_mod_instance", "args": [{}, "a.b_local"]}
+{"fn": "select_mod_instance", "args": [{}, "a.b"]}
+{"fn": "select_mod_instance", "args": [{}, "other.mod_steam"]}
+{"fn": "select_mod_instance", "args": [{}, "  "]}
+{"fn": "select_mod_instance", "args": [{}, 0]}
+{"fn": "select_mod_instance", "args": [{}, "_steam"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "Brrainz.Harmony"}, null]}
+{"fn": "select_mod_instance", "args": [{"package_id": "Brrainz.Harmony"}, ""]}
+{"fn": "select_mod_instance", "args": [{"package_id": "Brrainz.Harmony"}, "a.b_steam"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "Brrainz.Harmony"}, "A.B_STEAM"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "Brrainz.Harmony"}, "a.b_local"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "Brrainz.Harmony"}, "a.b"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "Brrainz.Harmony"}, "other.mod_steam"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "Brrainz.Harmony"}, "  "]}
+{"fn": "select_mod_instance", "args": [{"package_id": "Brrainz.Harmony"}, 0]}
+{"fn": "select_mod_instance", "args": [{"package_id": "Brrainz.Harmony"}, "_steam"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "Brrainz.Harmony_steam", "name": "Harmony"}, null]}
+{"fn": "select_mod_instance", "args": [{"package_id": "Brrainz.Harmony_steam", "name": "Harmony"}, ""]}
+{"fn": "select_mod_instance", "args": [{"package_id": "Brrainz.Harmony_steam", "name": "Harmony"}, "a.b_steam"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "Brrainz.Harmony_steam", "name": "Harmony"}, "A.B_STEAM"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "Brrainz.Harmony_steam", "name": "Harmony"}, "a.b_local"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "Brrainz.Harmony_steam", "name": "Harmony"}, "a.b"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "Brrainz.Harmony_steam", "name": "Harmony"}, "other.mod_steam"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "Brrainz.Harmony_steam", "name": "Harmony"}, "  "]}
+{"fn": "select_mod_instance", "args": [{"package_id": "Brrainz.Harmony_steam", "name": "Harmony"}, 0]}
+{"fn": "select_mod_instance", "args": [{"package_id": "Brrainz.Harmony_steam", "name": "Harmony"}, "_steam"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": {"name": "WS", "path": "/ws"}}, null]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": {"name": "WS", "path": "/ws"}}, ""]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": {"name": "WS", "path": "/ws"}}, "a.b_steam"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": {"name": "WS", "path": "/ws"}}, "A.B_STEAM"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": {"name": "WS", "path": "/ws"}}, "a.b_local"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": {"name": "WS", "path": "/ws"}}, "a.b"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": {"name": "WS", "path": "/ws"}}, "other.mod_steam"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": {"name": "WS", "path": "/ws"}}, "  "]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": {"name": "WS", "path": "/ws"}}, 0]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": {"name": "WS", "path": "/ws"}}, "_steam"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": ["not", "dict"]}, null]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": ["not", "dict"]}, ""]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": ["not", "dict"]}, "a.b_steam"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": ["not", "dict"]}, "A.B_STEAM"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": ["not", "dict"]}, "a.b_local"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": ["not", "dict"]}, "a.b"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": ["not", "dict"]}, "other.mod_steam"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": ["not", "dict"]}, "  "]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": ["not", "dict"]}, 0]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": ["not", "dict"]}, "_steam"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": {}}, null]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": {}}, ""]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": {}}, "a.b_steam"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": {}}, "A.B_STEAM"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": {}}, "a.b_local"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": {}}, "a.b"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": {}}, "other.mod_steam"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": {}}, "  "]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": {}}, 0]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": {}}, "_steam"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "name": "Local", "coexist_workshop_variant": {"name": "WS", "package_id": "zz", "is_coexistence": "x"}}, null]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "name": "Local", "coexist_workshop_variant": {"name": "WS", "package_id": "zz", "is_coexistence": "x"}}, ""]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "name": "Local", "coexist_workshop_variant": {"name": "WS", "package_id": "zz", "is_coexistence": "x"}}, "a.b_steam"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "name": "Local", "coexist_workshop_variant": {"name": "WS", "package_id": "zz", "is_coexistence": "x"}}, "A.B_STEAM"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "name": "Local", "coexist_workshop_variant": {"name": "WS", "package_id": "zz", "is_coexistence": "x"}}, "a.b_local"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "name": "Local", "coexist_workshop_variant": {"name": "WS", "package_id": "zz", "is_coexistence": "x"}}, "a.b"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "name": "Local", "coexist_workshop_variant": {"name": "WS", "package_id": "zz", "is_coexistence": "x"}}, "other.mod_steam"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "name": "Local", "coexist_workshop_variant": {"name": "WS", "package_id": "zz", "is_coexistence": "x"}}, "  "]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "name": "Local", "coexist_workshop_variant": {"name": "WS", "package_id": "zz", "is_coexistence": "x"}}, 0]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "name": "Local", "coexist_workshop_variant": {"name": "WS", "package_id": "zz", "is_coexistence": "x"}}, "_steam"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "", "name": "empty"}, null]}
+{"fn": "select_mod_instance", "args": [{"package_id": "", "name": "empty"}, ""]}
+{"fn": "select_mod_instance", "args": [{"package_id": "", "name": "empty"}, "a.b_steam"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "", "name": "empty"}, "A.B_STEAM"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "", "name": "empty"}, "a.b_local"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "", "name": "empty"}, "a.b"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "", "name": "empty"}, "other.mod_steam"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "", "name": "empty"}, "  "]}
+{"fn": "select_mod_instance", "args": [{"package_id": "", "name": "empty"}, 0]}
+{"fn": "select_mod_instance", "args": [{"package_id": "", "name": "empty"}, "_steam"]}
+{"fn": "select_mod_instance", "args": [{"package_id": null}, null]}
+{"fn": "select_mod_instance", "args": [{"package_id": null}, ""]}
+{"fn": "select_mod_instance", "args": [{"package_id": null}, "a.b_steam"]}
+{"fn": "select_mod_instance", "args": [{"package_id": null}, "A.B_STEAM"]}
+{"fn": "select_mod_instance", "args": [{"package_id": null}, "a.b_local"]}
+{"fn": "select_mod_instance", "args": [{"package_id": null}, "a.b"]}
+{"fn": "select_mod_instance", "args": [{"package_id": null}, "other.mod_steam"]}
+{"fn": "select_mod_instance", "args": [{"package_id": null}, "  "]}
+{"fn": "select_mod_instance", "args": [{"package_id": null}, 0]}
+{"fn": "select_mod_instance", "args": [{"package_id": null}, "_steam"]}
+{"fn": "select_mod_instance", "args": [{"package_id": 12345}, null]}
+{"fn": "select_mod_instance", "args": [{"package_id": 12345}, ""]}
+{"fn": "select_mod_instance", "args": [{"package_id": 12345}, "a.b_steam"]}
+{"fn": "select_mod_instance", "args": [{"package_id": 12345}, "A.B_STEAM"]}
+{"fn": "select_mod_instance", "args": [{"package_id": 12345}, "a.b_local"]}
+{"fn": "select_mod_instance", "args": [{"package_id": 12345}, "a.b"]}
+{"fn": "select_mod_instance", "args": [{"package_id": 12345}, "other.mod_steam"]}
+{"fn": "select_mod_instance", "args": [{"package_id": 12345}, "  "]}
+{"fn": "select_mod_instance", "args": [{"package_id": 12345}, 0]}
+{"fn": "select_mod_instance", "args": [{"package_id": 12345}, "_steam"]}
+{"fn": "select_mod_instance", "args": [{"name": "no pid"}, null]}
+{"fn": "select_mod_instance", "args": [{"name": "no pid"}, ""]}
+{"fn": "select_mod_instance", "args": [{"name": "no pid"}, "a.b_steam"]}
+{"fn": "select_mod_instance", "args": [{"name": "no pid"}, "A.B_STEAM"]}
+{"fn": "select_mod_instance", "args": [{"name": "no pid"}, "a.b_local"]}
+{"fn": "select_mod_instance", "args": [{"name": "no pid"}, "a.b"]}
+{"fn": "select_mod_instance", "args": [{"name": "no pid"}, "other.mod_steam"]}
+{"fn": "select_mod_instance", "args": [{"name": "no pid"}, "  "]}
+{"fn": "select_mod_instance", "args": [{"name": "no pid"}, 0]}
+{"fn": "select_mod_instance", "args": [{"name": "no pid"}, "_steam"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "source_preference": "old", "active_package_token": "old", "canonical_package_id": "old"}, null]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "source_preference": "old", "active_package_token": "old", "canonical_package_id": "old"}, ""]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "source_preference": "old", "active_package_token": "old", "canonical_package_id": "old"}, "a.b_steam"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "source_preference": "old", "active_package_token": "old", "canonical_package_id": "old"}, "A.B_STEAM"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "source_preference": "old", "active_package_token": "old", "canonical_package_id": "old"}, "a.b_local"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "source_preference": "old", "active_package_token": "old", "canonical_package_id": "old"}, "a.b"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "source_preference": "old", "active_package_token": "old", "canonical_package_id": "old"}, "other.mod_steam"]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "source_preference": "old", "active_package_token": "old", "canonical_package_id": "old"}, "  "]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "source_preference": "old", "active_package_token": "old", "canonical_package_id": "old"}, 0]}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "source_preference": "old", "active_package_token": "old", "canonical_package_id": "old"}, "_steam"]}

@@ -1,0 +1,116 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "backend/load_order/package_tokens.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "package-tokens-rs",
+  "exports": [
+    {
+      "name": "parse_package_token",
+      "file": "backend/load_order/package_tokens.py",
+      "line": 21,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "PackageTokenInfo",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "strip_package_token_suffix",
+      "file": "backend/load_order/package_tokens.py",
+      "line": 48,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "is_steam_package_token",
+      "file": "backend/load_order/package_tokens.py",
+      "line": 52,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "build_steam_package_token",
+      "file": "backend/load_order/package_tokens.py",
+      "line": 56,
+      "params": [
+        {
+          "name": "package_id",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "select_mod_instance",
+      "file": "backend/load_order/package_tokens.py",
+      "line": 61,
+      "params": [
+        {
+          "name": "mod_record",
+          "ts_type": "Record<string, unknown> | undefined",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "package_token",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "Record<string, unknown>",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "PackageTokenInfo",
+      "file": "backend/load_order/package_tokens.py",
+      "line": 14,
+      "reason": "class: decorated with `@dataclass`, public class attribute `canonical_package_id`, public class attribute `normalized_token`, public class attribute `raw_token`, public class attribute `source_preference`"
+    }
+  ],
+  "end_state": "scaffold"
+}

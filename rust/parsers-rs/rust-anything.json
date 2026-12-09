@@ -1,0 +1,31 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "backend/load_order/parsers.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "parsers-rs",
+  "exports": [
+    {
+      "name": "parse_load_order_file",
+      "file": "backend/load_order/parsers.py",
+      "line": 616,
+      "params": [
+        {
+          "name": "file_path",
+          "ts_type": "string | pypath",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "ParsedLoadOrderData",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "scaffold"
+}

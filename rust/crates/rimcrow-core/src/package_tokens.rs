@@ -1,13 +1,15 @@
 //! 載入順序包名 Token 解析與正規化（對齊 `backend/load_order/package_tokens.py`）。
 
 use crate::models::PackageTokenInfo;
+use crate::py_text::py_strip;
 
 pub const STEAM_SUFFIX: &str = "_steam";
 pub const LOCAL_SUFFIX: &str = "_local";
 
-/// 正規化 `packageId`（去除前後空白與字尾 `_steam` / `_local` 後轉小寫）。
+/// 正規化 `packageId`（去除前後空白、轉小寫後去掉字尾 `_steam` / `_local`）。
+/// 與原版相同採 Unicode 小寫（Python `str.lower`），非 ASCII 大寫字母也會轉換。
 pub fn normalize_package_id(package_id: &str) -> String {
-    let trimmed = package_id.trim().to_ascii_lowercase();
+    let trimmed = py_strip(package_id).to_lowercase();
     let stripped = trimmed
         .strip_suffix(STEAM_SUFFIX)
         .or_else(|| trimmed.strip_suffix(LOCAL_SUFFIX))
@@ -17,8 +19,8 @@ pub fn normalize_package_id(package_id: &str) -> String {
 
 /// 解析載入順序層的包名 Token。
 pub fn parse_package_token(value: &str) -> PackageTokenInfo {
-    let raw_token = value.trim().to_string();
-    let normalized_token = raw_token.to_ascii_lowercase();
+    let raw_token = py_strip(value).to_string();
+    let normalized_token = raw_token.to_lowercase();
     if normalized_token.is_empty() {
         return PackageTokenInfo {
             raw_token: String::new(),
@@ -85,5 +87,17 @@ mod tests {
         assert_eq!(steam.source_preference, "steam");
         assert!(is_steam_package_token("author.mod_steam"));
         assert_eq!(build_steam_package_token("Author.Mod"), "author.mod_steam");
+    }
+
+    /// 期望值取自原版 Python 的錄製結果 `rust/package-tokens-rs/cases.jsonl`。
+    #[test]
+    fn matches_python_lower_and_strip() {
+        assert_eq!(strip_package_token_suffix("\u{1c}X.Y_steam\u{1f}"), "x.y");
+        assert_eq!(strip_package_token_suffix("\u{c4}.Mod_STEAM"), "\u{e4}.mod");
+        assert_eq!(
+            normalize_package_id("\u{130}stanbul.mod"),
+            "i\u{307}stanbul.mod"
+        );
+        assert_eq!(strip_package_token_suffix("a_steam_steam"), "a");
     }
 }

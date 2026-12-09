@@ -1,0 +1,568 @@
+{"fn": "parse_package_token", "args": [{"a": {"b": "c"}}], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token=\"{'a': {'b': 'c'}}\", normalized_token=\"{'a': {'b': 'c'}}\", canonical_package_id=\"{'a': {'b': 'c'}}\", source_preference='any')"}, "post": true}
+{"fn": "parse_package_token", "args": [{"a": "b"}], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token=\"{'a': 'b'}\", normalized_token=\"{'a': 'b'}\", canonical_package_id=\"{'a': 'b'}\", source_preference='any')"}, "post": true}
+{"fn": "parse_package_token", "args": [["a", 1]], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token=\"['a', 1]\", normalized_token=\"['a', 1]\", canonical_package_id=\"['a', 1]\", source_preference='any')"}, "post": true}
+{"fn": "parse_package_token", "args": [null], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token='', normalized_token='', canonical_package_id='', source_preference='any')"}, "post": true}
+{"fn": "parse_package_token", "args": [true], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token='True', normalized_token='true', canonical_package_id='true', source_preference='any')"}, "post": true}
+{"fn": "parse_package_token", "args": [0], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token='', normalized_token='', canonical_package_id='', source_preference='any')"}, "post": true}
+{"fn": "parse_package_token", "args": [{}], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token='', normalized_token='', canonical_package_id='', source_preference='any')"}, "post": true}
+{"fn": "parse_package_token", "args": ["x"], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token='x', normalized_token='x', canonical_package_id='x', source_preference='any')"}, "post": true}
+{"fn": "parse_package_token", "args": [[]], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token='', normalized_token='', canonical_package_id='', source_preference='any')"}, "post": true}
+{"fn": "parse_package_token", "args": [{"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token=\"{'zebra': 1, 'apple': 2, '10': 3, '2': 4, 'é': 5, 'Apple': 6}\", normalized_token=\"{'zebra': 1, 'apple': 2, '10': 3, '2': 4, 'é': 5, 'apple': 6}\", canonical_package_id=\"{'zebra': 1, 'apple': 2, '10': 3, '2': 4, 'é': 5, 'apple': 6}\", source_preference='any')"}, "post": true}
+{"fn": "parse_package_token", "args": [{"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token=\"{'n': 9007199254740993, 'f': 1e+21, 't': 0.1, 'neg': -7}\", normalized_token=\"{'n': 9007199254740993, 'f': 1e+21, 't': 0.1, 'neg': -7}\", canonical_package_id=\"{'n': 9007199254740993, 'f': 1e+21, 't': 0.1, 'neg': -7}\", source_preference='any')"}, "post": true}
+{"fn": "parse_package_token", "args": [[3, 1, 2]], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token='[3, 1, 2]', normalized_token='[3, 1, 2]', canonical_package_id='[3, 1, 2]', source_preference='any')"}, "post": true}
+{"fn": "strip_package_token_suffix", "args": ["x"], "ok": "x", "post": true}
+{"fn": "strip_package_token_suffix", "args": [{}], "ok": "", "post": true}
+{"fn": "strip_package_token_suffix", "args": [["a", 1]], "ok": "['a', 1]", "post": true}
+{"fn": "strip_package_token_suffix", "args": [null], "ok": "", "post": true}
+{"fn": "strip_package_token_suffix", "args": [true], "ok": "true", "post": true}
+{"fn": "strip_package_token_suffix", "args": [{"a": {"b": "c"}}], "ok": "{'a': {'b': 'c'}}", "post": true}
+{"fn": "strip_package_token_suffix", "args": [0], "ok": "", "post": true}
+{"fn": "strip_package_token_suffix", "args": [{"a": "b"}], "ok": "{'a': 'b'}", "post": true}
+{"fn": "strip_package_token_suffix", "args": [[]], "ok": "", "post": true}
+{"fn": "strip_package_token_suffix", "args": [{"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}], "ok": "{'zebra': 1, 'apple': 2, '10': 3, '2': 4, 'é': 5, 'apple': 6}", "post": true}
+{"fn": "strip_package_token_suffix", "args": [{"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}], "ok": "{'n': 9007199254740993, 'f': 1e+21, 't': 0.1, 'neg': -7}", "post": true}
+{"fn": "strip_package_token_suffix", "args": [[3, 1, 2]], "ok": "[3, 1, 2]", "post": true}
+{"fn": "is_steam_package_token", "args": [{"a": "b"}], "ok": false, "post": true}
+{"fn": "is_steam_package_token", "args": [["a", 1]], "ok": false, "post": true}
+{"fn": "is_steam_package_token", "args": [0], "ok": false, "post": true}
+{"fn": "is_steam_package_token", "args": [[]], "ok": false, "post": true}
+{"fn": "is_steam_package_token", "args": [{"a": {"b": "c"}}], "ok": false, "post": true}
+{"fn": "is_steam_package_token", "args": [{}], "ok": false, "post": true}
+{"fn": "is_steam_package_token", "args": [true], "ok": false, "post": true}
+{"fn": "is_steam_package_token", "args": [null], "ok": false, "post": true}
+{"fn": "is_steam_package_token", "args": ["x"], "ok": false, "post": true}
+{"fn": "is_steam_package_token", "args": [{"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}], "ok": false, "post": true}
+{"fn": "is_steam_package_token", "args": [{"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}], "ok": false, "post": true}
+{"fn": "is_steam_package_token", "args": [[3, 1, 2]], "ok": false, "post": true}
+{"fn": "build_steam_package_token", "args": ["x"], "ok": "x_steam", "post": true}
+{"fn": "build_steam_package_token", "args": [["a", 1]], "ok": "['a', 1]_steam", "post": true}
+{"fn": "build_steam_package_token", "args": [null], "ok": "", "post": true}
+{"fn": "build_steam_package_token", "args": [true], "ok": "true_steam", "post": true}
+{"fn": "build_steam_package_token", "args": [[]], "ok": "", "post": true}
+{"fn": "build_steam_package_token", "args": [0], "ok": "", "post": true}
+{"fn": "build_steam_package_token", "args": [{"a": {"b": "c"}}], "ok": "{'a': {'b': 'c'}}_steam", "post": true}
+{"fn": "build_steam_package_token", "args": [{"a": "b"}], "ok": "{'a': 'b'}_steam", "post": true}
+{"fn": "build_steam_package_token", "args": [{}], "ok": "", "post": true}
+{"fn": "build_steam_package_token", "args": [{"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}], "ok": "{'zebra': 1, 'apple': 2, '10': 3, '2': 4, 'é': 5, 'apple': 6}_steam", "post": true}
+{"fn": "build_steam_package_token", "args": [{"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}], "ok": "{'n': 9007199254740993, 'f': 1e+21, 't': 0.1, 'neg': -7}_steam", "post": true}
+{"fn": "build_steam_package_token", "args": [[3, 1, 2]], "ok": "[3, 1, 2]_steam", "post": true}
+{"fn": "select_mod_instance", "args": [{"2": true, "a.b": {"a": "b"}, "b": {}}, ["a", 1]], "ok": {"2": true, "a.b": {"a": "b"}, "b": {}, "package_id": "['a', 1]", "canonical_package_id": "['a', 1]", "active_package_token": "['a', 1]", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"10": {}, "title": [], "home": {"a": "b"}}, ["a", 1]], "ok": {"10": {}, "title": [], "home": {"a": "b"}, "package_id": "['a', 1]", "canonical_package_id": "['a', 1]", "active_package_token": "['a', 1]", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [[], {"a": {"b": "c"}}], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"ünï": []}, {"a": "b"}], "ok": {"ünï": [], "package_id": "{'a': 'b'}", "canonical_package_id": "{'a': 'b'}", "active_package_token": "{'a': 'b'}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"ünï": true}, true], "ok": {"ünï": true, "package_id": "true", "canonical_package_id": "true", "active_package_token": "true", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"$undefined": true}, "x"], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"home": {"a": {"b": "c"}}, "ünï": [], "😀": ["a", 1]}, ["a", 1]], "ok": {"home": {"a": {"b": "c"}}, "ünï": [], "😀": ["a", 1], "package_id": "['a', 1]", "canonical_package_id": "['a', 1]", "active_package_token": "['a', 1]", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"$undefined": true}, ["a", 1]], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"$undefined": true}, {"a": "b"}], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"home": 0, "2": null}, "x"], "ok": {"home": 0, "2": null, "package_id": "x", "canonical_package_id": "x", "active_package_token": "x", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"$undefined": true}, []], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{}, {"a": {"b": "c"}}], "ok": {"package_id": "{'a': {'b': 'c'}}", "canonical_package_id": "{'a': {'b': 'c'}}", "active_package_token": "{'a': {'b': 'c'}}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"$undefined": true}, 0], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"ünï": [], "a": "x", "title": {"a": {"b": "c"}}}, []], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"$undefined": true}, null], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"title": true}, {"a": {"b": "c"}}], "ok": {"title": true, "package_id": "{'a': {'b': 'c'}}", "canonical_package_id": "{'a': {'b': 'c'}}", "active_package_token": "{'a': {'b': 'c'}}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"home": [], "2": true}, {"a": "b"}], "ok": {"home": [], "2": true, "package_id": "{'a': 'b'}", "canonical_package_id": "{'a': 'b'}", "active_package_token": "{'a': 'b'}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"10": "x", "a.b": null, "ünï": []}, "x"], "ok": {"10": "x", "a.b": null, "ünï": [], "package_id": "x", "canonical_package_id": "x", "active_package_token": "x", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"home": "x", "a.b": {"a": "b"}}, 0], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [["a", 1], "x"], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"a.b": true, "😀": {"a": "b"}}, true], "ok": {"a.b": true, "😀": {"a": "b"}, "package_id": "true", "canonical_package_id": "true", "active_package_token": "true", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{}, "x"], "ok": {"package_id": "x", "canonical_package_id": "x", "active_package_token": "x", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"$undefined": true}, {}], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"home": 0}, {"a": "b"}], "ok": {"home": 0, "package_id": "{'a': 'b'}", "canonical_package_id": "{'a': 'b'}", "active_package_token": "{'a': 'b'}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{}, true], "ok": {"package_id": "true", "canonical_package_id": "true", "active_package_token": "true", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"a.b": {"a": "b"}}, null], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"a": {"b": "c"}}, {}], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"a.b": "x", "a": "x"}, true], "ok": {"a.b": "x", "a": "x", "package_id": "true", "canonical_package_id": "true", "active_package_token": "true", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"title": null}, {"a": {"b": "c"}}], "ok": {"title": null, "package_id": "{'a': {'b': 'c'}}", "canonical_package_id": "{'a': {'b': 'c'}}", "active_package_token": "{'a': {'b': 'c'}}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"a.b": [], "2": true, "10": 0}, ["a", 1]], "ok": {"a.b": [], "2": true, "10": 0, "package_id": "['a', 1]", "canonical_package_id": "['a', 1]", "active_package_token": "['a', 1]", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"10": {}}, {"a": "b"}], "ok": {"10": {}, "package_id": "{'a': 'b'}", "canonical_package_id": "{'a': 'b'}", "active_package_token": "{'a': 'b'}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{}, 0], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [true, "x"], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"nav": 0}, ["a", 1]], "ok": {"nav": 0, "package_id": "['a', 1]", "canonical_package_id": "['a', 1]", "active_package_token": "['a', 1]", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"ünï": ["a", 1], "2": true}, null], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{}, []], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"home": {"a": {"b": "c"}}, "title": true, "10": 0}, {"a": {"b": "c"}}], "ok": {"home": {"a": {"b": "c"}}, "title": true, "10": 0, "package_id": "{'a': {'b': 'c'}}", "canonical_package_id": "{'a': {'b': 'c'}}", "active_package_token": "{'a': {'b': 'c'}}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"$undefined": true}, {"a": {"b": "c"}}], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"10": [], "a.b": {"a": "b"}}, {"a": {"b": "c"}}], "ok": {"10": [], "a.b": {"a": "b"}, "package_id": "{'a': {'b': 'c'}}", "canonical_package_id": "{'a': {'b': 'c'}}", "active_package_token": "{'a': {'b': 'c'}}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{}, ["a", 1]], "ok": {"package_id": "['a', 1]", "canonical_package_id": "['a', 1]", "active_package_token": "['a', 1]", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"10": "x", "a.b": []}, {"a": "b"}], "ok": {"10": "x", "a.b": [], "package_id": "{'a': 'b'}", "canonical_package_id": "{'a': 'b'}", "active_package_token": "{'a': 'b'}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"a": "b"}, {"a": {"b": "c"}}], "ok": {"a": "b", "package_id": "{'a': {'b': 'c'}}", "canonical_package_id": "{'a': {'b': 'c'}}", "active_package_token": "{'a': {'b': 'c'}}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"a": "b"}, ["a", 1]], "ok": {"a": "b", "package_id": "['a', 1]", "canonical_package_id": "['a', 1]", "active_package_token": "['a', 1]", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"title": 0}, ["a", 1]], "ok": {"title": 0, "package_id": "['a', 1]", "canonical_package_id": "['a', 1]", "active_package_token": "['a', 1]", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"title": ["a", 1], "a": true}, true], "ok": {"title": ["a", 1], "a": true, "package_id": "true", "canonical_package_id": "true", "active_package_token": "true", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"title": [], "a.b": null}, []], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"home": 0}, {}], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"a": {"a": "b"}, "2": []}, []], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [0, "x"], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"$undefined": true}, true], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"b": {}}, {"a": {"b": "c"}}], "ok": {"b": {}, "package_id": "{'a': {'b': 'c'}}", "canonical_package_id": "{'a': {'b': 'c'}}", "active_package_token": "{'a': {'b': 'c'}}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"10": "x", "a": 0, "b": true}, {"a": {"b": "c"}}], "ok": {"10": "x", "a": 0, "b": true, "package_id": "{'a': {'b': 'c'}}", "canonical_package_id": "{'a': {'b': 'c'}}", "active_package_token": "{'a': {'b': 'c'}}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"b": {"a": "b"}, "10": true}, "x"], "ok": {"b": {"a": "b"}, "10": true, "package_id": "x", "canonical_package_id": "x", "active_package_token": "x", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"10": {"a": {"b": "c"}}, "😀": []}, null], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"a": 0, "nav": ["a", 1], "10": {}}, {"a": "b"}], "ok": {"a": 0, "nav": ["a", 1], "10": {}, "package_id": "{'a': 'b'}", "canonical_package_id": "{'a': 'b'}", "active_package_token": "{'a': 'b'}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [null, []], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"title": {"a": "b"}, "10": []}, true], "ok": {"title": {"a": "b"}, "10": [], "package_id": "true", "canonical_package_id": "true", "active_package_token": "true", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [[], 0], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [0, true], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{}, {}], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"a.b": {"a": "b"}, "10": {"a": {"b": "c"}}}, []], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": ["x", null], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"b": "x", "a": "x", "home": "x"}, {"a": {"b": "c"}}], "ok": {"b": "x", "a": "x", "home": "x", "package_id": "{'a': {'b': 'c'}}", "canonical_package_id": "{'a': {'b': 'c'}}", "active_package_token": "{'a': {'b': 'c'}}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"home": {"a": "b"}}, "x"], "ok": {"home": {"a": "b"}, "package_id": "x", "canonical_package_id": "x", "active_package_token": "x", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"ünï": ["a", 1]}, "x"], "ok": {"ünï": ["a", 1], "package_id": "x", "canonical_package_id": "x", "active_package_token": "x", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"nav": 0}, true], "ok": {"nav": 0, "package_id": "true", "canonical_package_id": "true", "active_package_token": "true", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"nav": 0, "😀": 0, "a": []}, null], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"b": {}, "title": null, "ünï": "x"}, ["a", 1]], "ok": {"b": {}, "title": null, "ünï": "x", "package_id": "['a', 1]", "canonical_package_id": "['a', 1]", "active_package_token": "['a', 1]", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [null, {"a": {"b": "c"}}], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"b": []}, ["a", 1]], "ok": {"b": [], "package_id": "['a', 1]", "canonical_package_id": "['a', 1]", "active_package_token": "['a', 1]", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"a": {"b": "c"}}, null], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"title": ["a", 1]}, []], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"a.b": {"a": {"b": "c"}}}, {"a": "b"}], "ok": {"a.b": {"a": {"b": "c"}}, "package_id": "{'a': 'b'}", "canonical_package_id": "{'a': 'b'}", "active_package_token": "{'a': 'b'}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"title": "x", "nav": ["a", 1], "home": 0}, 0], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"a.b": true, "title": {}, "b": []}, true], "ok": {"a.b": true, "title": {}, "b": [], "package_id": "true", "canonical_package_id": "true", "active_package_token": "true", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [null, true], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{}, null], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"a": {"a": {"b": "c"}}, "10": "x", "title": {"a": {"b": "c"}}}, null], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"title": 0, "a": ["a", 1]}, {"a": "b"}], "ok": {"title": 0, "a": ["a", 1], "package_id": "{'a': 'b'}", "canonical_package_id": "{'a': 'b'}", "active_package_token": "{'a': 'b'}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"10": {"a": "b"}, "b": null, "home": true}, []], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"a": {"b": "c"}}, {"a": {"b": "c"}}], "ok": {"a": {"b": "c"}, "package_id": "{'a': {'b': 'c'}}", "canonical_package_id": "{'a': {'b': 'c'}}", "active_package_token": "{'a': {'b': 'c'}}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"a": "b"}, null], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [["a", 1], null], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{}, {"a": "b"}], "ok": {"package_id": "{'a': 'b'}", "canonical_package_id": "{'a': 'b'}", "active_package_token": "{'a': 'b'}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"ünï": true}, []], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"nav": {"a": {"b": "c"}}, "2": {"a": "b"}}, true], "ok": {"nav": {"a": {"b": "c"}}, "2": {"a": "b"}, "package_id": "true", "canonical_package_id": "true", "active_package_token": "true", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"b": 0, "2": null, "ünï": {"a": {"b": "c"}}}, ["a", 1]], "ok": {"b": 0, "2": null, "ünï": {"a": {"b": "c"}}, "package_id": "['a', 1]", "canonical_package_id": "['a', 1]", "active_package_token": "['a', 1]", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"home": ["a", 1]}, {"a": "b"}], "ok": {"home": ["a", 1], "package_id": "{'a': 'b'}", "canonical_package_id": "{'a': 'b'}", "active_package_token": "{'a': 'b'}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"title": 0, "😀": []}, []], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [0, {"a": {"b": "c"}}], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"ünï": true}, {"a": {"b": "c"}}], "ok": {"ünï": true, "package_id": "{'a': {'b': 'c'}}", "canonical_package_id": "{'a': {'b': 'c'}}", "active_package_token": "{'a': {'b': 'c'}}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"a": ["a", 1], "ünï": {"a": "b"}}, ["a", 1]], "ok": {"a": ["a", 1], "ünï": {"a": "b"}, "package_id": "['a', 1]", "canonical_package_id": "['a', 1]", "active_package_token": "['a', 1]", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [["a", 1], {"a": {"b": "c"}}], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [0, {"a": "b"}], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"home": true, "nav": null, "title": 0}, {"a": "b"}], "ok": {"home": true, "nav": null, "title": 0, "package_id": "{'a': 'b'}", "canonical_package_id": "{'a': 'b'}", "active_package_token": "{'a': 'b'}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"a": "x", "ünï": [], "a.b": ["a", 1]}, "x"], "ok": {"a": "x", "ünï": [], "a.b": ["a", 1], "package_id": "x", "canonical_package_id": "x", "active_package_token": "x", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"b": [], "title": null, "home": 0}, 0], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"😀": {"a": {"b": "c"}}, "a.b": {"a": "b"}, "home": true}, true], "ok": {"😀": {"a": {"b": "c"}}, "a.b": {"a": "b"}, "home": true, "package_id": "true", "canonical_package_id": "true", "active_package_token": "true", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"nav": 0, "10": "x"}, "x"], "ok": {"nav": 0, "10": "x", "package_id": "x", "canonical_package_id": "x", "active_package_token": "x", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [[], ["a", 1]], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"home": {}, "title": [], "2": ["a", 1]}, {}], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"10": "x", "home": [], "nav": "x"}, {}], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"10": {"a": {"b": "c"}}, "a": "x", "ünï": true}, "x"], "ok": {"10": {"a": {"b": "c"}}, "a": "x", "ünï": true, "package_id": "x", "canonical_package_id": "x", "active_package_token": "x", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"😀": true, "nav": {"a": {"b": "c"}}, "b": ["a", 1]}, []], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [true, {}], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"a": {}}, {"a": {"b": "c"}}], "ok": {"a": {}, "package_id": "{'a': {'b': 'c'}}", "canonical_package_id": "{'a': {'b': 'c'}}", "active_package_token": "{'a': {'b': 'c'}}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [0, null], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"b": []}, true], "ok": {"b": [], "package_id": "true", "canonical_package_id": "true", "active_package_token": "true", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"a": true}, {"a": {"b": "c"}}], "ok": {"a": true, "package_id": "{'a': {'b': 'c'}}", "canonical_package_id": "{'a': {'b': 'c'}}", "active_package_token": "{'a': {'b': 'c'}}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"a.b": 0, "😀": [], "home": {"a": "b"}}, {"a": {"b": "c"}}], "ok": {"a.b": 0, "😀": [], "home": {"a": "b"}, "package_id": "{'a': {'b': 'c'}}", "canonical_package_id": "{'a': {'b': 'c'}}", "active_package_token": "{'a': {'b': 'c'}}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"2": null, "a.b": []}, {"a": "b"}], "ok": {"2": null, "a.b": [], "package_id": "{'a': 'b'}", "canonical_package_id": "{'a': 'b'}", "active_package_token": "{'a': 'b'}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [["a", 1], true], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [[], null], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"title": true}, {"a": "b"}], "ok": {"title": true, "package_id": "{'a': 'b'}", "canonical_package_id": "{'a': 'b'}", "active_package_token": "{'a': 'b'}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [["a", 1], ["a", 1]], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"home": 0, "😀": []}, {"a": {"b": "c"}}], "ok": {"home": 0, "😀": [], "package_id": "{'a': {'b': 'c'}}", "canonical_package_id": "{'a': {'b': 'c'}}", "active_package_token": "{'a': {'b': 'c'}}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"b": null, "ünï": {"a": "b"}}, 0], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [["a", 1], 0], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"10": null}, {"a": "b"}], "ok": {"10": null, "package_id": "{'a': 'b'}", "canonical_package_id": "{'a': 'b'}", "active_package_token": "{'a': 'b'}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"a": "x", "2": 0}, ["a", 1]], "ok": {"a": "x", "2": 0, "package_id": "['a', 1]", "canonical_package_id": "['a', 1]", "active_package_token": "['a', 1]", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"b": {}, "nav": []}, ["a", 1]], "ok": {"b": {}, "nav": [], "package_id": "['a', 1]", "canonical_package_id": "['a', 1]", "active_package_token": "['a', 1]", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"b": "x", "ünï": {}, "2": []}, null], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"home": true}, "x"], "ok": {"home": true, "package_id": "x", "canonical_package_id": "x", "active_package_token": "x", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"home": "x"}, []], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"2": 0}, "x"], "ok": {"2": 0, "package_id": "x", "canonical_package_id": "x", "active_package_token": "x", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"title": {}}, null], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"nav": {"a": {"b": "c"}}}, {"a": {"b": "c"}}], "ok": {"nav": {"a": {"b": "c"}}, "package_id": "{'a': {'b': 'c'}}", "canonical_package_id": "{'a': {'b': 'c'}}", "active_package_token": "{'a': {'b': 'c'}}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"ünï": [], "b": ["a", 1], "😀": {"a": {"b": "c"}}}, true], "ok": {"ünï": [], "b": ["a", 1], "😀": {"a": {"b": "c"}}, "package_id": "true", "canonical_package_id": "true", "active_package_token": "true", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"b": {"a": {"b": "c"}}, "home": true}, []], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"title": ["a", 1], "2": {}, "a": {"a": {"b": "c"}}}, {}], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"b": {"a": {"b": "c"}}, "nav": ["a", 1]}, null], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"home": {"a": {"b": "c"}}, "a": {"a": "b"}, "title": "x"}, {"a": "b"}], "ok": {"home": {"a": {"b": "c"}}, "a": {"a": "b"}, "title": "x", "package_id": "{'a': 'b'}", "canonical_package_id": "{'a': 'b'}", "active_package_token": "{'a': 'b'}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"ünï": ["a", 1]}, ["a", 1]], "ok": {"ünï": ["a", 1], "package_id": "['a', 1]", "canonical_package_id": "['a', 1]", "active_package_token": "['a', 1]", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"nav": {"a": {"b": "c"}}}, {}], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"nav": "x"}, {"a": "b"}], "ok": {"nav": "x", "package_id": "{'a': 'b'}", "canonical_package_id": "{'a': 'b'}", "active_package_token": "{'a': 'b'}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"home": {"a": "b"}, "😀": "x", "title": {"a": {"b": "c"}}}, {"a": {"b": "c"}}], "ok": {"home": {"a": "b"}, "😀": "x", "title": {"a": {"b": "c"}}, "package_id": "{'a': {'b': 'c'}}", "canonical_package_id": "{'a': {'b': 'c'}}", "active_package_token": "{'a': {'b': 'c'}}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"ünï": [], "title": 0}, 0], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"ünï": []}, {"a": {"b": "c"}}], "ok": {"ünï": [], "package_id": "{'a': {'b': 'c'}}", "canonical_package_id": "{'a': {'b': 'c'}}", "active_package_token": "{'a': {'b': 'c'}}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"home": ["a", 1]}, {"a": {"b": "c"}}], "ok": {"home": ["a", 1], "package_id": "{'a': {'b': 'c'}}", "canonical_package_id": "{'a': {'b': 'c'}}", "active_package_token": "{'a': {'b': 'c'}}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"2": [], "10": true}, []], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"b": null, "nav": {}, "title": {}}, 0], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"😀": null, "ünï": null}, []], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"a.b": {"a": "b"}}, {}], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"nav": null}, "x"], "ok": {"nav": null, "package_id": "x", "canonical_package_id": "x", "active_package_token": "x", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"10": {"a": {"b": "c"}}, "home": "x"}, {"a": {"b": "c"}}], "ok": {"10": {"a": {"b": "c"}}, "home": "x", "package_id": "{'a': {'b': 'c'}}", "canonical_package_id": "{'a': {'b': 'c'}}", "active_package_token": "{'a': {'b': 'c'}}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"b": null, "a": 0, "a.b": {"a": {"b": "c"}}}, 0], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"10": null}, {}], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"a": {"a": "b"}, "2": {}, "title": {"a": "b"}}, 0], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"title": ["a", 1], "10": true, "b": 0}, true], "ok": {"title": ["a", 1], "10": true, "b": 0, "package_id": "true", "canonical_package_id": "true", "active_package_token": "true", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [true, true], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"title": {}, "10": null}, true], "ok": {"title": {}, "10": null, "package_id": "true", "canonical_package_id": "true", "active_package_token": "true", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"home": {}, "10": {}}, []], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"a": {"b": "c"}}, 0], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"😀": true}, true], "ok": {"😀": true, "package_id": "true", "canonical_package_id": "true", "active_package_token": "true", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"b": true}, "x"], "ok": {"b": true, "package_id": "x", "canonical_package_id": "x", "active_package_token": "x", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"a": 0, "a.b": {"a": {"b": "c"}}, "😀": {"a": {"b": "c"}}}, true], "ok": {"a": 0, "a.b": {"a": {"b": "c"}}, "😀": {"a": {"b": "c"}}, "package_id": "true", "canonical_package_id": "true", "active_package_token": "true", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"home": "x"}, {"a": {"b": "c"}}], "ok": {"home": "x", "package_id": "{'a': {'b': 'c'}}", "canonical_package_id": "{'a': {'b': 'c'}}", "active_package_token": "{'a': {'b': 'c'}}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"title": [], "nav": null, "b": 0}, {}], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"2": "x", "😀": "x"}, {"a": "b"}], "ok": {"2": "x", "😀": "x", "package_id": "{'a': 'b'}", "canonical_package_id": "{'a': 'b'}", "active_package_token": "{'a': 'b'}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"😀": {"a": {"b": "c"}}, "a": {"a": {"b": "c"}}}, null], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"a.b": ["a", 1]}, {"a": "b"}], "ok": {"a.b": ["a", 1], "package_id": "{'a': 'b'}", "canonical_package_id": "{'a': 'b'}", "active_package_token": "{'a': 'b'}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"a.b": 0, "nav": {"a": {"b": "c"}}}, "x"], "ok": {"a.b": 0, "nav": {"a": {"b": "c"}}, "package_id": "x", "canonical_package_id": "x", "active_package_token": "x", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"a": {"a": {"b": "c"}}, "a.b": {"a": {"b": "c"}}}, true], "ok": {"a": {"a": {"b": "c"}}, "a.b": {"a": {"b": "c"}}, "package_id": "true", "canonical_package_id": "true", "active_package_token": "true", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"nav": {"a": {"b": "c"}}, "a.b": true, "😀": {}}, ["a", 1]], "ok": {"nav": {"a": {"b": "c"}}, "a.b": true, "😀": {}, "package_id": "['a', 1]", "canonical_package_id": "['a', 1]", "active_package_token": "['a', 1]", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"😀": true, "2": null}, {"a": "b"}], "ok": {"😀": true, "2": null, "package_id": "{'a': 'b'}", "canonical_package_id": "{'a': 'b'}", "active_package_token": "{'a': 'b'}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [true, {"a": "b"}], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"b": ["a", 1]}, ["a", 1]], "ok": {"b": ["a", 1], "package_id": "['a', 1]", "canonical_package_id": "['a', 1]", "active_package_token": "['a', 1]", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"a.b": null, "10": true}, {"a": "b"}], "ok": {"a.b": null, "10": true, "package_id": "{'a': 'b'}", "canonical_package_id": "{'a': 'b'}", "active_package_token": "{'a': 'b'}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"ünï": null}, "x"], "ok": {"ünï": null, "package_id": "x", "canonical_package_id": "x", "active_package_token": "x", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"a": true, "title": ["a", 1], "😀": ["a", 1]}, 0], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"home": "x", "b": {"a": "b"}}, {}], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"😀": {}, "2": {"a": "b"}}, true], "ok": {"😀": {}, "2": {"a": "b"}, "package_id": "true", "canonical_package_id": "true", "active_package_token": "true", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"title": {}, "b": null}, "x"], "ok": {"title": {}, "b": null, "package_id": "x", "canonical_package_id": "x", "active_package_token": "x", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [true, {"a": {"b": "c"}}], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"a": "b"}, "x"], "ok": {"a": "b", "package_id": "x", "canonical_package_id": "x", "active_package_token": "x", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"😀": {"a": {"b": "c"}}, "ünï": []}, []], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"b": ["a", 1], "a": [], "a.b": true}, true], "ok": {"b": ["a", 1], "a": [], "a.b": true, "package_id": "true", "canonical_package_id": "true", "active_package_token": "true", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"a.b": ["a", 1], "10": ["a", 1]}, "x"], "ok": {"a.b": ["a", 1], "10": ["a", 1], "package_id": "x", "canonical_package_id": "x", "active_package_token": "x", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [0, ["a", 1]], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"😀": {"a": {"b": "c"}}, "title": [], "a.b": 0}, []], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"2": {"a": {"b": "c"}}}, null], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"a": {"b": "c"}}, {"a": "b"}], "ok": {"a": {"b": "c"}, "package_id": "{'a': 'b'}", "canonical_package_id": "{'a': 'b'}", "active_package_token": "{'a': 'b'}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"b": {}, "nav": {}, "😀": "x"}, null], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"2": {"a": "b"}, "a.b": 0}, []], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"a": {}, "b": "x"}, []], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"😀": "x", "nav": {}}, true], "ok": {"😀": "x", "nav": {}, "package_id": "true", "canonical_package_id": "true", "active_package_token": "true", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": ["x", true], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"a.b": {"a": {"b": "c"}}, "a": "x"}, {}], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"home": []}, 0], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"a": {"b": "c"}}, []], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"ünï": {"a": "b"}, "nav": {"a": {"b": "c"}}, "10": ["a", 1]}, {"a": "b"}], "ok": {"ünï": {"a": "b"}, "nav": {"a": {"b": "c"}}, "10": ["a", 1], "package_id": "{'a': 'b'}", "canonical_package_id": "{'a': 'b'}", "active_package_token": "{'a': 'b'}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"2": ["a", 1]}, ["a", 1]], "ok": {"2": ["a", 1], "package_id": "['a', 1]", "canonical_package_id": "['a', 1]", "active_package_token": "['a', 1]", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"title": "x"}, null], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"nav": {}, "2": 0}, 0], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"title": {"a": {"b": "c"}}}, null], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"a": {"b": "c"}}, true], "ok": {"a": {"b": "c"}, "package_id": "true", "canonical_package_id": "true", "active_package_token": "true", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"a.b": [], "10": 0}, 0], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"home": ["a", 1]}, null], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"home": [], "😀": {}}, ["a", 1]], "ok": {"home": [], "😀": {}, "package_id": "['a', 1]", "canonical_package_id": "['a', 1]", "active_package_token": "['a', 1]", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"home": []}, null], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"2": true, "a.b": {"a": "b"}, "b": {}}, {"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}], "ok": {"2": true, "a.b": {"a": "b"}, "b": {}, "package_id": "{'zebra': 1, 'apple': 2, '10': 3, '2': 4, 'é': 5, 'apple': 6}", "canonical_package_id": "{'zebra': 1, 'apple': 2, '10': 3, '2': 4, 'é': 5, 'apple': 6}", "active_package_token": "{'zebra': 1, 'apple': 2, '10': 3, '2': 4, 'é': 5, 'apple': 6}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"2": true, "a.b": {"a": "b"}, "b": {}}, {"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}], "ok": {"2": true, "a.b": {"a": "b"}, "b": {}, "package_id": "{'n': 9007199254740993, 'f': 1e+21, 't': 0.1, 'neg': -7}", "canonical_package_id": "{'n': 9007199254740993, 'f': 1e+21, 't': 0.1, 'neg': -7}", "active_package_token": "{'n': 9007199254740993, 'f': 1e+21, 't': 0.1, 'neg': -7}", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"2": true, "a.b": {"a": "b"}, "b": {}}, [3, 1, 2]], "ok": {"2": true, "a.b": {"a": "b"}, "b": {}, "package_id": "[3, 1, 2]", "canonical_package_id": "[3, 1, 2]", "active_package_token": "[3, 1, 2]", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"2": true, "a.b": {"a": "b"}, "b": {}}, {}], "ok": {}, "post": true}
+{"fn": "parse_package_token", "args": ["Brrainz.Harmony"], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token='Brrainz.Harmony', normalized_token='brrainz.harmony', canonical_package_id='brrainz.harmony', source_preference='any')"}, "post": true}
+{"fn": "parse_package_token", "args": ["brrainz.harmony_steam"], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token='brrainz.harmony_steam', normalized_token='brrainz.harmony_steam', canonical_package_id='brrainz.harmony', source_preference='steam')"}, "post": true}
+{"fn": "parse_package_token", "args": [" Ludeon.RimWorld_LOCAL "], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token='Ludeon.RimWorld_LOCAL', normalized_token='ludeon.rimworld_local', canonical_package_id='ludeon.rimworld', source_preference='local')"}, "post": true}
+{"fn": "parse_package_token", "args": ["_steam"], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token='_steam', normalized_token='_steam', canonical_package_id='', source_preference='steam')"}, "post": true}
+{"fn": "parse_package_token", "args": ["_local"], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token='_local', normalized_token='_local', canonical_package_id='', source_preference='local')"}, "post": true}
+{"fn": "parse_package_token", "args": ["a_steam_steam"], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token='a_steam_steam', normalized_token='a_steam_steam', canonical_package_id='a', source_preference='steam')"}, "post": true}
+{"fn": "parse_package_token", "args": ["a_local_steam"], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token='a_local_steam', normalized_token='a_local_steam', canonical_package_id='a', source_preference='steam')"}, "post": true}
+{"fn": "parse_package_token", "args": ["a_steam_local"], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token='a_steam_local', normalized_token='a_steam_local', canonical_package_id='a', source_preference='local')"}, "post": true}
+{"fn": "parse_package_token", "args": ["x_Steam"], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token='x_Steam', normalized_token='x_steam', canonical_package_id='x', source_preference='steam')"}, "post": true}
+{"fn": "parse_package_token", "args": ["UnlimitedHugs.HugsLib_steam"], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token='UnlimitedHugs.HugsLib_steam', normalized_token='unlimitedhugs.hugslib_steam', canonical_package_id='unlimitedhugs.hugslib', source_preference='steam')"}, "post": true}
+{"fn": "parse_package_token", "args": ["İstanbul.mod"], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token='İstanbul.mod', normalized_token='i̇stanbul.mod', canonical_package_id='i̇stanbul.mod', source_preference='any')"}, "post": true}
+{"fn": "parse_package_token", "args": ["K.mod_steam"], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token='K.mod_steam', normalized_token='k.mod_steam', canonical_package_id='k.mod', source_preference='steam')"}, "post": true}
+{"fn": "parse_package_token", "args": ["ẞ.mod"], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token='ẞ.mod', normalized_token='ß.mod', canonical_package_id='ß.mod', source_preference='any')"}, "post": true}
+{"fn": "parse_package_token", "args": ["ǅ.mod"], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token='ǅ.mod', normalized_token='ǆ.mod', canonical_package_id='ǆ.mod', source_preference='any')"}, "post": true}
+{"fn": "parse_package_token", "args": ["ß_STEAM"], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token='ß_STEAM', normalized_token='ß_steam', canonical_package_id='ß', source_preference='steam')"}, "post": true}
+{"fn": "parse_package_token", "args": ["Σ.mod"], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token='Σ.mod', normalized_token='σ.mod', canonical_package_id='σ.mod', source_preference='any')"}, "post": true}
+{"fn": "parse_package_token", "args": ["\u001c\u001dabc\u001e\u001f"], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token='abc', normalized_token='abc', canonical_package_id='abc', source_preference='any')"}, "post": true}
+{"fn": "parse_package_token", "args": ["　my.mod　"], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token='my.mod', normalized_token='my.mod', canonical_package_id='my.mod', source_preference='any')"}, "post": true}
+{"fn": "parse_package_token", "args": [" nb.mod "], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token='nb.mod', normalized_token='nb.mod', canonical_package_id='nb.mod', source_preference='any')"}, "post": true}
+{"fn": "parse_package_token", "args": ["​zw.mod"], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token='\\u200bzw.mod', normalized_token='\\u200bzw.mod', canonical_package_id='\\u200bzw.mod', source_preference='any')"}, "post": true}
+{"fn": "parse_package_token", "args": ["next"], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token='next', normalized_token='next', canonical_package_id='next', source_preference='any')"}, "post": true}
+{"fn": "parse_package_token", "args": [""], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token='', normalized_token='', canonical_package_id='', source_preference='any')"}, "post": true}
+{"fn": "parse_package_token", "args": ["   "], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token='', normalized_token='', canonical_package_id='', source_preference='any')"}, "post": true}
+{"fn": "parse_package_token", "args": [0], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token='', normalized_token='', canonical_package_id='', source_preference='any')"}, "post": true}
+{"fn": "parse_package_token", "args": [1], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token='1', normalized_token='1', canonical_package_id='1', source_preference='any')"}, "post": true}
+{"fn": "parse_package_token", "args": [12.5], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token='12.5', normalized_token='12.5', canonical_package_id='12.5', source_preference='any')"}, "post": true}
+{"fn": "parse_package_token", "args": [true], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token='True', normalized_token='true', canonical_package_id='true', source_preference='any')"}, "post": true}
+{"fn": "parse_package_token", "args": [false], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token='', normalized_token='', canonical_package_id='', source_preference='any')"}, "post": true}
+{"fn": "parse_package_token", "args": [null], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token='', normalized_token='', canonical_package_id='', source_preference='any')"}, "post": true}
+{"fn": "parse_package_token", "args": [[]], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token='', normalized_token='', canonical_package_id='', source_preference='any')"}, "post": true}
+{"fn": "parse_package_token", "args": [["a"]], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token=\"['a']\", normalized_token=\"['a']\", canonical_package_id=\"['a']\", source_preference='any')"}, "post": true}
+{"fn": "parse_package_token", "args": [{}], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token='', normalized_token='', canonical_package_id='', source_preference='any')"}, "post": true}
+{"fn": "parse_package_token", "args": [{"k": "v"}], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token=\"{'k': 'v'}\", normalized_token=\"{'k': 'v'}\", canonical_package_id=\"{'k': 'v'}\", source_preference='any')"}, "post": true}
+{"fn": "parse_package_token", "args": [-0.0], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token='', normalized_token='', canonical_package_id='', source_preference='any')"}, "post": true}
+{"fn": "parse_package_token", "args": [1e+20], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token='1e+20', normalized_token='1e+20', canonical_package_id='1e+20', source_preference='any')"}, "post": true}
+{"fn": "parse_package_token", "args": ["a.mod_steam "], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token='a.mod_steam', normalized_token='a.mod_steam', canonical_package_id='a.mod', source_preference='steam')"}, "post": true}
+{"fn": "parse_package_token", "args": ["\tmixed.Case_Local\n"], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token='mixed.Case_Local', normalized_token='mixed.case_local', canonical_package_id='mixed.case', source_preference='local')"}, "post": true}
+{"fn": "parse_package_token", "args": ["模組.中文_steam"], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token='模組.中文_steam', normalized_token='模組.中文_steam', canonical_package_id='模組.中文', source_preference='steam')"}, "post": true}
+{"fn": "parse_package_token", "args": ["ＦＵＬＬ.ｗｉｄｔｈ_steam"], "ok": {"$repr": "PackageTokenInfo", "text": "PackageTokenInfo(raw_token='ＦＵＬＬ.ｗｉｄｔｈ_steam', normalized_token='ｆｕｌｌ.ｗｉｄｔｈ_steam', canonical_package_id='ｆｕｌｌ.ｗｉｄｔｈ', source_preference='steam')"}, "post": true}
+{"fn": "strip_package_token_suffix", "args": ["Brrainz.Harmony"], "ok": "brrainz.harmony", "post": true}
+{"fn": "strip_package_token_suffix", "args": ["brrainz.harmony_steam"], "ok": "brrainz.harmony", "post": true}
+{"fn": "strip_package_token_suffix", "args": [" Ludeon.RimWorld_LOCAL "], "ok": "ludeon.rimworld", "post": true}
+{"fn": "strip_package_token_suffix", "args": ["_steam"], "ok": "", "post": true}
+{"fn": "strip_package_token_suffix", "args": ["_local"], "ok": "", "post": true}
+{"fn": "strip_package_token_suffix", "args": ["a_steam_steam"], "ok": "a", "post": true}
+{"fn": "strip_package_token_suffix", "args": ["a_local_steam"], "ok": "a", "post": true}
+{"fn": "strip_package_token_suffix", "args": ["a_steam_local"], "ok": "a", "post": true}
+{"fn": "strip_package_token_suffix", "args": ["x_Steam"], "ok": "x", "post": true}
+{"fn": "strip_package_token_suffix", "args": ["UnlimitedHugs.HugsLib_steam"], "ok": "unlimitedhugs.hugslib", "post": true}
+{"fn": "strip_package_token_suffix", "args": ["İstanbul.mod"], "ok": "i̇stanbul.mod", "post": true}
+{"fn": "strip_package_token_suffix", "args": ["K.mod_steam"], "ok": "k.mod", "post": true}
+{"fn": "strip_package_token_suffix", "args": ["ẞ.mod"], "ok": "ß.mod", "post": true}
+{"fn": "strip_package_token_suffix", "args": ["ǅ.mod"], "ok": "ǆ.mod", "post": true}
+{"fn": "strip_package_token_suffix", "args": ["ß_STEAM"], "ok": "ß", "post": true}
+{"fn": "strip_package_token_suffix", "args": ["Σ.mod"], "ok": "σ.mod", "post": true}
+{"fn": "strip_package_token_suffix", "args": ["\u001c\u001dabc\u001e\u001f"], "ok": "abc", "post": true}
+{"fn": "strip_package_token_suffix", "args": ["　my.mod　"], "ok": "my.mod", "post": true}
+{"fn": "strip_package_token_suffix", "args": [" nb.mod "], "ok": "nb.mod", "post": true}
+{"fn": "strip_package_token_suffix", "args": ["​zw.mod"], "ok": "​zw.mod", "post": true}
+{"fn": "strip_package_token_suffix", "args": ["next"], "ok": "next", "post": true}
+{"fn": "strip_package_token_suffix", "args": [""], "ok": "", "post": true}
+{"fn": "strip_package_token_suffix", "args": ["   "], "ok": "", "post": true}
+{"fn": "strip_package_token_suffix", "args": [0], "ok": "", "post": true}
+{"fn": "strip_package_token_suffix", "args": [1], "ok": "1", "post": true}
+{"fn": "strip_package_token_suffix", "args": [12.5], "ok": "12.5", "post": true}
+{"fn": "strip_package_token_suffix", "args": [true], "ok": "true", "post": true}
+{"fn": "strip_package_token_suffix", "args": [false], "ok": "", "post": true}
+{"fn": "strip_package_token_suffix", "args": [null], "ok": "", "post": true}
+{"fn": "strip_package_token_suffix", "args": [[]], "ok": "", "post": true}
+{"fn": "strip_package_token_suffix", "args": [["a"]], "ok": "['a']", "post": true}
+{"fn": "strip_package_token_suffix", "args": [{}], "ok": "", "post": true}
+{"fn": "strip_package_token_suffix", "args": [{"k": "v"}], "ok": "{'k': 'v'}", "post": true}
+{"fn": "strip_package_token_suffix", "args": [-0.0], "ok": "", "post": true}
+{"fn": "strip_package_token_suffix", "args": [1e+20], "ok": "1e+20", "post": true}
+{"fn": "strip_package_token_suffix", "args": ["a.mod_steam "], "ok": "a.mod", "post": true}
+{"fn": "strip_package_token_suffix", "args": ["\tmixed.Case_Local\n"], "ok": "mixed.case", "post": true}
+{"fn": "strip_package_token_suffix", "args": ["模組.中文_steam"], "ok": "模組.中文", "post": true}
+{"fn": "strip_package_token_suffix", "args": ["ＦＵＬＬ.ｗｉｄｔｈ_steam"], "ok": "ｆｕｌｌ.ｗｉｄｔｈ", "post": true}
+{"fn": "is_steam_package_token", "args": ["Brrainz.Harmony"], "ok": false, "post": true}
+{"fn": "is_steam_package_token", "args": ["brrainz.harmony_steam"], "ok": true, "post": true}
+{"fn": "is_steam_package_token", "args": [" Ludeon.RimWorld_LOCAL "], "ok": false, "post": true}
+{"fn": "is_steam_package_token", "args": ["_steam"], "ok": true, "post": true}
+{"fn": "is_steam_package_token", "args": ["_local"], "ok": false, "post": true}
+{"fn": "is_steam_package_token", "args": ["a_steam_steam"], "ok": true, "post": true}
+{"fn": "is_steam_package_token", "args": ["a_local_steam"], "ok": true, "post": true}
+{"fn": "is_steam_package_token", "args": ["a_steam_local"], "ok": false, "post": true}
+{"fn": "is_steam_package_token", "args": ["x_Steam"], "ok": true, "post": true}
+{"fn": "is_steam_package_token", "args": ["UnlimitedHugs.HugsLib_steam"], "ok": true, "post": true}
+{"fn": "is_steam_package_token", "args": ["İstanbul.mod"], "ok": false, "post": true}
+{"fn": "is_steam_package_token", "args": ["K.mod_steam"], "ok": true, "post": true}
+{"fn": "is_steam_package_token", "args": ["ẞ.mod"], "ok": false, "post": true}
+{"fn": "is_steam_package_token", "args": ["ǅ.mod"], "ok": false, "post": true}
+{"fn": "is_steam_package_token", "args": ["ß_STEAM"], "ok": true, "post": true}
+{"fn": "is_steam_package_token", "args": ["Σ.mod"], "ok": false, "post": true}
+{"fn": "is_steam_package_token", "args": ["\u001c\u001dabc\u001e\u001f"], "ok": false, "post": true}
+{"fn": "is_steam_package_token", "args": ["　my.mod　"], "ok": false, "post": true}
+{"fn": "is_steam_package_token", "args": [" nb.mod "], "ok": false, "post": true}
+{"fn": "is_steam_package_token", "args": ["​zw.mod"], "ok": false, "post": true}
+{"fn": "is_steam_package_token", "args": ["next"], "ok": false, "post": true}
+{"fn": "is_steam_package_token", "args": [""], "ok": false, "post": true}
+{"fn": "is_steam_package_token", "args": ["   "], "ok": false, "post": true}
+{"fn": "is_steam_package_token", "args": [0], "ok": false, "post": true}
+{"fn": "is_steam_package_token", "args": [1], "ok": false, "post": true}
+{"fn": "is_steam_package_token", "args": [12.5], "ok": false, "post": true}
+{"fn": "is_steam_package_token", "args": [true], "ok": false, "post": true}
+{"fn": "is_steam_package_token", "args": [false], "ok": false, "post": true}
+{"fn": "is_steam_package_token", "args": [null], "ok": false, "post": true}
+{"fn": "is_steam_package_token", "args": [[]], "ok": false, "post": true}
+{"fn": "is_steam_package_token", "args": [["a"]], "ok": false, "post": true}
+{"fn": "is_steam_package_token", "args": [{}], "ok": false, "post": true}
+{"fn": "is_steam_package_token", "args": [{"k": "v"}], "ok": false, "post": true}
+{"fn": "is_steam_package_token", "args": [-0.0], "ok": false, "post": true}
+{"fn": "is_steam_package_token", "args": [1e+20], "ok": false, "post": true}
+{"fn": "is_steam_package_token", "args": ["a.mod_steam "], "ok": true, "post": true}
+{"fn": "is_steam_package_token", "args": ["\tmixed.Case_Local\n"], "ok": false, "post": true}
+{"fn": "is_steam_package_token", "args": ["模組.中文_steam"], "ok": true, "post": true}
+{"fn": "is_steam_package_token", "args": ["ＦＵＬＬ.ｗｉｄｔｈ_steam"], "ok": true, "post": true}
+{"fn": "build_steam_package_token", "args": ["Brrainz.Harmony"], "ok": "brrainz.harmony_steam", "post": true}
+{"fn": "build_steam_package_token", "args": ["brrainz.harmony_steam"], "ok": "brrainz.harmony_steam", "post": true}
+{"fn": "build_steam_package_token", "args": [" Ludeon.RimWorld_LOCAL "], "ok": "ludeon.rimworld_steam", "post": true}
+{"fn": "build_steam_package_token", "args": ["_steam"], "ok": "", "post": true}
+{"fn": "build_steam_package_token", "args": ["_local"], "ok": "", "post": true}
+{"fn": "build_steam_package_token", "args": ["a_steam_steam"], "ok": "a_steam", "post": true}
+{"fn": "build_steam_package_token", "args": ["a_local_steam"], "ok": "a_steam", "post": true}
+{"fn": "build_steam_package_token", "args": ["a_steam_local"], "ok": "a_steam", "post": true}
+{"fn": "build_steam_package_token", "args": ["x_Steam"], "ok": "x_steam", "post": true}
+{"fn": "build_steam_package_token", "args": ["UnlimitedHugs.HugsLib_steam"], "ok": "unlimitedhugs.hugslib_steam", "post": true}
+{"fn": "build_steam_package_token", "args": ["İstanbul.mod"], "ok": "i̇stanbul.mod_steam", "post": true}
+{"fn": "build_steam_package_token", "args": ["K.mod_steam"], "ok": "k.mod_steam", "post": true}
+{"fn": "build_steam_package_token", "args": ["ẞ.mod"], "ok": "ß.mod_steam", "post": true}
+{"fn": "build_steam_package_token", "args": ["ǅ.mod"], "ok": "ǆ.mod_steam", "post": true}
+{"fn": "build_steam_package_token", "args": ["ß_STEAM"], "ok": "ß_steam", "post": true}
+{"fn": "build_steam_package_token", "args": ["Σ.mod"], "ok": "σ.mod_steam", "post": true}
+{"fn": "build_steam_package_token", "args": ["\u001c\u001dabc\u001e\u001f"], "ok": "abc_steam", "post": true}
+{"fn": "build_steam_package_token", "args": ["　my.mod　"], "ok": "my.mod_steam", "post": true}
+{"fn": "build_steam_package_token", "args": [" nb.mod "], "ok": "nb.mod_steam", "post": true}
+{"fn": "build_steam_package_token", "args": ["​zw.mod"], "ok": "​zw.mod_steam", "post": true}
+{"fn": "build_steam_package_token", "args": ["next"], "ok": "next_steam", "post": true}
+{"fn": "build_steam_package_token", "args": [""], "ok": "", "post": true}
+{"fn": "build_steam_package_token", "args": ["   "], "ok": "", "post": true}
+{"fn": "build_steam_package_token", "args": [0], "ok": "", "post": true}
+{"fn": "build_steam_package_token", "args": [1], "ok": "1_steam", "post": true}
+{"fn": "build_steam_package_token", "args": [12.5], "ok": "12.5_steam", "post": true}
+{"fn": "build_steam_package_token", "args": [true], "ok": "true_steam", "post": true}
+{"fn": "build_steam_package_token", "args": [false], "ok": "", "post": true}
+{"fn": "build_steam_package_token", "args": [null], "ok": "", "post": true}
+{"fn": "build_steam_package_token", "args": [[]], "ok": "", "post": true}
+{"fn": "build_steam_package_token", "args": [["a"]], "ok": "['a']_steam", "post": true}
+{"fn": "build_steam_package_token", "args": [{}], "ok": "", "post": true}
+{"fn": "build_steam_package_token", "args": [{"k": "v"}], "ok": "{'k': 'v'}_steam", "post": true}
+{"fn": "build_steam_package_token", "args": [-0.0], "ok": "", "post": true}
+{"fn": "build_steam_package_token", "args": [1e+20], "ok": "1e+20_steam", "post": true}
+{"fn": "build_steam_package_token", "args": ["a.mod_steam "], "ok": "a.mod_steam", "post": true}
+{"fn": "build_steam_package_token", "args": ["\tmixed.Case_Local\n"], "ok": "mixed.case_steam", "post": true}
+{"fn": "build_steam_package_token", "args": ["模組.中文_steam"], "ok": "模組.中文_steam", "post": true}
+{"fn": "build_steam_package_token", "args": ["ＦＵＬＬ.ｗｉｄｔｈ_steam"], "ok": "ｆｕｌｌ.ｗｉｄｔｈ_steam", "post": true}
+{"fn": "select_mod_instance", "args": [null, null], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [null, ""], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [null, "a.b_steam"], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [null, "A.B_STEAM"], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [null, "a.b_local"], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [null, "a.b"], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [null, "other.mod_steam"], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [null, "  "], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [null, 0], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [null, "_steam"], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [[], null], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [[], ""], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [[], "a.b_steam"], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [[], "A.B_STEAM"], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [[], "a.b_local"], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [[], "a.b"], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [[], "other.mod_steam"], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [[], "  "], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [[], 0], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [[], "_steam"], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": ["str", null], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": ["str", ""], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": ["str", "a.b_steam"], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": ["str", "A.B_STEAM"], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": ["str", "a.b_local"], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": ["str", "a.b"], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": ["str", "other.mod_steam"], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": ["str", "  "], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": ["str", 0], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": ["str", "_steam"], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [0, null], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [0, ""], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [0, "a.b_steam"], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [0, "A.B_STEAM"], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [0, "a.b_local"], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [0, "a.b"], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [0, "other.mod_steam"], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [0, "  "], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [0, 0], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [0, "_steam"], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{}, null], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{}, ""], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{}, "a.b_steam"], "ok": {"package_id": "a.b", "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{}, "A.B_STEAM"], "ok": {"package_id": "a.b", "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{}, "a.b_local"], "ok": {"package_id": "a.b", "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{}, "a.b"], "ok": {"package_id": "a.b", "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{}, "other.mod_steam"], "ok": {"package_id": "other.mod", "canonical_package_id": "other.mod", "active_package_token": "other.mod", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{}, "  "], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{}, 0], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{}, "_steam"], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "Brrainz.Harmony"}, null], "ok": {"package_id": "brrainz.harmony", "canonical_package_id": "brrainz.harmony", "active_package_token": "brrainz.harmony", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "Brrainz.Harmony"}, ""], "ok": {"package_id": "brrainz.harmony", "canonical_package_id": "brrainz.harmony", "active_package_token": "brrainz.harmony", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "Brrainz.Harmony"}, "a.b_steam"], "ok": {"package_id": "a.b", "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "Brrainz.Harmony"}, "A.B_STEAM"], "ok": {"package_id": "a.b", "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "Brrainz.Harmony"}, "a.b_local"], "ok": {"package_id": "a.b", "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "Brrainz.Harmony"}, "a.b"], "ok": {"package_id": "a.b", "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "Brrainz.Harmony"}, "other.mod_steam"], "ok": {"package_id": "other.mod", "canonical_package_id": "other.mod", "active_package_token": "other.mod", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "Brrainz.Harmony"}, "  "], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "Brrainz.Harmony"}, 0], "ok": {"package_id": "brrainz.harmony", "canonical_package_id": "brrainz.harmony", "active_package_token": "brrainz.harmony", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "Brrainz.Harmony"}, "_steam"], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "Brrainz.Harmony_steam", "name": "Harmony"}, null], "ok": {"package_id": "brrainz.harmony", "name": "Harmony", "canonical_package_id": "brrainz.harmony", "active_package_token": "brrainz.harmony", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "Brrainz.Harmony_steam", "name": "Harmony"}, ""], "ok": {"package_id": "brrainz.harmony", "name": "Harmony", "canonical_package_id": "brrainz.harmony", "active_package_token": "brrainz.harmony", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "Brrainz.Harmony_steam", "name": "Harmony"}, "a.b_steam"], "ok": {"package_id": "a.b", "name": "Harmony", "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "Brrainz.Harmony_steam", "name": "Harmony"}, "A.B_STEAM"], "ok": {"package_id": "a.b", "name": "Harmony", "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "Brrainz.Harmony_steam", "name": "Harmony"}, "a.b_local"], "ok": {"package_id": "a.b", "name": "Harmony", "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "Brrainz.Harmony_steam", "name": "Harmony"}, "a.b"], "ok": {"package_id": "a.b", "name": "Harmony", "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "Brrainz.Harmony_steam", "name": "Harmony"}, "other.mod_steam"], "ok": {"package_id": "other.mod", "name": "Harmony", "canonical_package_id": "other.mod", "active_package_token": "other.mod", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "Brrainz.Harmony_steam", "name": "Harmony"}, "  "], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "Brrainz.Harmony_steam", "name": "Harmony"}, 0], "ok": {"package_id": "brrainz.harmony", "name": "Harmony", "canonical_package_id": "brrainz.harmony", "active_package_token": "brrainz.harmony", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "Brrainz.Harmony_steam", "name": "Harmony"}, "_steam"], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": {"name": "WS", "path": "/ws"}}, null], "ok": {"package_id": "a.b", "coexist_workshop_variant": {"name": "WS", "path": "/ws"}, "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": {"name": "WS", "path": "/ws"}}, ""], "ok": {"package_id": "a.b", "coexist_workshop_variant": {"name": "WS", "path": "/ws"}, "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": {"name": "WS", "path": "/ws"}}, "a.b_steam"], "ok": {"package_id": "a.b", "coexist_workshop_variant": {"name": "WS", "path": "/ws"}, "name": "WS", "path": "/ws", "canonical_package_id": "a.b", "active_package_token": "a.b_steam", "source_preference": "steam", "is_coexistence": true}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": {"name": "WS", "path": "/ws"}}, "A.B_STEAM"], "ok": {"package_id": "a.b", "coexist_workshop_variant": {"name": "WS", "path": "/ws"}, "name": "WS", "path": "/ws", "canonical_package_id": "a.b", "active_package_token": "a.b_steam", "source_preference": "steam", "is_coexistence": true}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": {"name": "WS", "path": "/ws"}}, "a.b_local"], "ok": {"package_id": "a.b", "coexist_workshop_variant": {"name": "WS", "path": "/ws"}, "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": {"name": "WS", "path": "/ws"}}, "a.b"], "ok": {"package_id": "a.b", "coexist_workshop_variant": {"name": "WS", "path": "/ws"}, "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": {"name": "WS", "path": "/ws"}}, "other.mod_steam"], "ok": {"package_id": "other.mod", "coexist_workshop_variant": {"name": "WS", "path": "/ws"}, "name": "WS", "path": "/ws", "canonical_package_id": "other.mod", "active_package_token": "other.mod_steam", "source_preference": "steam", "is_coexistence": true}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": {"name": "WS", "path": "/ws"}}, "  "], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": {"name": "WS", "path": "/ws"}}, 0], "ok": {"package_id": "a.b", "coexist_workshop_variant": {"name": "WS", "path": "/ws"}, "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": {"name": "WS", "path": "/ws"}}, "_steam"], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": ["not", "dict"]}, null], "ok": {"package_id": "a.b", "coexist_workshop_variant": ["not", "dict"], "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": ["not", "dict"]}, ""], "ok": {"package_id": "a.b", "coexist_workshop_variant": ["not", "dict"], "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": ["not", "dict"]}, "a.b_steam"], "ok": {"package_id": "a.b", "coexist_workshop_variant": ["not", "dict"], "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": ["not", "dict"]}, "A.B_STEAM"], "ok": {"package_id": "a.b", "coexist_workshop_variant": ["not", "dict"], "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": ["not", "dict"]}, "a.b_local"], "ok": {"package_id": "a.b", "coexist_workshop_variant": ["not", "dict"], "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": ["not", "dict"]}, "a.b"], "ok": {"package_id": "a.b", "coexist_workshop_variant": ["not", "dict"], "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": ["not", "dict"]}, "other.mod_steam"], "ok": {"package_id": "other.mod", "coexist_workshop_variant": ["not", "dict"], "canonical_package_id": "other.mod", "active_package_token": "other.mod", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": ["not", "dict"]}, "  "], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": ["not", "dict"]}, 0], "ok": {"package_id": "a.b", "coexist_workshop_variant": ["not", "dict"], "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": ["not", "dict"]}, "_steam"], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": {}}, null], "ok": {"package_id": "a.b", "coexist_workshop_variant": {}, "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": {}}, ""], "ok": {"package_id": "a.b", "coexist_workshop_variant": {}, "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": {}}, "a.b_steam"], "ok": {"package_id": "a.b", "coexist_workshop_variant": {}, "canonical_package_id": "a.b", "active_package_token": "a.b_steam", "source_preference": "steam", "is_coexistence": true}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": {}}, "A.B_STEAM"], "ok": {"package_id": "a.b", "coexist_workshop_variant": {}, "canonical_package_id": "a.b", "active_package_token": "a.b_steam", "source_preference": "steam", "is_coexistence": true}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": {}}, "a.b_local"], "ok": {"package_id": "a.b", "coexist_workshop_variant": {}, "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": {}}, "a.b"], "ok": {"package_id": "a.b", "coexist_workshop_variant": {}, "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": {}}, "other.mod_steam"], "ok": {"package_id": "other.mod", "coexist_workshop_variant": {}, "canonical_package_id": "other.mod", "active_package_token": "other.mod_steam", "source_preference": "steam", "is_coexistence": true}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": {}}, "  "], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": {}}, 0], "ok": {"package_id": "a.b", "coexist_workshop_variant": {}, "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "coexist_workshop_variant": {}}, "_steam"], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "name": "Local", "coexist_workshop_variant": {"name": "WS", "package_id": "zz", "is_coexistence": "x"}}, null], "ok": {"package_id": "a.b", "name": "Local", "coexist_workshop_variant": {"name": "WS", "package_id": "zz", "is_coexistence": "x"}, "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "name": "Local", "coexist_workshop_variant": {"name": "WS", "package_id": "zz", "is_coexistence": "x"}}, ""], "ok": {"package_id": "a.b", "name": "Local", "coexist_workshop_variant": {"name": "WS", "package_id": "zz", "is_coexistence": "x"}, "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "name": "Local", "coexist_workshop_variant": {"name": "WS", "package_id": "zz", "is_coexistence": "x"}}, "a.b_steam"], "ok": {"package_id": "a.b", "name": "WS", "coexist_workshop_variant": {"name": "WS", "package_id": "zz", "is_coexistence": "x"}, "is_coexistence": true, "canonical_package_id": "a.b", "active_package_token": "a.b_steam", "source_preference": "steam"}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "name": "Local", "coexist_workshop_variant": {"name": "WS", "package_id": "zz", "is_coexistence": "x"}}, "A.B_STEAM"], "ok": {"package_id": "a.b", "name": "WS", "coexist_workshop_variant": {"name": "WS", "package_id": "zz", "is_coexistence": "x"}, "is_coexistence": true, "canonical_package_id": "a.b", "active_package_token": "a.b_steam", "source_preference": "steam"}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "name": "Local", "coexist_workshop_variant": {"name": "WS", "package_id": "zz", "is_coexistence": "x"}}, "a.b_local"], "ok": {"package_id": "a.b", "name": "Local", "coexist_workshop_variant": {"name": "WS", "package_id": "zz", "is_coexistence": "x"}, "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "name": "Local", "coexist_workshop_variant": {"name": "WS", "package_id": "zz", "is_coexistence": "x"}}, "a.b"], "ok": {"package_id": "a.b", "name": "Local", "coexist_workshop_variant": {"name": "WS", "package_id": "zz", "is_coexistence": "x"}, "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "name": "Local", "coexist_workshop_variant": {"name": "WS", "package_id": "zz", "is_coexistence": "x"}}, "other.mod_steam"], "ok": {"package_id": "other.mod", "name": "WS", "coexist_workshop_variant": {"name": "WS", "package_id": "zz", "is_coexistence": "x"}, "is_coexistence": true, "canonical_package_id": "other.mod", "active_package_token": "other.mod_steam", "source_preference": "steam"}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "name": "Local", "coexist_workshop_variant": {"name": "WS", "package_id": "zz", "is_coexistence": "x"}}, "  "], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "name": "Local", "coexist_workshop_variant": {"name": "WS", "package_id": "zz", "is_coexistence": "x"}}, 0], "ok": {"package_id": "a.b", "name": "Local", "coexist_workshop_variant": {"name": "WS", "package_id": "zz", "is_coexistence": "x"}, "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "name": "Local", "coexist_workshop_variant": {"name": "WS", "package_id": "zz", "is_coexistence": "x"}}, "_steam"], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "", "name": "empty"}, null], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "", "name": "empty"}, ""], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "", "name": "empty"}, "a.b_steam"], "ok": {"package_id": "a.b", "name": "empty", "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "", "name": "empty"}, "A.B_STEAM"], "ok": {"package_id": "a.b", "name": "empty", "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "", "name": "empty"}, "a.b_local"], "ok": {"package_id": "a.b", "name": "empty", "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "", "name": "empty"}, "a.b"], "ok": {"package_id": "a.b", "name": "empty", "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "", "name": "empty"}, "other.mod_steam"], "ok": {"package_id": "other.mod", "name": "empty", "canonical_package_id": "other.mod", "active_package_token": "other.mod", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "", "name": "empty"}, "  "], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "", "name": "empty"}, 0], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "", "name": "empty"}, "_steam"], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": null}, null], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": null}, ""], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": null}, "a.b_steam"], "ok": {"package_id": "a.b", "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": null}, "A.B_STEAM"], "ok": {"package_id": "a.b", "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": null}, "a.b_local"], "ok": {"package_id": "a.b", "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": null}, "a.b"], "ok": {"package_id": "a.b", "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": null}, "other.mod_steam"], "ok": {"package_id": "other.mod", "canonical_package_id": "other.mod", "active_package_token": "other.mod", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": null}, "  "], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": null}, 0], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": null}, "_steam"], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": 12345}, null], "ok": {"package_id": "12345", "canonical_package_id": "12345", "active_package_token": "12345", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": 12345}, ""], "ok": {"package_id": "12345", "canonical_package_id": "12345", "active_package_token": "12345", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": 12345}, "a.b_steam"], "ok": {"package_id": "a.b", "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": 12345}, "A.B_STEAM"], "ok": {"package_id": "a.b", "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": 12345}, "a.b_local"], "ok": {"package_id": "a.b", "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": 12345}, "a.b"], "ok": {"package_id": "a.b", "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": 12345}, "other.mod_steam"], "ok": {"package_id": "other.mod", "canonical_package_id": "other.mod", "active_package_token": "other.mod", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": 12345}, "  "], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": 12345}, 0], "ok": {"package_id": "12345", "canonical_package_id": "12345", "active_package_token": "12345", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": 12345}, "_steam"], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"name": "no pid"}, null], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"name": "no pid"}, ""], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"name": "no pid"}, "a.b_steam"], "ok": {"name": "no pid", "package_id": "a.b", "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"name": "no pid"}, "A.B_STEAM"], "ok": {"name": "no pid", "package_id": "a.b", "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"name": "no pid"}, "a.b_local"], "ok": {"name": "no pid", "package_id": "a.b", "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"name": "no pid"}, "a.b"], "ok": {"name": "no pid", "package_id": "a.b", "canonical_package_id": "a.b", "active_package_token": "a.b", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"name": "no pid"}, "other.mod_steam"], "ok": {"name": "no pid", "package_id": "other.mod", "canonical_package_id": "other.mod", "active_package_token": "other.mod", "source_preference": "local", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"name": "no pid"}, "  "], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"name": "no pid"}, 0], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"name": "no pid"}, "_steam"], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "source_preference": "old", "active_package_token": "old", "canonical_package_id": "old"}, null], "ok": {"package_id": "a.b", "source_preference": "local", "active_package_token": "a.b", "canonical_package_id": "a.b", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "source_preference": "old", "active_package_token": "old", "canonical_package_id": "old"}, ""], "ok": {"package_id": "a.b", "source_preference": "local", "active_package_token": "a.b", "canonical_package_id": "a.b", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "source_preference": "old", "active_package_token": "old", "canonical_package_id": "old"}, "a.b_steam"], "ok": {"package_id": "a.b", "source_preference": "local", "active_package_token": "a.b", "canonical_package_id": "a.b", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "source_preference": "old", "active_package_token": "old", "canonical_package_id": "old"}, "A.B_STEAM"], "ok": {"package_id": "a.b", "source_preference": "local", "active_package_token": "a.b", "canonical_package_id": "a.b", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "source_preference": "old", "active_package_token": "old", "canonical_package_id": "old"}, "a.b_local"], "ok": {"package_id": "a.b", "source_preference": "local", "active_package_token": "a.b", "canonical_package_id": "a.b", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "source_preference": "old", "active_package_token": "old", "canonical_package_id": "old"}, "a.b"], "ok": {"package_id": "a.b", "source_preference": "local", "active_package_token": "a.b", "canonical_package_id": "a.b", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "source_preference": "old", "active_package_token": "old", "canonical_package_id": "old"}, "other.mod_steam"], "ok": {"package_id": "other.mod", "source_preference": "local", "active_package_token": "other.mod", "canonical_package_id": "other.mod", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "source_preference": "old", "active_package_token": "old", "canonical_package_id": "old"}, "  "], "ok": {}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "source_preference": "old", "active_package_token": "old", "canonical_package_id": "old"}, 0], "ok": {"package_id": "a.b", "source_preference": "local", "active_package_token": "a.b", "canonical_package_id": "a.b", "is_coexistence": false}, "post": true}
+{"fn": "select_mod_instance", "args": [{"package_id": "a.b", "source_preference": "old", "active_package_token": "old", "canonical_package_id": "old"}, "_steam"], "ok": {}, "post": true}
