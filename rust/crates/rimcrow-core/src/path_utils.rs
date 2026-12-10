@@ -1,5 +1,9 @@
 //! 跨平台路徑正規化、RimWorld 安裝佈局與 Steam 路徑定位（對齊 `backend/paths/`）。
 
+use crate::py_path::{
+    abspath, expanduser, expandvars, is_sep, normpath_for, nt_normpath, posix_normpath,
+};
+use crate::py_text::py_strip;
 use serde::{Deserialize, Serialize};
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
@@ -50,57 +54,80 @@ pub struct RimWorldLayout {
     pub layout_kind: String,
 }
 
-fn host_is_windows() -> bool {
-    cfg!(target_os = "windows")
+/// `windows_mode` 為 `None` 時依執行平台判斷（對應原版 `system_name=None`）。
+fn is_windows_mode(windows_mode: Option<bool>) -> bool {
+    windows_mode.unwrap_or(cfg!(windows))
 }
 
-/// 依指定系統計算路徑比較鍵（Windows 小寫化，其餘保留大小寫）。
+/// 依指定系統計算路徑比較鍵：先 `normpath`，Windows 再轉小寫（對齊 `path_key`）。
 pub fn path_key(path: &str, windows_mode: Option<bool>) -> String {
-    let trimmed = path.trim();
-    if trimmed.is_empty() {
+    let value = py_strip(path);
+    if value.is_empty() {
         return String::new();
     }
-    let is_win = windows_mode.unwrap_or_else(host_is_windows);
-    let normalized = if is_win {
-        trimmed.replace('/', "\\")
-    } else {
-        trimmed.replace('\\', "/")
-    };
-    let trimmed_sep = if is_win {
-        normalized.trim_end_matches('\\')
-    } else if normalized.len() > 1 {
-        normalized.trim_end_matches('/')
-    } else {
-        normalized.as_str()
-    };
+    let is_win = is_windows_mode(windows_mode);
+    let normalized = normpath_for(is_win, value);
     if is_win {
-        trimmed_sep.to_ascii_lowercase()
+        normalized.to_lowercase()
     } else {
-        trimmed_sep.to_string()
+        normalized
     }
 }
 
-/// 依插入順序去除重複路徑。
+/// 依插入順序去除重複路徑，回傳 `normpath` 後的值（對齊 `unique_paths`）。
 pub fn unique_paths(paths: &[String], windows_mode: Option<bool>) -> Vec<String> {
+    let is_win = is_windows_mode(windows_mode);
     let mut out = Vec::new();
     let mut seen = HashSet::new();
     for raw in paths {
-        let trimmed = raw.trim();
-        if trimmed.is_empty() {
+        let value = py_strip(raw);
+        if value.is_empty() {
             continue;
         }
-        let key = path_key(trimmed, windows_mode);
-        if seen.insert(key) {
-            out.push(trimmed.to_string());
+        let normalized = normpath_for(is_win, value);
+        if seen.insert(path_key(&normalized, windows_mode)) {
+            out.push(normalized);
         }
     }
     out
 }
 
-/// 比較兩個路徑是否指向同一位置。
+/// 展開 `~` 與環境變數並正規化為儲存用路徑（對齊 `normalize_path_for_storage`）。
+///
+/// 以磁碟代號開頭者一律用 Windows 規則；Windows 或未指定系統時轉為絕對路徑
+/// （相對路徑接上目前工作目錄）。
+pub fn normalize_path_for_storage(path: &str, windows_mode: Option<bool>) -> String {
+    let raw = py_strip(path).trim_matches('"');
+    if raw.is_empty() {
+        return String::new();
+    }
+    let expanded = expandvars(&expanduser(raw));
+    let mut chars = expanded.chars();
+    if chars.next().is_some_and(|c| c.is_ascii_alphabetic())
+        && chars.next() == Some(':')
+        && chars.next().is_some_and(is_sep)
+    {
+        return nt_normpath(&expanded);
+    }
+    if windows_mode != Some(false) {
+        return normpath_for(cfg!(windows), &abspath(&expanded));
+    }
+    posix_normpath(&expanded)
+}
+
+/// 儲存用路徑的比較鍵（對齊 `normalize_path_for_compare`）。
+pub fn normalize_path_for_compare(path: &str, windows_mode: Option<bool>) -> String {
+    let normalized = normalize_path_for_storage(path, windows_mode);
+    if normalized.is_empty() {
+        return String::new();
+    }
+    path_key(&normalized, windows_mode)
+}
+
+/// 比較兩個路徑是否指向同一位置（對齊 `same_path`）。
 pub fn same_path(left: &str, right: &str, windows_mode: Option<bool>) -> bool {
-    let l = path_key(left, windows_mode);
-    let r = path_key(right, windows_mode);
+    let l = normalize_path_for_compare(left, windows_mode);
+    let r = normalize_path_for_compare(right, windows_mode);
     !l.is_empty() && !r.is_empty() && l == r
 }
 
@@ -419,8 +446,40 @@ mod tests {
             ],
             Some(true),
         );
-        assert_eq!(deduped.len(), 2);
+        assert_eq!(deduped, vec![r"C:\Games\RimWorld", r"D:\Mods"]);
         assert!(same_path("C:\\RimWorld", "c:/rimworld/", Some(true)));
+    }
+
+    #[test]
+    fn path_key_resolves_dot_segments_like_original() {
+        // 原版先 normpath：`..`、`.` 與重複分隔符都會被消去。
+        assert_eq!(path_key("C:/Foo/../Bar/./", Some(true)), r"c:\bar");
+        assert_eq!(path_key("/a//b/../c", Some(false)), "/a/c");
+        assert_eq!(path_key("//srv/x", Some(false)), "//srv/x");
+        assert_eq!(path_key(" \u{1c} ", Some(true)), "");
+        assert_eq!(
+            unique_paths(&["/x".into(), "/X".into(), "/x/".into()], Some(false)),
+            vec!["/x", "/X"]
+        );
+    }
+
+    #[test]
+    fn storage_and_compare_like_original() {
+        assert_eq!(
+            normalize_path_for_storage(r#""C:/Games/RimWorld/../RimWorld/""#, Some(false)),
+            r"C:\Games\RimWorld"
+        );
+        assert_eq!(
+            normalize_path_for_storage("/a/./b/../c", Some(false)),
+            "/a/c"
+        );
+        assert_eq!(normalize_path_for_storage("   ", None), "");
+        assert!(same_path("/a/b/../c", "/a/c/", Some(false)));
+        assert!(!same_path("/A", "/a", Some(false)));
+        assert!(!same_path("", "", Some(false)));
+        if cfg!(windows) {
+            assert!(same_path(r"C:\Games\RimWorld", "c:/games/rimworld/", None));
+        }
     }
 
     #[test]
