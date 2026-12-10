@@ -1,6 +1,8 @@
 //! 跨平台 RimWorld 遊戲啟動、程序監控與 `Player.log` 錯誤分組分析。
 
 use crate::ServiceError;
+use rimcrow_core::path_utils::{TargetOs, resolve_rimworld_layout};
+use rimcrow_core::py_text::py_strip;
 use rimcrow_core::text_decode::decode_text_bytes;
 pub use rimcrow_platform::{ProcessMonitorStatus, check_running_processes};
 use serde::{Deserialize, Serialize};
@@ -63,6 +65,16 @@ pub struct LogErrorGroup {
     pub sample: String,
 }
 
+/// 讀取遊戲安裝目錄的 `Version.txt`（例如 `"1.7.5028 rev893"`），對齊原版
+/// `GameManager.get_game_version`：去除 BOM 與前後空白；檔案不存在、無法讀取或內容為空時
+/// 回傳 `None`（原版為空字串）。
+pub fn read_game_version(game_install_path: &str) -> Option<String> {
+    let layout = resolve_rimworld_layout(game_install_path, TargetOs::current());
+    let text = fs::read_to_string(Path::new(&layout.install_root).join("Version.txt")).ok()?;
+    let version = py_strip(text.trim_start_matches('\u{feff}'));
+    (!version.is_empty()).then(|| version.to_string())
+}
+
 /// 解析 `Player.log` 並依錯誤簽名分組彙整。
 pub fn parse_player_log_errors(log_path: &Path) -> Result<Vec<LogErrorGroup>, ServiceError> {
     if !log_path.is_file() {
@@ -105,6 +117,21 @@ pub fn parse_player_log_errors(log_path: &Path) -> Result<Vec<LogErrorGroup>, Se
 mod tests {
     use super::*;
     use tempfile::tempdir;
+
+    #[test]
+    fn reads_game_version_like_original() {
+        let dir = tempdir().unwrap();
+        let root = dir.path().to_str().unwrap();
+        assert_eq!(read_game_version(root), None);
+        fs::write(
+            dir.path().join("Version.txt"),
+            "\u{feff}1.7.5028 rev893\r\n",
+        )
+        .unwrap();
+        assert_eq!(read_game_version(root).as_deref(), Some("1.7.5028 rev893"));
+        fs::write(dir.path().join("Version.txt"), " \r\n").unwrap();
+        assert_eq!(read_game_version(root), None);
+    }
 
     #[test]
     fn parse_player_log_groups_errors() {

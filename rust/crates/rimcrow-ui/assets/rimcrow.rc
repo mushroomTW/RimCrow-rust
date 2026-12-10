@@ -1,0 +1,2 @@
+// GPUI 於 Windows 以資源 ID 1 載入視窗圖示，同時作為 exe 圖示。
+1 ICON "rimcrow.ico"

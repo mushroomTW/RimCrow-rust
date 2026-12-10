@@ -5624,7 +5624,9 @@ dependencies = [
 name = "rimcrow-ui"
 version = "0.1.0"
 dependencies = [
+ "embed-resource",
  "gpui-component",
+ "gpui-kit-assets",
  "gpui-pre",
  "gpui-pre-platform",
  "rimcrow-ai",

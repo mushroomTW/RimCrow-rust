@@ -185,7 +185,11 @@ impl RimCrowState {
                 state.scan_mods();
             }
         } else {
+            let refreshed = state.refresh_game_version();
             state.scan_mods();
+            if let Err(e) = refreshed {
+                state.status_message = e;
+            }
         }
         state
     }

@@ -227,10 +227,10 @@ impl RimCrowApp {
                 p.name,
                 p.game_install_path,
                 p.user_data_path,
-                p.game_version.unwrap_or_else(|| "1.5".into()),
+                p.game_version.unwrap_or_default(),
             )
         } else {
-            (String::new(), String::new(), String::new(), "1.5".into())
+            (String::new(), String::new(), String::new(), String::new())
         };
         self.modal_inputs
             .profile_name

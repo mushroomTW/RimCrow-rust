@@ -1,5 +1,8 @@
 //! RimCrow GPUI 跨平台原生桌面應用程式入口（1:1 還原原版 RimHeader + 四欄主工作區 + Modal + StatusBar）。
 
+// 發行版不開主控台視窗（Windows GUI 子系統）；除錯版保留主控台以便查看日誌。
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+
 mod i18n;
 mod icons;
 mod state;
@@ -515,58 +518,77 @@ impl Render for RimCrowApp {
     }
 }
 
+/// 輸出錯誤訊息；發行版沒有主控台，另外附加到資料目錄的 `rimcrow-ui.log`。
+fn report_error(message: &str) {
+    use std::io::Write as _;
+    eprintln!("{message}");
+    let Ok(paths) = rimcrow_storage::AppPaths::resolve(None) else {
+        return;
+    };
+    let _ = std::fs::create_dir_all(&paths.data_dir);
+    if let Ok(mut file) = std::fs::OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(paths.data_dir.join("rimcrow-ui.log"))
+    {
+        let _ = writeln!(file, "{message}");
+    }
+}
+
 fn main() {
     // 支援 --system-hosts-helper <payload_path> <token> 提權寫入系統 hosts 後立即退出
     let args: Vec<String> = std::env::args().collect();
     if args.get(1).map(String::as_str) == Some("--system-hosts-helper") {
         let Some(payload) = args.get(2) else {
-            eprintln!("缺少 hosts payload 路徑參數");
+            report_error("缺少 hosts payload 路徑參數");
             std::process::exit(2);
         };
         let Some(token) = args.get(3) else {
-            eprintln!("缺少 hosts HMAC token 參數");
+            report_error("缺少 hosts HMAC token 參數");
             std::process::exit(2);
         };
         if let Err(err) =
             rimcrow_platform::run_system_hosts_helper(std::path::Path::new(payload), token)
         {
-            eprintln!("Hosts Helper 執行失敗: {err}");
+            report_error(&format!("Hosts Helper 執行失敗: {err}"));
             std::process::exit(1);
         }
         return;
     }
 
-    gpui_platform::application().run(move |cx: &mut App| {
-        gpui_component::init(cx);
-        let initial_state = state::RimCrowState::bootstrap();
-        let initial_mode = if initial_state.dark_mode {
-            ThemeMode::Dark
-        } else {
-            ThemeMode::Light
-        };
-        Theme::change(initial_mode, None, cx);
+    gpui_platform::application()
+        .with_assets(gpui_kit_assets::Assets)
+        .run(move |cx: &mut App| {
+            gpui_component::init(cx);
+            let initial_state = state::RimCrowState::bootstrap();
+            let initial_mode = if initial_state.dark_mode {
+                ThemeMode::Dark
+            } else {
+                ThemeMode::Light
+            };
+            Theme::change(initial_mode, None, cx);
 
-        let options = WindowOptions {
-            window_bounds: Some(gpui::WindowBounds::Windowed(gpui::Bounds::centered(
-                None,
-                size(px(1360.), px(820.)),
-                cx,
-            ))),
-            window_min_size: Some(size(px(1080.), px(680.))),
-            ..TitleBar::window_options()
-        };
+            let options = WindowOptions {
+                window_bounds: Some(gpui::WindowBounds::Windowed(gpui::Bounds::centered(
+                    None,
+                    size(px(1360.), px(820.)),
+                    cx,
+                ))),
+                window_min_size: Some(size(px(1080.), px(680.))),
+                ..TitleBar::window_options()
+            };
 
-        cx.spawn(async move |cx| {
-            if let Err(err) = cx
-                .open_window(options, |window, cx| {
-                    let view = cx.new(|cx| RimCrowApp::new(initial_state, window, cx));
-                    cx.new(|cx| Root::new(view, window, cx))
-                })
-                .await
-            {
-                eprintln!("開啟 RimCrow 主視窗失敗: {err:?}");
-            }
-        })
-        .detach();
-    });
+            cx.spawn(async move |cx| {
+                if let Err(err) = cx
+                    .open_window(options, |window, cx| {
+                        let view = cx.new(|cx| RimCrowApp::new(initial_state, window, cx));
+                        cx.new(|cx| Root::new(view, window, cx))
+                    })
+                    .await
+                {
+                    report_error(&format!("開啟 RimCrow 主視窗失敗: {err:?}"));
+                }
+            })
+            .detach();
+        });
 }

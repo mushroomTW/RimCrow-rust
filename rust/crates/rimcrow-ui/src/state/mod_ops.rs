@@ -132,7 +132,8 @@ impl RimCrowState {
             let bdir = paths.data_dir.join("backups").join(&profile.id);
             let _ = create_backup_and_rotate(&cfg_path, &bdir, "manual", 20);
         }
-        let ver = profile.game_version.unwrap_or_else(|| "1.5".into());
+        // 與原版相同直接寫入 Profile 的遊戲版本，未知時留空。
+        let ver = profile.game_version.unwrap_or_default();
         match write_mods_config_xml_atomic(&cfg_path, &ver, &self.active_ids, &[]) {
             Ok(()) => {
                 self.is_dirty = false;
@@ -244,7 +245,18 @@ impl RimCrowState {
                     .unwrap_or_default(),
             );
         }
-        match build_share_code(&self.active_ids, &names, &wids, "RimCrow List", "1.5") {
+        // 與原版相同帶入目前 Profile 的遊戲版本，未知時留空。
+        let game_version = self
+            .current_profile()
+            .and_then(|p| p.game_version.clone())
+            .unwrap_or_default();
+        match build_share_code(
+            &self.active_ids,
+            &names,
+            &wids,
+            "RimCrow List",
+            &game_version,
+        ) {
             Ok(code) => {
                 self.share_code_output = code;
                 self.status_message = "已產生分享碼".into();

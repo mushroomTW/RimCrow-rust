@@ -16,6 +16,7 @@ exclude = [
     "package-tokens-rs",
     "versioning-rs",
     "parsers-rs",
+    "icon-gen",
 ]
 
 [workspace.package]
@@ -32,3 +33,5 @@ gpui_platform = { package = "gpui-pre-platform", version = "=0.3.16", default-fe
     "runtime_shaders",
 ] }
 gpui-component = "0.13.0"
+# 須與 gpui-component 同版，提供其內建圖示（如標題列按鈕）。
+gpui-kit-assets = "=0.13.0"

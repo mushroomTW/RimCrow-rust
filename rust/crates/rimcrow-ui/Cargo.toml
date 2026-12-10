@@ -8,6 +8,7 @@ license.workspace = true
 gpui.workspace = true
 gpui_platform.workspace = true
 gpui-component.workspace = true
+gpui-kit-assets.workspace = true
 rimcrow-ai = { path = "../rimcrow-ai" }
 rimcrow-core = { path = "../rimcrow-core" }
 rimcrow-engine = { path = "../rimcrow-engine" }
@@ -20,3 +21,6 @@ tokio = { version = "1", features = ["rt-multi-thread"] }
 
 [dev-dependencies]
 tempfile = "3"
+
+[build-dependencies]
+embed-resource = "3.0.12"

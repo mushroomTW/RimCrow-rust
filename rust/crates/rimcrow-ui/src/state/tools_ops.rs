@@ -8,7 +8,7 @@ use rimcrow_legacy_import::{
 };
 use rimcrow_platform::{load_secret, open_in_system, store_secret};
 use rimcrow_services::export::{ExportFormat, ExportModItem, export_recommendation_list};
-use rimcrow_services::game::parse_player_log_errors;
+use rimcrow_services::game::{parse_player_log_errors, read_game_version};
 use rimcrow_services::maintenance::find_orphaned_mod_configs;
 use rimcrow_services::text_search::{TextSearchQuery, search_in_directory};
 use rimcrow_services::texture_opt::scan_mod_textures;
@@ -152,28 +152,26 @@ impl RimCrowState {
             .duration_since(UNIX_EPOCH)
             .map(|d| d.as_secs() as i64)
             .unwrap_or(0);
+        // 版本欄留空時與原版相同，改讀遊戲目錄的 Version.txt。
         let ver = game_version.trim();
+        let game_version = if ver.is_empty() {
+            read_game_version(install)
+        } else {
+            Some(ver.to_string())
+        };
         let profile = if let Some(existing) = self.current_profile() {
             let mut updated = existing.clone();
             updated.name = trimmed_name.to_string();
             updated.game_install_path = install.to_string();
             updated.user_data_path = user_data.to_string();
-            updated.game_version = if ver.is_empty() {
-                None
-            } else {
-                Some(ver.to_string())
-            };
+            updated.game_version = game_version;
             updated
         } else {
             GameProfile {
                 id: format!("profile_{now}"),
                 name: trimmed_name.to_string(),
                 description: None,
-                game_version: if ver.is_empty() {
-                    Some("1.5".into())
-                } else {
-                    Some(ver.to_string())
-                },
+                game_version,
                 game_install_path: install.to_string(),
                 user_data_path: user_data.to_string(),
                 run_commands: Vec::new(),
@@ -229,13 +227,39 @@ impl RimCrowState {
         self.status_message = format!("已刪除 Profile：{}", profile.name);
     }
 
+    /// 依 `Version.txt` 更新目前 Profile 的遊戲版本（對齊原版 `update_version`，
+    /// 於啟動與切換 Profile 時執行）。寫入資料庫失敗時回傳錯誤訊息，由呼叫端顯示。
+    pub fn refresh_game_version(&mut self) -> Result<(), String> {
+        let Some(profile) = self.profiles.get_mut(self.active_profile_idx) else {
+            return Ok(());
+        };
+        let detected = read_game_version(&profile.game_install_path);
+        if profile.game_version == detected {
+            return Ok(());
+        }
+        profile.game_version = detected;
+        match &self.db {
+            Some(db) => db
+                .upsert_profile(profile)
+                .map_err(|e| format!("儲存遊戲版本失敗: {e}")),
+            None => Ok(()),
+        }
+    }
+
     /// 切換作用中 Profile。
     pub fn select_profile(&mut self, idx: usize) {
         if idx < self.profiles.len() {
             self.active_profile_idx = idx;
             self.settings.general.active_profile_id = Some(self.profiles[idx].id.clone());
+            let refreshed = self.refresh_game_version();
             self.reload_backups();
-            self.status_message = format!("已切換至 Profile：{}", self.profiles[idx].name);
+            // 依新 Profile 的路徑與遊戲版本重新掃描，問題標記才不會停在上一個環境。
+            self.scan_mods();
+            let name = &self.profiles[idx].name;
+            self.status_message = match refreshed {
+                Ok(()) => format!("已切換至 Profile：{name}"),
+                Err(e) => format!("已切換至 Profile：{name}（{e}）"),
+            };
         }
     }
 
