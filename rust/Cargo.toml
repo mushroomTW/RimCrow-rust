@@ -9,6 +9,7 @@ members = [
     "crates/rimcrow-services",
     "crates/rimcrow-ai",
     "crates/rimcrow-ui",
+    "crates/rimcrow-steam-worker",
 ]
 exclude = [
     "platform-rs",

@@ -39,9 +39,10 @@ impl RimCrowState {
             source_kind: "local".into(),
             store_kind: "local".into(),
         }];
-        if !self.settings.general.library_mods_dir.trim().is_empty() {
+        let library_dir = self.effective_library_dir();
+        if let Some(lib) = library_dir.clone() {
             sources.push(ScanSource {
-                root: PathBuf::from(&self.settings.general.library_mods_dir),
+                root: lib,
                 source_kind: "library".into(),
                 store_kind: "self".into(),
             });
@@ -70,7 +71,9 @@ impl RimCrowState {
             &DeployRoots {
                 dlc_root: layout.official_data_root.clone(),
                 local_root: layout.local_mods_root.clone(),
-                self_root: self.settings.general.library_mods_dir.clone(),
+                self_root: library_dir
+                    .map(|p| p.to_string_lossy().to_string())
+                    .unwrap_or_default(),
                 workshop_root: workshop_dir
                     .map(|p| p.to_string_lossy().to_string())
                     .unwrap_or_default(),

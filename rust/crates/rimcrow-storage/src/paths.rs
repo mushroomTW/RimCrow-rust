@@ -74,4 +74,14 @@ impl AppPaths {
     pub fn workshop_cache_db_path(&self) -> PathBuf {
         self.cache_dir.join("workshop_cache.db")
     }
+
+    /// 預設模組庫目錄，對齊原版 `MODS_DIR`（`HOME_DIR / "mods"`）。
+    pub fn default_library_mods_dir(&self) -> PathBuf {
+        self.data_dir.join("mods")
+    }
+
+    /// 預設 SteamCMD 目錄，對齊原版 `TOOLS_DIR / "steamcmd"`。
+    pub fn default_steamcmd_dir(&self) -> PathBuf {
+        self.data_dir.join("tools").join("steamcmd")
+    }
 }

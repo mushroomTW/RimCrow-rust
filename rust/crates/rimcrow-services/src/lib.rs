@@ -1,5 +1,6 @@
 //! RimCrow 系統與外部整合服務（全文搜尋、遊戲監控、貼圖優化、匯出、維護、網路、Steam、平台操作）。
 
+pub mod archive;
 pub mod export;
 pub mod game;
 pub mod maintenance;
@@ -7,6 +8,7 @@ pub mod mod_links;
 pub mod network;
 pub mod platform_ops;
 pub mod steam;
+pub mod steamcmd;
 pub mod text_search;
 pub mod texture_opt;
 

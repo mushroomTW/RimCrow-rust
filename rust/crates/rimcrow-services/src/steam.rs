@@ -155,6 +155,47 @@ pub async fn fetch_published_file_details(
     Ok(out)
 }
 
+/// 從 `GetCollectionDetails` 回應取出合集內的一般工坊項目 ID（filetype 0，同原版）。
+pub fn parse_collection_children(resp: &Value) -> Result<Vec<String>, ServiceError> {
+    let children = resp
+        .pointer("/response/collectiondetails/0/children")
+        .and_then(Value::as_array)
+        .ok_or_else(|| {
+            ServiceError::Other(
+                "Steam CollectionDetails 回應缺少 response.collectiondetails[0].children".into(),
+            )
+        })?;
+    Ok(children
+        .iter()
+        .filter(|c| c.get("filetype").and_then(Value::as_i64) == Some(0))
+        .filter_map(|c| match c.get("publishedfileid") {
+            Some(Value::String(s)) => Some(s.clone()),
+            Some(Value::Number(n)) => Some(n.to_string()),
+            _ => None,
+        })
+        .collect())
+}
+
+/// 解析工坊合集，回傳其中全部一般工坊項目 ID。
+pub async fn fetch_collection_children(
+    client: &Client,
+    collection_id: &str,
+) -> Result<Vec<String>, ServiceError> {
+    let form = [
+        ("collectioncount", "1".to_string()),
+        ("publishedfileids[0]", collection_id.to_string()),
+    ];
+    let resp: Value = client
+        .post("https://api.steampowered.com/ISteamRemoteStorage/GetCollectionDetails/v1/")
+        .form(&form)
+        .send()
+        .await?
+        .error_for_status()?
+        .json()
+        .await?;
+    parse_collection_children(&resp)
+}
+
 /// 使用匿名 SteamCMD 下載指定工坊項目至自管目錄。
 pub fn run_steamcmd_download(
     steamcmd_exe: &Path,
@@ -189,6 +230,56 @@ pub fn run_steamcmd_download(
         )));
     }
     Ok(())
+}
+
+/// Steamworks worker 執行檔路徑（與主程式同目錄）。
+pub fn steam_worker_exe() -> Option<std::path::PathBuf> {
+    let dir = std::env::current_exe().ok()?.parent()?.to_path_buf();
+    let name = if cfg!(windows) {
+        "rimcrow-steam-worker.exe"
+    } else {
+        "rimcrow-steam-worker"
+    };
+    let exe = dir.join(name);
+    exe.is_file().then_some(exe)
+}
+
+/// 透過獨立 Steamworks worker 執行工坊操作（`subscribe` / `unsubscribe` / `download` / `subscribed`），
+/// 每批最多 50 個 ID（同原版）；回傳 worker 的標準輸出。
+pub fn run_steam_worker(action: &str, workshop_ids: &[String]) -> Result<String, ServiceError> {
+    let exe = steam_worker_exe().ok_or_else(|| {
+        ServiceError::Other("找不到 rimcrow-steam-worker，無法呼叫 Steam 用戶端".into())
+    })?;
+    let batches: Vec<&[String]> = if workshop_ids.is_empty() {
+        vec![&[]]
+    } else {
+        workshop_ids.chunks(50).collect()
+    };
+    let mut output = String::new();
+    for batch in batches {
+        let mut cmd = Command::new(&exe);
+        cmd.arg(action);
+        if !batch.is_empty() {
+            cmd.arg(batch.join(","));
+        }
+        #[cfg(windows)]
+        {
+            use std::os::windows::process::CommandExt;
+            cmd.creation_flags(0x0800_0000);
+        }
+        let out = cmd.output()?;
+        let stdout = String::from_utf8_lossy(&out.stdout).to_string();
+        if !stdout.lines().any(|l| l.starts_with("SUCCESS")) {
+            let err = stdout
+                .lines()
+                .find(|l| l.starts_with("ERROR"))
+                .unwrap_or("Steam 用戶端沒有回應（請確認 Steam 已啟動並登入）")
+                .to_string();
+            return Err(ServiceError::Other(err));
+        }
+        output.push_str(&stdout);
+    }
+    Ok(output)
 }
 
 /// 依本機 Steam 進程、`appworkshop_294100.acf` 與 Worker 可用性動態判定目前所處整合層級。
@@ -245,5 +336,19 @@ mod tests {
             detect_steam_integration_tier(None, false),
             SteamIntegrationTier::WebApiAndSteamCmd
         );
+    }
+
+    #[test]
+    fn collection_children_keep_only_items() {
+        let resp = serde_json::json!({"response": {"collectiondetails": [{"children": [
+            {"publishedfileid": "111", "filetype": 0},
+            {"publishedfileid": "222", "filetype": 1},
+            {"publishedfileid": "333", "filetype": 0}
+        ]}]}});
+        assert_eq!(
+            parse_collection_children(&resp).unwrap(),
+            vec!["111", "333"]
+        );
+        assert!(parse_collection_children(&serde_json::json!({})).is_err());
     }
 }

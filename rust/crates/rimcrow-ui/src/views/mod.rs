@@ -3,6 +3,7 @@
 pub mod logs_ai_view;
 pub mod rules_backups_view;
 pub mod settings_view;
+pub mod tasks;
 pub mod tools_view;
 pub mod workshop_view;
 pub mod workspace_columns;

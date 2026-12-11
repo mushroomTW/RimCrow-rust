@@ -1,6 +1,7 @@
 //! RimCrow GPUI 應用程式核心狀態模組（拆分為核心狀態、Mod 操作與工具／設定操作）。
 
 pub mod external_data;
+pub mod installs;
 mod mod_ops;
 mod tools_ops;
 
@@ -124,6 +125,10 @@ pub struct RimCrowState {
     pub share_code_output: String,
     pub import_check_report: Option<ImportCheckReport>,
     pub workshop_lookup_result: String,
+    /// 目前背景長任務的取消旗標（None 表示沒有任務）。
+    pub task_cancel: Option<std::sync::Arc<std::sync::atomic::AtomicBool>>,
+    /// 最近解析的工坊合集（合集 ID, 子項目 ID）；操作時合集 ID 會展開成子項目。
+    pub parsed_collection: Option<(String, Vec<String>)>,
     pub legacy_import_summary: String,
     pub status_message: String,
     pub dark_mode: bool,
@@ -186,6 +191,8 @@ impl RimCrowState {
             share_code_output: String::new(),
             import_check_report: None,
             workshop_lookup_result: String::new(),
+            task_cancel: None,
+            parsed_collection: None,
             legacy_import_summary: String::new(),
             status_message: "就緒".into(),
             dark_mode,
@@ -295,6 +302,8 @@ mod tests {
             share_code_output: String::new(),
             import_check_report: None,
             workshop_lookup_result: String::new(),
+            task_cancel: None,
+            parsed_collection: None,
             legacy_import_summary: String::new(),
             status_message: String::new(),
             dark_mode: true,

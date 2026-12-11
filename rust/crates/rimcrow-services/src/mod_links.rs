@@ -150,7 +150,7 @@ pub fn is_directory_link(path: &Path) -> bool {
         .unwrap_or(false)
 }
 
-fn create_directory_link(source: &Path, destination: &Path) -> std::io::Result<()> {
+pub(crate) fn create_directory_link(source: &Path, destination: &Path) -> std::io::Result<()> {
     #[cfg(windows)]
     junction::create(source, destination)?;
     #[cfg(not(windows))]
@@ -165,7 +165,7 @@ fn create_directory_link(source: &Path, destination: &Path) -> std::io::Result<(
     Ok(())
 }
 
-fn remove_directory_link(path: &Path) -> std::io::Result<()> {
+pub(crate) fn remove_directory_link(path: &Path) -> std::io::Result<()> {
     if !is_directory_link(path) {
         return Err(std::io::Error::other(format!(
             "路徑不是可管理的目錄連結，已保留：{}",

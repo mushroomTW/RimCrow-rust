@@ -1,0 +1,12 @@
+[package]
+name = "rimcrow-steam-worker"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "rimcrow-steam-worker"
+path = "src/main.rs"
+
+[dependencies]
+steamworks = "0.13.1"
