@@ -1,0 +1,27 @@
+{
+  "unit": "backend/database/workshop_selection.py",
+  "files": 3,
+  "fingerprint": "3ac1aca4d68182fd",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 2144,
+  "cases_hash": "f6f956649a18d91f",
+  "coverage": {
+    "lines": 211,
+    "reached": 211,
+    "files": [
+      {
+        "file": "backend/database/workshop_selection.py",
+        "lines": 211,
+        "reached": 211,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 2144,
+  "dropped": 0,
+  "inapplicable": 0
+}

@@ -21,6 +21,7 @@ exclude = [
     "text-decode-rs",
     "language-pack-ownership-rs",
     "import-check-rs",
+    "workshop-selection-rs",
 ]
 
 [workspace.package]

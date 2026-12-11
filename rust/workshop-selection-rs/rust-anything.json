@@ -1,0 +1,217 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "backend/database/workshop_selection.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "workshop-selection-rs",
+  "exports": [
+    {
+      "name": "normalize_cached_workshop_id",
+      "file": "backend/database/workshop_selection.py",
+      "line": 14,
+      "params": [
+        {
+          "name": "workshop_id",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "extract_workshop_id_from_url",
+      "file": "backend/database/workshop_selection.py",
+      "line": 30,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "build_install_source",
+      "file": "backend/database/workshop_selection.py",
+      "line": 131,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "Record<string, unknown> | undefined",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "fallback_package_id",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false,
+          "default": "\"\""
+        },
+        {
+          "name": "source_origin",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false,
+          "default": "\"unknown\""
+        },
+        {
+          "name": "is_replacement",
+          "ts_type": "boolean",
+          "optional": true,
+          "rest": false,
+          "default": "False"
+        }
+      ],
+      "returns": "Record<string, unknown> | undefined",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "dedupe_install_sources",
+      "file": "backend/database/workshop_selection.py",
+      "line": 188,
+      "params": [
+        {
+          "name": "sources",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "Record<string, unknown>[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "install_source_sort_key",
+      "file": "backend/database/workshop_selection.py",
+      "line": 209,
+      "params": [
+        {
+          "name": "current_game_version",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "source",
+          "ts_type": "Record<string, unknown>",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "tuple",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "select_best_workshop_detail_for_package",
+      "file": "backend/database/workshop_selection.py",
+      "line": 227,
+      "params": [
+        {
+          "name": "package_id",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "meta_candidates",
+          "ts_type": "Record<string, unknown>[] | undefined",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "replacement_candidates",
+          "ts_type": "Record<string, unknown>[] | undefined",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "replacement_meta_map",
+          "ts_type": "Record<string, Record<string, unknown>> | undefined",
+          "optional": true,
+          "rest": false,
+          "default": "None"
+        },
+        {
+          "name": "current_game_version",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false,
+          "default": "\"\""
+        }
+      ],
+      "returns": "Record<string, unknown> | undefined",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "build_workshop_detail_lookup",
+      "file": "backend/database/workshop_selection.py",
+      "line": 244,
+      "params": [
+        {
+          "name": "package_id",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "meta_candidates",
+          "ts_type": "Record<string, unknown>[] | undefined",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "replacement_candidates",
+          "ts_type": "Record<string, unknown>[] | undefined",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "replacement_meta_map",
+          "ts_type": "Record<string, Record<string, unknown>> | undefined",
+          "optional": true,
+          "rest": false,
+          "default": "None"
+        },
+        {
+          "name": "current_game_version",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false,
+          "default": "\"\""
+        }
+      ],
+      "returns": "Record<string, unknown>",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}
