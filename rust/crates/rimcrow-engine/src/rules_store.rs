@@ -3,7 +3,10 @@
 //! 與 `get_effective_mod_rules` 對社群、使用者規則的讀取方式）。
 
 use crate::EngineError;
-use crate::rules::{ExternalModRuleSet, LanguagePackOwners, RuleContext};
+use crate::rules::{
+    DynamicRule, ExternalModRuleSet, LanguagePackOwners, POSITION_WEIGHT_MAX, POSITION_WEIGHT_MIN,
+    RuleCondition, RuleContext,
+};
 use flate2::read::GzDecoder;
 use indexmap::IndexMap;
 use serde_json::{Map, Value};
@@ -19,6 +22,7 @@ pub const RULE_SOURCES: [&str; 5] = ["user", "native", "community", "dynamic", "
 pub struct RuleSettings {
     pub community_mod_rules_enabled: bool,
     pub user_mod_rules_enabled: bool,
+    pub dynamic_rules_enabled: bool,
     pub excluded_community_mods: Vec<String>,
     pub excluded_user_mods: Vec<String>,
     pub rule_source_priority: Vec<String>,
@@ -29,6 +33,7 @@ impl Default for RuleSettings {
         Self {
             community_mod_rules_enabled: true,
             user_mod_rules_enabled: true,
+            dynamic_rules_enabled: true,
             excluded_community_mods: Vec::new(),
             excluded_user_mods: Vec::new(),
             rule_source_priority: RULE_SOURCES.iter().map(|s| s.to_string()).collect(),
@@ -40,6 +45,8 @@ impl Default for RuleSettings {
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct UserRulesFile {
     pub mod_rules: Map<String, Value>,
+    /// 經 `_sanitize_dynamic_rules` 清理後的動態規則。
+    pub dynamic_rules: Vec<DynamicRule>,
     pub settings: RuleSettings,
 }
 
@@ -125,6 +132,7 @@ pub fn load_user_rules(path: &Path) -> Result<UserRulesFile, EngineError> {
     if let Some(Value::Object(mod_rules)) = root.get("mod_rules") {
         out.mod_rules = mod_rules.clone();
     }
+    out.dynamic_rules = sanitize_dynamic_rules(root.get("dynamic_rules"));
     if let Some(Value::Object(s)) = root.get("settings") {
         let st = &mut out.settings;
         if let Some(v) = s.get("community_mod_rules_enabled") {
@@ -132,6 +140,9 @@ pub fn load_user_rules(path: &Path) -> Result<UserRulesFile, EngineError> {
         }
         if let Some(v) = s.get("user_mod_rules_enabled") {
             st.user_mod_rules_enabled = py_truthy(v);
+        }
+        if let Some(v) = s.get("dynamic_rules_enabled") {
+            st.dynamic_rules_enabled = py_truthy(v);
         }
         if let Some(v) = s.get("excluded_community_mods") {
             st.excluded_community_mods = string_list(v);
@@ -154,6 +165,143 @@ pub fn load_user_rules(path: &Path) -> Result<UserRulesFile, EngineError> {
         out.settings.rule_source_priority = RuleSettings::default().rule_source_priority;
     }
     Ok(out)
+}
+
+/// Python `str(value)`（僅涵蓋 JSON 純量會出現的形式）。
+fn py_str(v: &Value) -> String {
+    match v {
+        Value::String(s) => s.clone(),
+        Value::Null => "None".into(),
+        Value::Bool(true) => "True".into(),
+        Value::Bool(false) => "False".into(),
+        other => other.to_string(),
+    }
+}
+
+/// Python `int(value)`：布林轉 0/1、浮點截斷、字串去空白後解析整數；失敗回 `None`。
+fn py_int(v: &Value) -> Option<i64> {
+    match v {
+        Value::Bool(b) => Some(i64::from(*b)),
+        Value::Number(n) => n.as_i64().or_else(|| {
+            n.as_f64()
+                .filter(|f| f.is_finite())
+                .map(|f| f.trunc() as i64)
+        }),
+        Value::String(s) => s.trim().parse().ok(),
+        _ => None,
+    }
+}
+
+/// 原版 `_clamp_int`。
+fn clamp_int(v: Option<&Value>, default: i64, min: i64, max: i64) -> i64 {
+    v.and_then(py_int).unwrap_or(default).clamp(min, max)
+}
+
+/// 原版 `_sanitize_dynamic_rules`：非清單時重設為空，逐條以 `_sanitize_dynamic_rule` 清理，
+/// 再依 `get_effective_mod_rules` 的動態規則分支轉成 [`DynamicRule`]。
+pub fn sanitize_dynamic_rules(rules: Option<&Value>) -> Vec<DynamicRule> {
+    let Some(Value::Array(rules)) = rules else {
+        return Vec::new();
+    };
+    rules
+        .iter()
+        .enumerate()
+        .map(|(idx, rule)| sanitize_dynamic_rule(rule, idx))
+        .collect()
+}
+
+fn sanitize_dynamic_rule(rule: &Value, idx: usize) -> DynamicRule {
+    // 原版缺 rule_id 時補 `dynamic_<uuid 前 8 碼>`（每次不同）；此處改用序號以求可重現。
+    let fallback_id = || format!("dynamic_{idx:08x}");
+    let mut out = DynamicRule {
+        rule_id: fallback_id(),
+        enabled: true,
+        priority: 100,
+        logic: "AND".into(),
+        filters: Vec::new(),
+        load_after: Vec::new(),
+        load_before: Vec::new(),
+        weight_set: None,
+        weight_shift: None,
+        absolute_position: None,
+    };
+    // 非物件或空物件：原版重設為只有 rule_id／enabled 的空規則，沒有條件因此永不生效。
+    let Some(obj) = rule.as_object().filter(|o| !o.is_empty()) else {
+        return out;
+    };
+    if let Some(id) = obj.get("rule_id").filter(|v| py_truthy(v)) {
+        out.rule_id = py_str(id);
+    }
+    out.enabled = obj.get("enabled").is_none_or(py_truthy);
+    out.priority = clamp_int(obj.get("priority"), 100, i32::MIN.into(), i32::MAX.into()) as i32;
+    let logic = obj
+        .get("logic")
+        .filter(|v| py_truthy(v))
+        .map(py_str)
+        .unwrap_or_else(|| "AND".into())
+        .to_uppercase();
+    out.logic = if logic == "OR" { logic } else { "AND".into() };
+
+    if let Some(Value::Array(filters)) = obj.get("filters") {
+        out.filters = filters
+            .iter()
+            .map(|f| match f.as_object() {
+                Some(f) => {
+                    let field = f
+                        .get("field")
+                        .filter(|v| py_truthy(v))
+                        .map(py_str)
+                        .unwrap_or_default();
+                    let field = field.trim();
+                    RuleCondition {
+                        field: if field == "user_mod_type" {
+                            "mod_type".into()
+                        } else {
+                            field.to_string()
+                        },
+                        operator: f.get("operator").map(py_str).unwrap_or_default(),
+                        value: f.get("value").map(py_str).unwrap_or_default(),
+                    }
+                }
+                // 原版遇到非物件條件會在比對時拋錯；以永不成立的空條件代替。
+                None => RuleCondition {
+                    field: String::new(),
+                    operator: String::new(),
+                    value: String::new(),
+                },
+            })
+            .collect();
+    }
+
+    let Some(action) = obj.get("action").and_then(Value::as_object) else {
+        return out;
+    };
+    let value = action.get("value");
+    // 原版 `_merge_rule`：`str(target_id or "")`，假值視為空目標而略過。
+    let target = || value.filter(|v| py_truthy(v)).map(py_str);
+    match action.get("type").and_then(Value::as_str) {
+        Some("load_after") => out.load_after.extend(target()),
+        Some("load_before") => out.load_before.extend(target()),
+        Some("weight_set") => {
+            out.weight_set = Some(clamp_int(
+                value,
+                500,
+                POSITION_WEIGHT_MIN,
+                POSITION_WEIGHT_MAX,
+            ))
+        }
+        Some("weight_shift") => {
+            out.weight_shift = Some(clamp_int(
+                value,
+                0,
+                -POSITION_WEIGHT_MAX,
+                POSITION_WEIGHT_MAX,
+            ))
+        }
+        Some(pos @ ("top" | "bottom")) => out.absolute_position = Some(pos.into()),
+        _ => {}
+    }
+    out
 }
 
 fn string_list(v: &Value) -> Vec<String> {
@@ -245,6 +393,11 @@ pub fn apply_rule_files(
             .collect()
     } else {
         IndexMap::new()
+    };
+    ctx.dynamic_rules = if s.dynamic_rules_enabled {
+        user.dynamic_rules.clone()
+    } else {
+        Vec::new()
     };
     ctx.user_rules = user
         .mod_rules
@@ -404,6 +557,7 @@ mod tests {
             .as_object()
             .unwrap()
             .clone(),
+            dynamic_rules: Vec::new(),
             settings: RuleSettings::default(),
         };
         let mut ctx = RuleContext::default();
@@ -442,6 +596,7 @@ mod tests {
             .as_object()
             .unwrap()
             .clone(),
+            dynamic_rules: Vec::new(),
             settings: RuleSettings {
                 community_mod_rules_enabled: false,
                 user_mod_rules_enabled: false,
@@ -472,5 +627,88 @@ mod tests {
         assert!(ctx.community_rules.is_empty());
         assert!(ctx.user_rules["a.mod"].load_top);
         assert_eq!(ctx.game_version.as_deref(), Some("1.6"));
+    }
+
+    #[test]
+    fn dynamic_rules_sanitized_like_original() {
+        let raw = json!([
+            {
+                "rule_id": "r1", "priority": " 7 ", "logic": "or",
+                "filters": [{"field": " user_mod_type ", "operator": "equals", "value": "LanguagePack"}],
+                "action": {"type": "weight_set", "value": 5000}
+            },
+            {"rule_id": "r2", "priority": "x", "logic": "XOR", "enabled": 0,
+             "filters": [{"field": "tags", "operator": "contains", "value": 3}],
+             "action": {"type": "weight_shift", "value": "abc"}},
+            {"priority": 2.9, "filters": ["bad"], "action": {"type": "load_after", "value": "A.Mod"}},
+            {"rule_id": "r4", "filters": [], "action": {"type": "load_before", "value": null}},
+            {"rule_id": "r5", "action": {"type": "bottom"}},
+            {"rule_id": "r6", "action": {"type": "weight_shift", "value": -5000}},
+            "not a rule",
+            {}
+        ]);
+        let rules = sanitize_dynamic_rules(Some(&raw));
+        assert_eq!(rules.len(), 8);
+
+        let r1 = &rules[0];
+        assert_eq!(
+            (r1.priority, r1.logic.as_str(), r1.enabled),
+            (7, "OR", true)
+        );
+        assert_eq!(r1.filters[0].field, "mod_type");
+        assert_eq!(r1.weight_set, Some(POSITION_WEIGHT_MAX));
+
+        let r2 = &rules[1];
+        assert_eq!(
+            (r2.priority, r2.logic.as_str(), r2.enabled),
+            (100, "AND", false)
+        );
+        assert_eq!(r2.filters[0].value, "3");
+        assert_eq!(r2.weight_shift, Some(0));
+
+        // 缺 rule_id 補上；浮點 priority 截斷；非物件條件永不成立
+        let r3 = &rules[2];
+        assert_eq!(r3.rule_id, "dynamic_00000002");
+        assert_eq!(r3.priority, 2);
+        assert_eq!(r3.filters[0].field, "");
+        assert_eq!(r3.load_after, ["A.Mod"]);
+
+        assert!(rules[3].load_before.is_empty());
+        assert_eq!(rules[4].absolute_position.as_deref(), Some("bottom"));
+        assert_eq!(rules[5].weight_shift, Some(-POSITION_WEIGHT_MAX));
+        for r in &rules[6..] {
+            assert!(r.enabled && r.filters.is_empty());
+        }
+
+        assert!(sanitize_dynamic_rules(Some(&json!({"a": 1}))).is_empty());
+        assert!(sanitize_dynamic_rules(None).is_empty());
+    }
+
+    #[test]
+    fn dynamic_rules_switch_from_user_rules_file() {
+        let dir = tempfile::tempdir().unwrap();
+        let rule = json!({"rule_id": "d", "filters": [{"field": "name", "operator": "contains", "value": "x"}],
+                          "action": {"type": "top"}});
+        let on = write(
+            dir.path(),
+            "on.json",
+            json!({"dynamic_rules": [rule]}).to_string().as_bytes(),
+        );
+        let (ctx, _) = load_rule_context(&dir.path().join("none"), &on, None);
+        assert_eq!(ctx.dynamic_rules.len(), 1);
+        assert_eq!(
+            ctx.dynamic_rules[0].absolute_position.as_deref(),
+            Some("top")
+        );
+
+        let off = write(
+            dir.path(),
+            "off.json",
+            json!({"dynamic_rules": [rule], "settings": {"dynamic_rules_enabled": false}})
+                .to_string()
+                .as_bytes(),
+        );
+        let (ctx, _) = load_rule_context(&dir.path().join("none"), &off, None);
+        assert!(ctx.dynamic_rules.is_empty());
     }
 }
