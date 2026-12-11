@@ -1,0 +1,104 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "backend/ai/def_model_capabilities.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "model-capabilities-rs",
+  "exports": [
+    {
+      "name": "is_local_openai_compatible_base",
+      "file": "backend/ai/def_model_capabilities.py",
+      "line": 257,
+      "params": [
+        {
+          "name": "base_url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "resolve_model_token_budget",
+      "file": "backend/ai/def_model_capabilities.py",
+      "line": 266,
+      "params": [
+        {
+          "name": "model",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "base_url",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false,
+          "default": "\"\""
+        }
+      ],
+      "returns": "Record<string, unknown>",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "normalize_reasoning_effort",
+      "file": "backend/ai/def_model_capabilities.py",
+      "line": 295,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "normalize_reasoning_mode",
+      "file": "backend/ai/def_model_capabilities.py",
+      "line": 311,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "ModelCapabilityPolicy",
+      "file": "backend/ai/def_model_capabilities.py",
+      "line": 19,
+      "reason": "class: decorated with `@dataclass`, public class attribute `matches`, public class attribute `name`, public class attribute `prefer_responses`, public class attribute `reasoning_extra_body`, public class attribute `requires_reasoning_replay`, public class attribute `supports_reasoning`"
+    },
+    {
+      "name": "ModelTokenBudgetPolicy",
+      "file": "backend/ai/def_model_capabilities.py",
+      "line": 34,
+      "reason": "class: decorated with `@dataclass`, public class attribute `context_window_tokens`, public class attribute `default_output_tokens`, public class attribute `matches`, public class attribute `name`"
+    }
+  ]
+}

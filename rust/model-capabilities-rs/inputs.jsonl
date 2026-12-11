@@ -1,0 +1,328 @@
+{"fn": "is_local_openai_compatible_base", "args": [""]}
+{"fn": "is_local_openai_compatible_base", "args": ["http://127.0.0.1:11434/v1"]}
+{"fn": "is_local_openai_compatible_base", "args": ["http://localhost:8000"]}
+{"fn": "is_local_openai_compatible_base", "args": ["https://LOCALHOST/v1"]}
+{"fn": "is_local_openai_compatible_base", "args": ["http://0.0.0.0:1234"]}
+{"fn": "is_local_openai_compatible_base", "args": ["http://my-box.local:8080/v1"]}
+{"fn": "is_local_openai_compatible_base", "args": ["http://MY-BOX.LOCAL"]}
+{"fn": "is_local_openai_compatible_base", "args": ["https://api.openai.com/v1"]}
+{"fn": "is_local_openai_compatible_base", "args": ["https://dashscope.aliyuncs.com/compatible-mode/v1"]}
+{"fn": "is_local_openai_compatible_base", "args": ["localhost:11434"]}
+{"fn": "is_local_openai_compatible_base", "args": ["127.0.0.1"]}
+{"fn": "is_local_openai_compatible_base", "args": ["//localhost/x"]}
+{"fn": "is_local_openai_compatible_base", "args": [" \t http://localhost"]}
+{"fn": "is_local_openai_compatible_base", "args": ["\u0000\u001fhttp://localhost"]}
+{"fn": "is_local_openai_compatible_base", "args": ["http://local\nhost/"]}
+{"fn": "is_local_openai_compatible_base", "args": ["http://user:pw@localhost:99"]}
+{"fn": "is_local_openai_compatible_base", "args": ["http://a@b@localhost"]}
+{"fn": "is_local_openai_compatible_base", "args": ["http://localhost@evil.com"]}
+{"fn": "is_local_openai_compatible_base", "args": ["http://evil.com#@localhost"]}
+{"fn": "is_local_openai_compatible_base", "args": ["http://[::1]:8080"]}
+{"fn": "is_local_openai_compatible_base", "args": ["http://[127.0.0.1]/"]}
+{"fn": "is_local_openai_compatible_base", "args": ["http://[localhost]/"]}
+{"fn": "is_local_openai_compatible_base", "args": ["http://[v1.x.local]/"]}
+{"fn": "is_local_openai_compatible_base", "args": ["http://[vg.x]/"]}
+{"fn": "is_local_openai_compatible_base", "args": ["http://[fe80::1%25eth0.local]:1"]}
+{"fn": "is_local_openai_compatible_base", "args": ["http://[fe80::1%]/"]}
+{"fn": "is_local_openai_compatible_base", "args": ["http://[::1"]}
+{"fn": "is_local_openai_compatible_base", "args": ["http://::1]/"]}
+{"fn": "is_local_openai_compatible_base", "args": ["http://x[::1]/"]}
+{"fn": "is_local_openai_compatible_base", "args": ["http://[::1]x/"]}
+{"fn": "is_local_openai_compatible_base", "args": ["http://[::ffff:1.2.3.4]/"]}
+{"fn": "is_local_openai_compatible_base", "args": ["http://[1:2:3:4:5:6:7:8:9]/"]}
+{"fn": "is_local_openai_compatible_base", "args": ["http://[::01.2.3.4]/"]}
+{"fn": "is_local_openai_compatible_base", "args": ["http://[V1.x.local]/"]}
+{"fn": "is_local_openai_compatible_base", "args": ["http://ｌｏｃａｌｈｏｓｔ/"]}
+{"fn": "is_local_openai_compatible_base", "args": ["http://a＃b.local/"]}
+{"fn": "is_local_openai_compatible_base", "args": ["http://x℀.local/"]}
+{"fn": "is_local_openai_compatible_base", "args": ["http://b＠x.local/"]}
+{"fn": "is_local_openai_compatible_base", "args": ["http://İ.local"]}
+{"fn": "is_local_openai_compatible_base", "args": ["http://LOCALİ/"]}
+{"fn": "is_local_openai_compatible_base", "args": ["HTTP://Box.Local"]}
+{"fn": "is_local_openai_compatible_base", "args": ["1http://localhost"]}
+{"fn": "is_local_openai_compatible_base", "args": ["h ttp://localhost"]}
+{"fn": "is_local_openai_compatible_base", "args": ["ftp+x.y-z://host.local"]}
+{"fn": "is_local_openai_compatible_base", "args": ["file:///etc"]}
+{"fn": "is_local_openai_compatible_base", "args": ["mailto:a@localhost"]}
+{"fn": "is_local_openai_compatible_base", "args": ["http://.local"]}
+{"fn": "is_local_openai_compatible_base", "args": ["http://x.local."]}
+{"fn": "is_local_openai_compatible_base", "args": ["http://x.locals"]}
+{"fn": "is_local_openai_compatible_base", "args": ["http://localhost:"]}
+{"fn": "is_local_openai_compatible_base", "args": ["http://:80"]}
+{"fn": "is_local_openai_compatible_base", "args": ["http://@"]}
+{"fn": "is_local_openai_compatible_base", "args": ["http:localhost"]}
+{"fn": "is_local_openai_compatible_base", "args": ["http://hK.local"]}
+{"fn": "is_local_openai_compatible_base", "args": ["http://exſample.local"]}
+{"fn": "resolve_model_token_budget", "args": [""]}
+{"fn": "resolve_model_token_budget", "args": ["gpt-5"]}
+{"fn": "resolve_model_token_budget", "args": ["GPT-5"]}
+{"fn": "resolve_model_token_budget", "args": ["gpt-5-mini"]}
+{"fn": "resolve_model_token_budget", "args": ["gpt-5.1"]}
+{"fn": "resolve_model_token_budget", "args": ["gpt-5.2-codex"]}
+{"fn": "resolve_model_token_budget", "args": ["gpt-5.3"]}
+{"fn": "resolve_model_token_budget", "args": ["gpt-5.4"]}
+{"fn": "resolve_model_token_budget", "args": ["gpt-5.5-pro"]}
+{"fn": "resolve_model_token_budget", "args": ["gpt-5.6"]}
+{"fn": "resolve_model_token_budget", "args": ["gpt-5x"]}
+{"fn": "resolve_model_token_budget", "args": ["gpt-50"]}
+{"fn": "resolve_model_token_budget", "args": ["gpt-4.1"]}
+{"fn": "resolve_model_token_budget", "args": ["gpt-4.1-mini"]}
+{"fn": "resolve_model_token_budget", "args": ["gpt-4.10"]}
+{"fn": "resolve_model_token_budget", "args": ["o1"]}
+{"fn": "resolve_model_token_budget", "args": ["o1-mini"]}
+{"fn": "resolve_model_token_budget", "args": ["o3"]}
+{"fn": "resolve_model_token_budget", "args": ["o4-mini"]}
+{"fn": "resolve_model_token_budget", "args": ["o2"]}
+{"fn": "resolve_model_token_budget", "args": ["o1x"]}
+{"fn": "resolve_model_token_budget", "args": ["gpt-4o"]}
+{"fn": "resolve_model_token_budget", "args": ["gpt-4o-mini"]}
+{"fn": "resolve_model_token_budget", "args": ["gpt-4-turbo"]}
+{"fn": "resolve_model_token_budget", "args": ["gpt-4.turbo-2024"]}
+{"fn": "resolve_model_token_budget", "args": ["chatgpt-4o-latest"]}
+{"fn": "resolve_model_token_budget", "args": ["gpt-3.5-turbo"]}
+{"fn": "resolve_model_token_budget", "args": ["gpt-4"]}
+{"fn": "resolve_model_token_budget", "args": [" gpt-5 "]}
+{"fn": "resolve_model_token_budget", "args": ["gpt-5\n"]}
+{"fn": "resolve_model_token_budget", "args": ["x gpt-5"]}
+{"fn": "resolve_model_token_budget", "args": ["deepseek-v4"]}
+{"fn": "resolve_model_token_budget", "args": ["deepseek_chat"]}
+{"fn": "resolve_model_token_budget", "args": ["DeepSeek-Reasoner"]}
+{"fn": "resolve_model_token_budget", "args": ["deepseek-v3"]}
+{"fn": "resolve_model_token_budget", "args": ["deepseek-v3.1"]}
+{"fn": "resolve_model_token_budget", "args": ["deepseek-v32"]}
+{"fn": "resolve_model_token_budget", "args": ["deepseek-r1"]}
+{"fn": "resolve_model_token_budget", "args": ["deepseek-coder"]}
+{"fn": "resolve_model_token_budget", "args": ["qwen-long"]}
+{"fn": "resolve_model_token_budget", "args": ["qwen3.6-plus"]}
+{"fn": "resolve_model_token_budget", "args": ["qwen3.5_flash"]}
+{"fn": "resolve_model_token_budget", "args": ["qwen-plus"]}
+{"fn": "resolve_model_token_budget", "args": ["qwen-turbo-latest"]}
+{"fn": "resolve_model_token_budget", "args": ["qwen-plusx"]}
+{"fn": "resolve_model_token_budget", "args": ["qwen3-coder-plus"]}
+{"fn": "resolve_model_token_budget", "args": ["qwen2.5-72b-instruct"]}
+{"fn": "resolve_model_token_budget", "args": ["qwen2.5-7b-chat"]}
+{"fn": "resolve_model_token_budget", "args": ["qwen3.6-max"]}
+{"fn": "resolve_model_token_budget", "args": ["qwen3-max-preview"]}
+{"fn": "resolve_model_token_budget", "args": ["qwen-max"]}
+{"fn": "resolve_model_token_budget", "args": ["qwen3"]}
+{"fn": "resolve_model_token_budget", "args": ["qwen3.5"]}
+{"fn": "resolve_model_token_budget", "args": ["qwq-32b"]}
+{"fn": "resolve_model_token_budget", "args": ["qwen1.5"]}
+{"fn": "resolve_model_token_budget", "args": ["kimi-k2.6"]}
+{"fn": "resolve_model_token_budget", "args": ["kimi-k2-thinking"]}
+{"fn": "resolve_model_token_budget", "args": ["kimi_k2turbo"]}
+{"fn": "resolve_model_token_budget", "args": ["kimi-k2-0905"]}
+{"fn": "resolve_model_token_budget", "args": ["moonshot-kimi-k2"]}
+{"fn": "resolve_model_token_budget", "args": ["kimi-k1.5"]}
+{"fn": "resolve_model_token_budget", "args": ["moonshot-v1-8k"]}
+{"fn": "resolve_model_token_budget", "args": ["glm-5"]}
+{"fn": "resolve_model_token_budget", "args": ["glm-5.1"]}
+{"fn": "resolve_model_token_budget", "args": ["glm-4.5"]}
+{"fn": "resolve_model_token_budget", "args": ["glm-4.9"]}
+{"fn": "resolve_model_token_budget", "args": ["glm-4"]}
+{"fn": "resolve_model_token_budget", "args": ["zhipu-x"]}
+{"fn": "resolve_model_token_budget", "args": ["doubao-seed"]}
+{"fn": "resolve_model_token_budget", "args": ["MiniMax-M2"]}
+{"fn": "resolve_model_token_budget", "args": ["claude-sonnet-4"]}
+{"fn": "resolve_model_token_budget", "args": ["claude-3-7-sonnet"]}
+{"fn": "resolve_model_token_budget", "args": ["claude-opus-4-1"]}
+{"fn": "resolve_model_token_budget", "args": ["claude-opus-4"]}
+{"fn": "resolve_model_token_budget", "args": ["claude-3-haiku"]}
+{"fn": "resolve_model_token_budget", "args": ["gemini-2.5-pro"]}
+{"fn": "resolve_model_token_budget", "args": ["mistral-large"]}
+{"fn": "resolve_model_token_budget", "args": ["llama3"]}
+{"fn": "resolve_model_token_budget", "args": ["mixtral-8x7b"]}
+{"fn": "resolve_model_token_budget", "args": ["yi-large"]}
+{"fn": "resolve_model_token_budget", "args": ["yi"]}
+{"fn": "resolve_model_token_budget", "args": ["unknown-model"]}
+{"fn": "resolve_model_token_budget", "args": ["Qwİn"]}
+{"fn": "resolve_model_token_budget", "args": ["qıwen"]}
+{"fn": "resolve_model_token_budget", "args": ["qwenı"]}
+{"fn": "resolve_model_token_budget", "args": ["İ"]}
+{"fn": "resolve_model_token_budget", "args": ["gpt-5İ"]}
+{"fn": "resolve_model_token_budget", "args": ["kımı"]}
+{"fn": "resolve_model_token_budget", "args": ["Kimi"]}
+{"fn": "resolve_model_token_budget", "args": ["miniſax"]}
+{"fn": "resolve_model_token_budget", "args": ["kımi-k2-turbo"]}
+{"fn": "resolve_model_token_budget", "args": ["deepſeek"]}
+{"fn": "resolve_model_token_budget", "args": ["glmİ"]}
+{"fn": "resolve_model_token_budget", "args": [" claude　"]}
+{"fn": "resolve_model_token_budget", "args": ["", ""]}
+{"fn": "resolve_model_token_budget", "args": ["", "https://api.openai.com/v1"]}
+{"fn": "resolve_model_token_budget", "args": ["", "http://localhost:1"]}
+{"fn": "resolve_model_token_budget", "args": ["", "http://[::1]/"]}
+{"fn": "resolve_model_token_budget", "args": ["", "http://[127.0.0.1]/"]}
+{"fn": "resolve_model_token_budget", "args": ["gpt-5.2-codex", ""]}
+{"fn": "resolve_model_token_budget", "args": ["gpt-5.2-codex", "https://api.openai.com/v1"]}
+{"fn": "resolve_model_token_budget", "args": ["gpt-5.2-codex", "http://localhost:1"]}
+{"fn": "resolve_model_token_budget", "args": ["gpt-5.2-codex", "http://[::1]/"]}
+{"fn": "resolve_model_token_budget", "args": ["gpt-5.2-codex", "http://[127.0.0.1]/"]}
+{"fn": "resolve_model_token_budget", "args": ["gpt-5x", ""]}
+{"fn": "resolve_model_token_budget", "args": ["gpt-5x", "https://api.openai.com/v1"]}
+{"fn": "resolve_model_token_budget", "args": ["gpt-5x", "http://localhost:1"]}
+{"fn": "resolve_model_token_budget", "args": ["gpt-5x", "http://[::1]/"]}
+{"fn": "resolve_model_token_budget", "args": ["gpt-5x", "http://[127.0.0.1]/"]}
+{"fn": "resolve_model_token_budget", "args": ["o1", ""]}
+{"fn": "resolve_model_token_budget", "args": ["o1", "https://api.openai.com/v1"]}
+{"fn": "resolve_model_token_budget", "args": ["o1", "http://localhost:1"]}
+{"fn": "resolve_model_token_budget", "args": ["o1", "http://[::1]/"]}
+{"fn": "resolve_model_token_budget", "args": ["o1", "http://[127.0.0.1]/"]}
+{"fn": "resolve_model_token_budget", "args": ["o1x", ""]}
+{"fn": "resolve_model_token_budget", "args": ["o1x", "https://api.openai.com/v1"]}
+{"fn": "resolve_model_token_budget", "args": ["o1x", "http://localhost:1"]}
+{"fn": "resolve_model_token_budget", "args": ["o1x", "http://[::1]/"]}
+{"fn": "resolve_model_token_budget", "args": ["o1x", "http://[127.0.0.1]/"]}
+{"fn": "resolve_model_token_budget", "args": ["chatgpt-4o-latest", ""]}
+{"fn": "resolve_model_token_budget", "args": ["chatgpt-4o-latest", "https://api.openai.com/v1"]}
+{"fn": "resolve_model_token_budget", "args": ["chatgpt-4o-latest", "http://localhost:1"]}
+{"fn": "resolve_model_token_budget", "args": ["chatgpt-4o-latest", "http://[::1]/"]}
+{"fn": "resolve_model_token_budget", "args": ["chatgpt-4o-latest", "http://[127.0.0.1]/"]}
+{"fn": "resolve_model_token_budget", "args": ["x gpt-5", ""]}
+{"fn": "resolve_model_token_budget", "args": ["x gpt-5", "https://api.openai.com/v1"]}
+{"fn": "resolve_model_token_budget", "args": ["x gpt-5", "http://localhost:1"]}
+{"fn": "resolve_model_token_budget", "args": ["x gpt-5", "http://[::1]/"]}
+{"fn": "resolve_model_token_budget", "args": ["x gpt-5", "http://[127.0.0.1]/"]}
+{"fn": "resolve_model_token_budget", "args": ["deepseek-v3.1", ""]}
+{"fn": "resolve_model_token_budget", "args": ["deepseek-v3.1", "https://api.openai.com/v1"]}
+{"fn": "resolve_model_token_budget", "args": ["deepseek-v3.1", "http://localhost:1"]}
+{"fn": "resolve_model_token_budget", "args": ["deepseek-v3.1", "http://[::1]/"]}
+{"fn": "resolve_model_token_budget", "args": ["deepseek-v3.1", "http://[127.0.0.1]/"]}
+{"fn": "resolve_model_token_budget", "args": ["qwen3.6-plus", ""]}
+{"fn": "resolve_model_token_budget", "args": ["qwen3.6-plus", "https://api.openai.com/v1"]}
+{"fn": "resolve_model_token_budget", "args": ["qwen3.6-plus", "http://localhost:1"]}
+{"fn": "resolve_model_token_budget", "args": ["qwen3.6-plus", "http://[::1]/"]}
+{"fn": "resolve_model_token_budget", "args": ["qwen3.6-plus", "http://[127.0.0.1]/"]}
+{"fn": "resolve_model_token_budget", "args": ["qwen3-coder-plus", ""]}
+{"fn": "resolve_model_token_budget", "args": ["qwen3-coder-plus", "https://api.openai.com/v1"]}
+{"fn": "resolve_model_token_budget", "args": ["qwen3-coder-plus", "http://localhost:1"]}
+{"fn": "resolve_model_token_budget", "args": ["qwen3-coder-plus", "http://[::1]/"]}
+{"fn": "resolve_model_token_budget", "args": ["qwen3-coder-plus", "http://[127.0.0.1]/"]}
+{"fn": "resolve_model_token_budget", "args": ["qwen-max", ""]}
+{"fn": "resolve_model_token_budget", "args": ["qwen-max", "https://api.openai.com/v1"]}
+{"fn": "resolve_model_token_budget", "args": ["qwen-max", "http://localhost:1"]}
+{"fn": "resolve_model_token_budget", "args": ["qwen-max", "http://[::1]/"]}
+{"fn": "resolve_model_token_budget", "args": ["qwen-max", "http://[127.0.0.1]/"]}
+{"fn": "resolve_model_token_budget", "args": ["kimi-k2.6", ""]}
+{"fn": "resolve_model_token_budget", "args": ["kimi-k2.6", "https://api.openai.com/v1"]}
+{"fn": "resolve_model_token_budget", "args": ["kimi-k2.6", "http://localhost:1"]}
+{"fn": "resolve_model_token_budget", "args": ["kimi-k2.6", "http://[::1]/"]}
+{"fn": "resolve_model_token_budget", "args": ["kimi-k2.6", "http://[127.0.0.1]/"]}
+{"fn": "resolve_model_token_budget", "args": ["kimi-k1.5", ""]}
+{"fn": "resolve_model_token_budget", "args": ["kimi-k1.5", "https://api.openai.com/v1"]}
+{"fn": "resolve_model_token_budget", "args": ["kimi-k1.5", "http://localhost:1"]}
+{"fn": "resolve_model_token_budget", "args": ["kimi-k1.5", "http://[::1]/"]}
+{"fn": "resolve_model_token_budget", "args": ["kimi-k1.5", "http://[127.0.0.1]/"]}
+{"fn": "resolve_model_token_budget", "args": ["glm-4.9", ""]}
+{"fn": "resolve_model_token_budget", "args": ["glm-4.9", "https://api.openai.com/v1"]}
+{"fn": "resolve_model_token_budget", "args": ["glm-4.9", "http://localhost:1"]}
+{"fn": "resolve_model_token_budget", "args": ["glm-4.9", "http://[::1]/"]}
+{"fn": "resolve_model_token_budget", "args": ["glm-4.9", "http://[127.0.0.1]/"]}
+{"fn": "resolve_model_token_budget", "args": ["claude-sonnet-4", ""]}
+{"fn": "resolve_model_token_budget", "args": ["claude-sonnet-4", "https://api.openai.com/v1"]}
+{"fn": "resolve_model_token_budget", "args": ["claude-sonnet-4", "http://localhost:1"]}
+{"fn": "resolve_model_token_budget", "args": ["claude-sonnet-4", "http://[::1]/"]}
+{"fn": "resolve_model_token_budget", "args": ["claude-sonnet-4", "http://[127.0.0.1]/"]}
+{"fn": "resolve_model_token_budget", "args": ["gemini-2.5-pro", ""]}
+{"fn": "resolve_model_token_budget", "args": ["gemini-2.5-pro", "https://api.openai.com/v1"]}
+{"fn": "resolve_model_token_budget", "args": ["gemini-2.5-pro", "http://localhost:1"]}
+{"fn": "resolve_model_token_budget", "args": ["gemini-2.5-pro", "http://[::1]/"]}
+{"fn": "resolve_model_token_budget", "args": ["gemini-2.5-pro", "http://[127.0.0.1]/"]}
+{"fn": "resolve_model_token_budget", "args": ["yi", ""]}
+{"fn": "resolve_model_token_budget", "args": ["yi", "https://api.openai.com/v1"]}
+{"fn": "resolve_model_token_budget", "args": ["yi", "http://localhost:1"]}
+{"fn": "resolve_model_token_budget", "args": ["yi", "http://[::1]/"]}
+{"fn": "resolve_model_token_budget", "args": ["yi", "http://[127.0.0.1]/"]}
+{"fn": "resolve_model_token_budget", "args": ["İ", ""]}
+{"fn": "resolve_model_token_budget", "args": ["İ", "https://api.openai.com/v1"]}
+{"fn": "resolve_model_token_budget", "args": ["İ", "http://localhost:1"]}
+{"fn": "resolve_model_token_budget", "args": ["İ", "http://[::1]/"]}
+{"fn": "resolve_model_token_budget", "args": ["İ", "http://[127.0.0.1]/"]}
+{"fn": "resolve_model_token_budget", "args": ["kımi-k2-turbo", ""]}
+{"fn": "resolve_model_token_budget", "args": ["kımi-k2-turbo", "https://api.openai.com/v1"]}
+{"fn": "resolve_model_token_budget", "args": ["kımi-k2-turbo", "http://localhost:1"]}
+{"fn": "resolve_model_token_budget", "args": ["kımi-k2-turbo", "http://[::1]/"]}
+{"fn": "resolve_model_token_budget", "args": ["kımi-k2-turbo", "http://[127.0.0.1]/"]}
+{"fn": "normalize_reasoning_effort", "args": [null]}
+{"fn": "normalize_reasoning_mode", "args": [null]}
+{"fn": "normalize_reasoning_effort", "args": [""]}
+{"fn": "normalize_reasoning_mode", "args": [""]}
+{"fn": "normalize_reasoning_effort", "args": ["default"]}
+{"fn": "normalize_reasoning_mode", "args": ["default"]}
+{"fn": "normalize_reasoning_effort", "args": ["DEFAULT"]}
+{"fn": "normalize_reasoning_mode", "args": ["DEFAULT"]}
+{"fn": "normalize_reasoning_effort", "args": [" auto "]}
+{"fn": "normalize_reasoning_mode", "args": [" auto "]}
+{"fn": "normalize_reasoning_effort", "args": ["minimal"]}
+{"fn": "normalize_reasoning_mode", "args": ["minimal"]}
+{"fn": "normalize_reasoning_effort", "args": ["low"]}
+{"fn": "normalize_reasoning_mode", "args": ["low"]}
+{"fn": "normalize_reasoning_effort", "args": ["Medium"]}
+{"fn": "normalize_reasoning_mode", "args": ["Medium"]}
+{"fn": "normalize_reasoning_effort", "args": ["HIGH"]}
+{"fn": "normalize_reasoning_mode", "args": ["HIGH"]}
+{"fn": "normalize_reasoning_effort", "args": ["xhigh"]}
+{"fn": "normalize_reasoning_mode", "args": ["xhigh"]}
+{"fn": "normalize_reasoning_effort", "args": ["max"]}
+{"fn": "normalize_reasoning_mode", "args": ["max"]}
+{"fn": "normalize_reasoning_effort", "args": ["MAX "]}
+{"fn": "normalize_reasoning_mode", "args": ["MAX "]}
+{"fn": "normalize_reasoning_effort", "args": ["ultra"]}
+{"fn": "normalize_reasoning_mode", "args": ["ultra"]}
+{"fn": "normalize_reasoning_effort", "args": [0]}
+{"fn": "normalize_reasoning_mode", "args": [0]}
+{"fn": "normalize_reasoning_effort", "args": [1]}
+{"fn": "normalize_reasoning_mode", "args": [1]}
+{"fn": "normalize_reasoning_effort", "args": [true]}
+{"fn": "normalize_reasoning_mode", "args": [true]}
+{"fn": "normalize_reasoning_effort", "args": [false]}
+{"fn": "normalize_reasoning_mode", "args": [false]}
+{"fn": "normalize_reasoning_effort", "args": ["off"]}
+{"fn": "normalize_reasoning_mode", "args": ["off"]}
+{"fn": "normalize_reasoning_effort", "args": ["disable"]}
+{"fn": "normalize_reasoning_mode", "args": ["disable"]}
+{"fn": "normalize_reasoning_effort", "args": ["disabled"]}
+{"fn": "normalize_reasoning_mode", "args": ["disabled"]}
+{"fn": "normalize_reasoning_effort", "args": ["false"]}
+{"fn": "normalize_reasoning_mode", "args": ["false"]}
+{"fn": "normalize_reasoning_effort", "args": ["0"]}
+{"fn": "normalize_reasoning_mode", "args": ["0"]}
+{"fn": "normalize_reasoning_effort", "args": ["on"]}
+{"fn": "normalize_reasoning_mode", "args": ["on"]}
+{"fn": "normalize_reasoning_effort", "args": ["enable"]}
+{"fn": "normalize_reasoning_mode", "args": ["enable"]}
+{"fn": "normalize_reasoning_effort", "args": ["enabled"]}
+{"fn": "normalize_reasoning_mode", "args": ["enabled"]}
+{"fn": "normalize_reasoning_effort", "args": ["true"]}
+{"fn": "normalize_reasoning_mode", "args": ["true"]}
+{"fn": "normalize_reasoning_effort", "args": ["1"]}
+{"fn": "normalize_reasoning_mode", "args": ["1"]}
+{"fn": "normalize_reasoning_effort", "args": [1.0]}
+{"fn": "normalize_reasoning_mode", "args": [1.0]}
+{"fn": "normalize_reasoning_effort", "args": [0.0]}
+{"fn": "normalize_reasoning_mode", "args": [0.0]}
+{"fn": "normalize_reasoning_effort", "args": [[]]}
+{"fn": "normalize_reasoning_mode", "args": [[]]}
+{"fn": "normalize_reasoning_effort", "args": [["low"]]}
+{"fn": "normalize_reasoning_mode", "args": [["low"]]}
+{"fn": "normalize_reasoning_effort", "args": [{}]}
+{"fn": "normalize_reasoning_mode", "args": [{}]}
+{"fn": "normalize_reasoning_effort", "args": [{"a": 1}]}
+{"fn": "normalize_reasoning_mode", "args": [{"a": 1}]}
+{"fn": "normalize_reasoning_effort", "args": ["Off"]}
+{"fn": "normalize_reasoning_mode", "args": ["Off"]}
+{"fn": "normalize_reasoning_effort", "args": [" low　"]}
+{"fn": "normalize_reasoning_mode", "args": [" low　"]}
+{"fn": "normalize_reasoning_effort", "args": ["mİnimal"]}
+{"fn": "normalize_reasoning_mode", "args": ["mİnimal"]}
+{"fn": "normalize_reasoning_effort", "args": ["K"]}
+{"fn": "normalize_reasoning_mode", "args": ["K"]}
+{"fn": "normalize_reasoning_effort", "args": ["hıgh"]}
+{"fn": "normalize_reasoning_mode", "args": ["hıgh"]}
+{"fn": "normalize_reasoning_effort", "args": [{"$int": "123456789012345678901234"}]}
+{"fn": "normalize_reasoning_mode", "args": [{"$int": "123456789012345678901234"}]}
+{"fn": "normalize_reasoning_effort", "args": [2.5]}
+{"fn": "normalize_reasoning_mode", "args": [2.5]}
+{"fn": "normalize_reasoning_effort", "args": [-0.0]}
+{"fn": "normalize_reasoning_mode", "args": [-0.0]}
+{"fn": "normalize_reasoning_effort", "args": ["OFF\n"]}
+{"fn": "normalize_reasoning_mode", "args": ["OFF\n"]}

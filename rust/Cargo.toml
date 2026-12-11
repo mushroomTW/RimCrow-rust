@@ -22,6 +22,7 @@ exclude = [
     "language-pack-ownership-rs",
     "import-check-rs",
     "workshop-selection-rs",
+    "model-capabilities-rs",
 ]
 
 [workspace.package]

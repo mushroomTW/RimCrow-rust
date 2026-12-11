@@ -1,0 +1,27 @@
+{
+  "unit": "backend/ai/def_model_capabilities.py",
+  "files": 1,
+  "fingerprint": "5e7d75b095859404",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 821,
+  "cases_hash": "3c881ad706f8baa6",
+  "coverage": {
+    "lines": 290,
+    "reached": 290,
+    "files": [
+      {
+        "file": "backend/ai/def_model_capabilities.py",
+        "lines": 290,
+        "reached": 290,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 821,
+  "dropped": 0,
+  "inapplicable": 0
+}
