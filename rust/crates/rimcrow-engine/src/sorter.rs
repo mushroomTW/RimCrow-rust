@@ -1,6 +1,6 @@
 //! 加權依賴圖拓樸排序引擎（對齊 `backend/managers/mgr_sorter.py`）。
 
-use crate::load_order::language_pack::{OwnershipConfidence, infer_language_pack_ownership};
+use crate::load_order::language_pack::infer_language_pack_ownership;
 use crate::rules::{POSITION_WEIGHT_BOTTOM, POSITION_WEIGHT_TOP, ResolvedModRules};
 use indexmap::IndexMap;
 use rimcrow_core::package_tokens::normalize_package_id;
@@ -668,7 +668,7 @@ fn tighten_language_packs(
             continue;
         };
         let ownership = infer_language_pack_ownership(asset, assets_by_id);
-        if ownership.confidence == OwnershipConfidence::Low {
+        if !ownership.confidence.is_usable() {
             continue;
         }
         let mut last_target_pos = None;

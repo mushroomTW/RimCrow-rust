@@ -1,0 +1,27 @@
+{
+  "unit": "backend/load_order/language_pack_ownership.py",
+  "files": 40,
+  "fingerprint": "c350ab86cda79afe",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 2745,
+  "cases_hash": "d5020aa933a2a8b5",
+  "coverage": {
+    "lines": 305,
+    "reached": 289,
+    "files": [
+      {
+        "file": "backend/load_order/language_pack_ownership.py",
+        "lines": 305,
+        "reached": 289,
+        "missed": "113, 142, 146, 237-241, 243-245, 284-288"
+      }
+    ]
+  },
+  "generated": 2745,
+  "dropped": 0,
+  "inapplicable": 0
+}

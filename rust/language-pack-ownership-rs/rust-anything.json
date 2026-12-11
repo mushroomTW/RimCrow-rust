@@ -1,0 +1,151 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "backend/load_order/language_pack_ownership.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "language-pack-ownership-rs",
+  "exports": [
+    {
+      "name": "get_effective_mod_type",
+      "file": "backend/load_order/language_pack_ownership.py",
+      "line": 45,
+      "params": [
+        {
+          "name": "mod",
+          "ts_type": "Record<string, unknown> | undefined",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "wide_detection",
+          "ts_type": "boolean | undefined",
+          "optional": true,
+          "rest": false,
+          "default": "None"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "is_language_pack_mod",
+      "file": "backend/load_order/language_pack_ownership.py",
+      "line": 72,
+      "params": [
+        {
+          "name": "mod",
+          "ts_type": "Record<string, unknown> | undefined",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "wide_detection",
+          "ts_type": "boolean | undefined",
+          "optional": true,
+          "rest": false,
+          "default": "None"
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "is_usable_language_pack_ownership",
+      "file": "backend/load_order/language_pack_ownership.py",
+      "line": 76,
+      "params": [
+        {
+          "name": "owner_result",
+          "ts_type": "Record<string, unknown> | undefined",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "resolve_language_pack_ownership_for_mod",
+      "file": "backend/load_order/language_pack_ownership.py",
+      "line": 315,
+      "params": [
+        {
+          "name": "language_pack",
+          "ts_type": "Record<string, unknown>",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "asset_index",
+          "ts_type": "Record<string, Record<string, unknown>>",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "user_mod_rules",
+          "ts_type": "Record<string, unknown> | undefined",
+          "optional": true,
+          "rest": false,
+          "default": "None"
+        },
+        {
+          "name": "wide_detection",
+          "ts_type": "boolean | undefined",
+          "optional": true,
+          "rest": false,
+          "default": "None"
+        }
+      ],
+      "returns": "Record<string, unknown>",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "resolve_language_pack_ownership_for_mods",
+      "file": "backend/load_order/language_pack_ownership.py",
+      "line": 406,
+      "params": [
+        {
+          "name": "mods",
+          "ts_type": "Record<string, unknown>[]",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "user_mod_rules",
+          "ts_type": "Record<string, unknown> | undefined",
+          "optional": true,
+          "rest": false,
+          "default": "None"
+        },
+        {
+          "name": "wide_detection",
+          "ts_type": "boolean | undefined",
+          "optional": true,
+          "rest": false,
+          "default": "None"
+        }
+      ],
+      "returns": "Record<string, Record<string, unknown>>",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "scaffold"
+}

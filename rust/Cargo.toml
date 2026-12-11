@@ -19,6 +19,7 @@ exclude = [
     "icon-gen",
     "redaction-rs",
     "text-decode-rs",
+    "language-pack-ownership-rs",
 ]
 
 [workspace.package]
