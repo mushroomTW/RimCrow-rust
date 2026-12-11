@@ -20,6 +20,7 @@ exclude = [
     "redaction-rs",
     "text-decode-rs",
     "language-pack-ownership-rs",
+    "import-check-rs",
 ]
 
 [workspace.package]

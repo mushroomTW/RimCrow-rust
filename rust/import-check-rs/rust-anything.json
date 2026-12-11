@@ -1,0 +1,90 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "backend/load_order/import_check.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "import-check-rs",
+  "exports": [
+    {
+      "name": "build_import_check_report",
+      "file": "backend/load_order/import_check.py",
+      "line": 348,
+      "params": [
+        {
+          "name": "parsed",
+          "ts_type": "ParsedLoadOrderData",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "installed_mods",
+          "ts_type": "Record<string, unknown>[]",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "details_by_package_id",
+          "ts_type": "Record<string, Record<string, unknown>> | undefined",
+          "optional": true,
+          "rest": false,
+          "default": "None"
+        },
+        {
+          "name": "install_sources_by_package_id",
+          "ts_type": "Record<string, Record<string, unknown>> | undefined",
+          "optional": true,
+          "rest": false,
+          "default": "None"
+        },
+        {
+          "name": "details_by_workshop_id",
+          "ts_type": "Record<string, Record<string, unknown>> | undefined",
+          "optional": true,
+          "rest": false,
+          "default": "None"
+        },
+        {
+          "name": "replacements_by_old_workshop_id",
+          "ts_type": "Record<string, Record<string, unknown>> | undefined",
+          "optional": true,
+          "rest": false,
+          "default": "None"
+        },
+        {
+          "name": "game_version",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false,
+          "default": "\"\""
+        }
+      ],
+      "returns": "Record<string, unknown>",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "ImportCheckInstalledCandidate",
+      "file": "backend/load_order/import_check.py",
+      "line": 11,
+      "reason": "class: decorated with `@dataclass`, public class attribute `name`, public class attribute `package_id`, public class attribute `path`, public class attribute `store`, public class attribute `workshop_id`"
+    },
+    {
+      "name": "ImportCheckItem",
+      "file": "backend/load_order/import_check.py",
+      "line": 26,
+      "reason": "class: decorated with `@dataclass`, public class attribute `import_source_url`, public class attribute `import_workshop_id_valid`, public class attribute `import_workshop_id`, public class attribute `installed_candidates`, public class attribute `installed_via_replacement`, public class attribute `name`, public class attribute `origin_kind`, public class attribute `original_source`, public class attribute `package_id`, public class attribute `reason_text`, public class attribute `replacement_source`, public class attribute `replacement`, public class attribute `resolved_from`, public class attribute `resolved_workshop_id`, public class attribute `row_key`, public class attribute `status`, public class attribute `target_source`, public class attribute `target_strategy`, public class attribute `target_workshop_id`, public class attribute `target_workshop_url`, public class attribute `warning`"
+    },
+    {
+      "name": "ImportCheckReport",
+      "file": "backend/load_order/import_check.py",
+      "line": 63,
+      "reason": "class: decorated with `@dataclass`, public class attribute `items`, public class attribute `summary`"
+    }
+  ]
+}
