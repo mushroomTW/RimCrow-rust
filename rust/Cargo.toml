@@ -18,6 +18,7 @@ exclude = [
     "parsers-rs",
     "icon-gen",
     "redaction-rs",
+    "text-decode-rs",
 ]
 
 [workspace.package]

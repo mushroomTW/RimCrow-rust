@@ -1,0 +1,57 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "backend/utils/text_decode.py",
+  "language": "python",
+  "kind": "pyo3",
+  "crate_name": "text-decode-rs",
+  "exports": [
+    {
+      "name": "iter_text_decoding_candidates",
+      "file": "backend/utils/text_decode.py",
+      "line": 13,
+      "params": [
+        {
+          "name": "sample",
+          "ts_type": "pybytes | undefined",
+          "optional": true,
+          "rest": false,
+          "default": "None"
+        }
+      ],
+      "returns": "tuple",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "decode_text_bytes",
+      "file": "backend/utils/text_decode.py",
+      "line": 22,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "pybytes",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "fallback_encoding",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false,
+          "default": "\"utf-8\""
+        }
+      ],
+      "returns": "tuple",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "scaffold"
+}

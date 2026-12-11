@@ -1,0 +1,27 @@
+{
+  "unit": "backend/utils/text_decode.py",
+  "files": 1,
+  "fingerprint": "e8a8f93d51e27e4b",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 907,
+  "cases_hash": "7df849503ee2d80d",
+  "coverage": {
+    "lines": 20,
+    "reached": 19,
+    "files": [
+      {
+        "file": "backend/utils/text_decode.py",
+        "lines": 20,
+        "reached": 19,
+        "missed": "28"
+      }
+    ]
+  },
+  "generated": 907,
+  "dropped": 0,
+  "inapplicable": 0
+}
