@@ -60,6 +60,16 @@ fn table_exists(conn: &Connection, table: &str) -> bool {
         != 0
 }
 
+fn column_exists(conn: &Connection, table: &str, column: &str) -> bool {
+    conn.query_row(
+        "SELECT EXISTS(SELECT 1 FROM pragma_table_info(?1) WHERE name=?2)",
+        [table, column],
+        |r| r.get::<_, i32>(0),
+    )
+    .unwrap_or(0)
+        != 0
+}
+
 fn parse_json_or_default<T: serde::de::DeserializeOwned + Default>(raw: Option<String>) -> T {
     raw.and_then(|s| serde_json::from_str(&s).ok())
         .unwrap_or_default()
@@ -221,9 +231,15 @@ pub fn import_legacy_main_db(
     if table_exists(&legacy, "groupdata") {
         let mut members_by_group: HashMap<String, Vec<(i32, String)>> = HashMap::new();
         if table_exists(&legacy, "groupmod") {
-            let mut mstmt = legacy.prepare(
-                "SELECT group_id_id, mod_id_id, sort_index FROM groupmod ORDER BY sort_index ASC",
-            )?;
+            // peewee ForeignKeyField 欄位為 `group_id` / `mod_id`；保留舊版 `*_id_id` 相容。
+            let (gcol, mcol) = if column_exists(&legacy, "groupmod", "group_id_id") {
+                ("group_id_id", "mod_id_id")
+            } else {
+                ("group_id", "mod_id")
+            };
+            let mut mstmt = legacy.prepare(&format!(
+                "SELECT {gcol}, {mcol}, sort_index FROM groupmod ORDER BY sort_index ASC"
+            ))?;
             let mrows = mstmt.query_map([], |row| {
                 Ok((
                     row.get::<_, String>(0)?,
@@ -552,5 +568,28 @@ mod tests {
         // 確認原版舊檔位元組完全未被修改
         let after_bytes = fs::read(&legacy_db_path).unwrap();
         assert_eq!(before_bytes, after_bytes);
+    }
+
+    #[test]
+    fn groupmod_with_current_peewee_columns() {
+        let dir = tempdir().unwrap();
+        let legacy_db_path = dir.path().join("mod_manager.db");
+        Connection::open(&legacy_db_path)
+            .unwrap()
+            .execute_batch(
+                "CREATE TABLE groupdata (group_id TEXT PRIMARY KEY, name TEXT, color TEXT, sort_index INTEGER, is_expanded INTEGER);
+                INSERT INTO groupdata VALUES ('g1', '基礎庫', '#00ff00', 0, 1);
+                CREATE TABLE groupmod (id INTEGER PRIMARY KEY, group_id TEXT, mod_id TEXT, sort_index INTEGER);
+                INSERT INTO groupmod (group_id, mod_id, sort_index) VALUES ('g1', 'b.mod', 1), ('g1', 'a.mod', 0);",
+            )
+            .unwrap();
+
+        let mut main_db = MainDatabase::open_in_memory().unwrap();
+        let mut report = ImportReport::default();
+        import_legacy_main_db(&legacy_db_path, &mut main_db, &mut report).unwrap();
+
+        let groups = main_db.list_groups().unwrap();
+        assert_eq!(groups.len(), 1);
+        assert_eq!(groups[0].mod_ids, vec!["a.mod", "b.mod"]);
     }
 }

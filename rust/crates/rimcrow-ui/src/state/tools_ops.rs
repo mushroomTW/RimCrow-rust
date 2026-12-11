@@ -17,6 +17,19 @@ use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 use std::time::{SystemTime, UNIX_EPOCH};
 
+/// 在資料目錄或其 `data` 子目錄（原版安裝目錄）找舊版主資料庫；原版檔名為 `mod_manager.db`。
+/// 回傳（資料目錄, 主資料庫路徑）。
+fn locate_legacy_main_db(dir: &Path) -> Option<(PathBuf, PathBuf)> {
+    [dir.to_path_buf(), dir.join("data")]
+        .into_iter()
+        .flat_map(|d| {
+            ["mod_manager.db", "rimcrow.db"]
+                .into_iter()
+                .map(move |name| (d.clone(), d.join(name)))
+        })
+        .find(|(_, db)| db.is_file())
+}
+
 impl RimCrowState {
     pub fn run_text_search(&mut self, pattern: &str) {
         let mut hits = Vec::new();
@@ -263,11 +276,11 @@ impl RimCrowState {
         }
     }
 
-    /// 單向唯讀匯入舊版 RimCrow 資料目錄或 `rimcrow.db`。
+    /// 單向唯讀匯入舊版 RimCrow 資料目錄（或其主資料庫檔 `mod_manager.db`）。
     pub fn import_legacy_data(&mut self, legacy_input: &str) {
         let input = PathBuf::from(legacy_input.trim());
         if legacy_input.trim().is_empty() || !input.exists() {
-            self.status_message = "請輸入有效的舊版 RimCrow 資料目錄或 rimcrow.db 路徑".into();
+            self.status_message = "請輸入有效的舊版 RimCrow 資料目錄或 mod_manager.db 路徑".into();
             return;
         }
         let (base_dir, db_path) = if input.is_file() {
@@ -276,7 +289,16 @@ impl RimCrowState {
                 input.clone(),
             )
         } else {
-            (input.clone(), input.join("rimcrow.db"))
+            match locate_legacy_main_db(&input) {
+                Some(found) => found,
+                None => {
+                    self.status_message = format!(
+                        "在 {} 與其 data 子目錄找不到舊版主資料庫 mod_manager.db",
+                        input.display()
+                    );
+                    return;
+                }
+            }
         };
         let Some(db) = self.db.as_mut() else {
             self.status_message = "主資料庫尚未開啟，無法執行匯入".into();
@@ -393,5 +415,31 @@ impl RimCrowState {
                 log_lines.join("\n")
             }
         )
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use tempfile::tempdir;
+
+    #[test]
+    fn locate_legacy_db_in_data_dir_or_install_dir() {
+        let dir = tempdir().unwrap();
+        assert!(locate_legacy_main_db(dir.path()).is_none());
+
+        // 原版安裝目錄：主資料庫在 data 子目錄。
+        let data = dir.path().join("data");
+        std::fs::create_dir_all(&data).unwrap();
+        std::fs::write(data.join("mod_manager.db"), b"").unwrap();
+        assert_eq!(
+            locate_legacy_main_db(dir.path()),
+            Some((data.clone(), data.join("mod_manager.db")))
+        );
+        // 直接給原版 data 目錄。
+        assert_eq!(
+            locate_legacy_main_db(&data),
+            Some((data.clone(), data.join("mod_manager.db")))
+        );
     }
 }

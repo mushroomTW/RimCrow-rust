@@ -86,7 +86,7 @@ CI（`.github/workflows/rust-ci.yml`）會在 Windows、macOS、Linux 上執行�
 | 工坊快取庫 | `%LOCALAPPDATA%\rimcrow\RimCrow\cache` | `~/Library/Caches/io.rimcrow.RimCrow` | `~/.cache/rimcrow` |
 
 - 主資料庫為 `rimcrow_v2.db`，社群規則在 `rules/communityRules.json`，使用者規則在 `rules/user_rules.json`。
-- 從原版遷移：在設定頁的舊版匯入中填入原版 `data` 目錄裡 `mod_manager.db` 檔案的完整路徑。
+- 從原版遷移：在設定頁的舊版匯入中填入原版的安裝目錄、`data` 目錄或 `mod_manager.db` 檔案路徑。
 
 ## 隱私與安全
 
