@@ -16,6 +16,29 @@ pub struct AppSettings {
     pub theme: ThemeSettings,
     pub keybindings: KeybindingOverrides,
     pub window: WindowState,
+    pub sort: SortSettings,
+}
+
+/// 自動排序設定；鍵名與預設值對齊原版 settings.py。
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SortSettings {
+    /// `classic_sort_logic` 或 `edge_enhanced_sort_logic`。
+    pub auto_sort_strategy: String,
+    pub regular_mods_follow_dependencies: bool,
+    pub language_packs_follow_targets: bool,
+    pub wide_language_pack_detection: bool,
+}
+
+impl Default for SortSettings {
+    fn default() -> Self {
+        Self {
+            auto_sort_strategy: "edge_enhanced_sort_logic".to_string(),
+            regular_mods_follow_dependencies: false,
+            language_packs_follow_targets: false,
+            wide_language_pack_detection: false,
+        }
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

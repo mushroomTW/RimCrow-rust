@@ -8,11 +8,12 @@ use rimcrow_core::{GameProfile, ModAsset};
 use rimcrow_engine::load_order::LoadOrderBackupInfo;
 use rimcrow_engine::load_order::import_check::ImportCheckReport;
 use rimcrow_engine::scanner::ModIssue;
-use rimcrow_engine::sorter::{SortConfig, SortWarning};
+use rimcrow_engine::sorter::{SortConfig, SortStrategy, SortWarning};
 use rimcrow_services::game::LogErrorGroup;
 use rimcrow_services::text_search::TextSearchHit;
 use rimcrow_services::texture_opt::TextureScanSummary;
-use rimcrow_storage::{AppPaths, AppSettings, MainDatabase, settings::load_settings};
+use rimcrow_storage::settings::{SortSettings, load_settings};
+use rimcrow_storage::{AppPaths, AppSettings, MainDatabase};
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
@@ -141,6 +142,7 @@ impl RimCrowState {
             .unwrap_or_default();
         let dark_mode = settings.theme.mode != "light";
         let locales = LocaleCatalog::load(&settings.general.language);
+        let sort_config = sort_config_from_settings(&settings.sort);
 
         let mut state = Self {
             paths,
@@ -161,7 +163,7 @@ impl RimCrowState {
             active_sort_mode: ListSortMode::Default,
             active_sort_asc: true,
             issues: Vec::new(),
-            sort_config: SortConfig::default(),
+            sort_config,
             sort_warnings: Vec::new(),
             backups: Vec::new(),
             search_hits: Vec::new(),
@@ -197,6 +199,22 @@ impl RimCrowState {
         state
     }
 
+    /// 把目前排序設定寫回設定檔，讓下次啟動沿用。
+    pub fn persist_sort_config(&mut self) {
+        let c = &self.sort_config;
+        self.settings.sort = SortSettings {
+            auto_sort_strategy: match c.strategy {
+                SortStrategy::Classic => "classic_sort_logic",
+                SortStrategy::EdgeEnhanced => "edge_enhanced_sort_logic",
+            }
+            .to_string(),
+            regular_mods_follow_dependencies: c.regular_mods_follow_dependencies,
+            language_packs_follow_targets: c.language_packs_follow_targets,
+            wide_language_pack_detection: c.wide_language_pack_detection,
+        };
+        self.save_settings();
+    }
+
     pub fn current_profile(&self) -> Option<&GameProfile> {
         self.profiles.get(self.active_profile_idx)
     }
@@ -213,6 +231,20 @@ impl RimCrowState {
             .and_then(|c| c.parent().map(|p| p.display().to_string()))
             .unwrap_or_default();
         (install, user_data)
+    }
+}
+
+/// 依設定檔建立排序設定；與原版 mgr_sorter 相同，策略值去頭尾空白後若不認得就退回經典策略。
+fn sort_config_from_settings(s: &SortSettings) -> SortConfig {
+    SortConfig {
+        strategy: if s.auto_sort_strategy.trim() == "edge_enhanced_sort_logic" {
+            SortStrategy::EdgeEnhanced
+        } else {
+            SortStrategy::Classic
+        },
+        regular_mods_follow_dependencies: s.regular_mods_follow_dependencies,
+        language_packs_follow_targets: s.language_packs_follow_targets,
+        wide_language_pack_detection: s.wide_language_pack_detection,
     }
 }
 
@@ -257,6 +289,25 @@ mod tests {
             legacy_import_summary: String::new(),
             status_message: String::new(),
             dark_mode: true,
+        }
+    }
+
+    #[test]
+    fn sort_config_defaults_match_original() {
+        let c = sort_config_from_settings(&SortSettings::default());
+        assert_eq!(c.strategy, SortStrategy::EdgeEnhanced);
+        assert!(!c.regular_mods_follow_dependencies);
+        assert!(!c.language_packs_follow_targets);
+        assert!(!c.wide_language_pack_detection);
+        for raw in ["classic_sort_logic", "unknown", ""] {
+            let s = SortSettings {
+                auto_sort_strategy: raw.into(),
+                ..SortSettings::default()
+            };
+            assert_eq!(
+                sort_config_from_settings(&s).strategy,
+                SortStrategy::Classic
+            );
         }
     }
 

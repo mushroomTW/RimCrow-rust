@@ -36,6 +36,7 @@ pub fn render_rules_backups_view(
                         .label("Classic 經典")
                         .on_click(cx.listener(|this, _, _, cx| {
                             this.state.sort_config.strategy = SortStrategy::Classic;
+                            this.state.persist_sort_config();
                             cx.notify();
                         })),
                 )
@@ -45,6 +46,7 @@ pub fn render_rules_backups_view(
                         .label("EdgeEnhanced 邊緣增強")
                         .on_click(cx.listener(|this, _, _, cx| {
                             this.state.sort_config.strategy = SortStrategy::EdgeEnhanced;
+                            this.state.persist_sort_config();
                             cx.notify();
                         })),
                 )
@@ -69,6 +71,7 @@ pub fn render_rules_backups_view(
                         .on_click(cx.listener(|this, _, _, cx| {
                             this.state.sort_config.regular_mods_follow_dependencies =
                                 !this.state.sort_config.regular_mods_follow_dependencies;
+                            this.state.persist_sort_config();
                             cx.notify();
                         })),
                 )
@@ -82,6 +85,7 @@ pub fn render_rules_backups_view(
                         .on_click(cx.listener(|this, _, _, cx| {
                             this.state.sort_config.language_packs_follow_targets =
                                 !this.state.sort_config.language_packs_follow_targets;
+                            this.state.persist_sort_config();
                             cx.notify();
                         })),
                 )
@@ -95,6 +99,7 @@ pub fn render_rules_backups_view(
                         .on_click(cx.listener(|this, _, _, cx| {
                             this.state.sort_config.wide_language_pack_detection =
                                 !this.state.sort_config.wide_language_pack_detection;
+                            this.state.persist_sort_config();
                             cx.notify();
                         })),
                 )
