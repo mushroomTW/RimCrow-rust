@@ -6,6 +6,7 @@ mod tools_ops;
 use crate::i18n::LocaleCatalog;
 use rimcrow_core::{GameProfile, ModAsset};
 use rimcrow_engine::load_order::LoadOrderBackupInfo;
+use rimcrow_engine::load_order::import_check::ImportCheckReport;
 use rimcrow_engine::scanner::ModIssue;
 use rimcrow_engine::sorter::{SortConfig, SortWarning};
 use rimcrow_services::game::LogErrorGroup;
@@ -117,6 +118,7 @@ pub struct RimCrowState {
     pub ai_messages: Vec<UiChatMessage>,
     pub ai_busy: bool,
     pub share_code_output: String,
+    pub import_check_report: Option<ImportCheckReport>,
     pub workshop_lookup_result: String,
     pub legacy_import_summary: String,
     pub status_message: String,
@@ -172,6 +174,7 @@ impl RimCrowState {
             )],
             ai_busy: false,
             share_code_output: String::new(),
+            import_check_report: None,
             workshop_lookup_result: String::new(),
             legacy_import_summary: String::new(),
             status_message: "就緒".into(),
@@ -249,6 +252,7 @@ mod tests {
             ai_messages: Vec::new(),
             ai_busy: false,
             share_code_output: String::new(),
+            import_check_report: None,
             workshop_lookup_result: String::new(),
             legacy_import_summary: String::new(),
             status_message: String::new(),
@@ -272,6 +276,11 @@ mod tests {
             st.active_ids,
             vec!["ludeon.rimworld".to_string(), "brrainz.harmony".to_string()]
         );
+        let report = st
+            .import_check_report
+            .as_ref()
+            .expect("匯入後應產生檢查報告");
+        assert_eq!(report.items.len(), 2);
     }
 
     #[test]

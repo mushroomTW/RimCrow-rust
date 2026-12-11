@@ -3,10 +3,13 @@
 use super::RimCrowState;
 use rimcrow_core::package_tokens::normalize_package_id;
 use rimcrow_core::path_utils::{TargetOs, resolve_rimworld_layout};
-use rimcrow_core::{ModInterlock, ModUserMeta};
+use rimcrow_core::{ModAssetState, ModInterlock, ModUserMeta};
+use rimcrow_engine::load_order::import_check::{
+    ImportCheckLookups, ImportCheckReport, InstalledModRef, build_import_check_report,
+};
 use rimcrow_engine::load_order::{
-    build_share_code, create_backup_and_rotate, list_backups, parse_mods_config_xml,
-    parse_share_code, write_mods_config_xml_atomic,
+    ParsedLoadOrderData, build_share_code, create_backup_and_rotate, list_backups,
+    parse_mods_config_xml, parse_share_code, write_mods_config_xml_atomic,
 };
 use rimcrow_engine::rules::{RuleContext, resolve_mod_rules};
 use rimcrow_engine::rules_store::load_rule_context;
@@ -317,6 +320,7 @@ impl RimCrowState {
     pub fn import_share_code(&mut self, code: &str) {
         match parse_share_code(code.trim()) {
             Ok(parsed) => {
+                let report = self.build_import_check(&parsed);
                 self.active_ids = parsed
                     .package_ids
                     .into_iter()
@@ -324,16 +328,50 @@ impl RimCrowState {
                     .collect();
                 self.is_dirty = true;
                 self.rebuild_inactive_and_issues();
+                let missing = report
+                    .as_ref()
+                    .map(|r| r.items.iter().filter(|i| i.status != "exact_match").count())
+                    .unwrap_or(0);
+                self.import_check_report = report;
                 self.status_message = format!(
-                    "已匯入分享碼「{}」（{} 個模組）",
+                    "已匯入分享碼「{}」（{} 個模組，{} 項需留意）",
                     parsed.list_name,
-                    self.active_ids.len()
+                    self.active_ids.len(),
+                    missing
                 );
             }
             Err(e) => {
                 self.status_message = format!("分享碼解析失敗: {e}");
             }
         }
+    }
+
+    /// 以目前環境實際存在的 Mod 建立匯入檢查報告（對應原版 `_build_import_check`）。
+    /// 工坊資料集尚未同步到 Rust 版，補全查詢先留空，只依已安裝 Mod 比對。
+    fn build_import_check(&self, parsed: &ParsedLoadOrderData) -> Option<ImportCheckReport> {
+        let installed: Vec<InstalledModRef> = self
+            .assets_by_id
+            .values()
+            .filter(|a| a.state == ModAssetState::Present)
+            .map(|a| InstalledModRef {
+                package_id: a.package_id.clone(),
+                workshop_id: a.workshop_id.clone().unwrap_or_default(),
+                name: a.name.clone(),
+                path: a.path.clone(),
+                store: a.store.clone(),
+            })
+            .collect();
+        let game_version = self
+            .current_profile()
+            .and_then(|p| p.game_version.clone())
+            .unwrap_or_default();
+        build_import_check_report(
+            parsed,
+            &installed,
+            &ImportCheckLookups::default(),
+            &game_version,
+        )
+        .ok()
     }
 
     pub fn reload_backups(&mut self) {

@@ -143,6 +143,51 @@ pub fn render_rules_backups_view(
                     app.state.share_code_output.clone()
                 }),
         )
+        .children(app.state.import_check_report.as_ref().map(|report| {
+            let count = |key: &str| report.summary.get(key).copied().unwrap_or(0);
+            div()
+                .flex()
+                .flex_col()
+                .gap_1()
+                .child(div().font_semibold().child(format!(
+                    "匯入檢查：相符 {}、僅包名相符 {}、替代版本 {}、其他版本 {}、缺少 {}、無法辨識 {}",
+                    count("exact_match"),
+                    count("package_match"),
+                    count("replacement"),
+                    count("other_version"),
+                    count("missing"),
+                    count("unknown"),
+                )))
+                .children(
+                    report
+                        .items
+                        .iter()
+                        .filter(|item| item.status != "exact_match")
+                        .take(30)
+                        .map(|item| {
+                            let status = match item.status.as_str() {
+                                "package_match" => "僅包名相符",
+                                "replacement" => "替代版本",
+                                "other_version" => "其他版本",
+                                "missing" => "缺少",
+                                "unknown" => "無法辨識",
+                                other => other,
+                            };
+                            let label = if item.name.is_empty() {
+                                item.package_id.clone()
+                            } else {
+                                format!("{}（{}）", item.name, item.package_id)
+                            };
+                            div()
+                                .text_xs()
+                                .child(format!("[{status}] {label}"))
+                                .children(
+                                    (!item.reason_text.is_empty())
+                                        .then(|| div().pl_2().child(item.reason_text.clone())),
+                                )
+                        }),
+                )
+        }))
         .child(
             div()
                 .font_semibold()

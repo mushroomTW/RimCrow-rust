@@ -1,6 +1,7 @@
 //! 載入順序解析、寫入、分享碼編解碼、備份輪換與語言包歸屬推斷。
 
 pub mod backup;
+pub mod import_check;
 pub mod language_pack;
 pub mod parsers;
 pub mod share_code;
