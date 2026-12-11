@@ -11,6 +11,7 @@ use gpui_component::input::Input;
 use gpui_component::{ActiveTheme as _, Sizable as _, StyledExt as _};
 use rimcrow_ai::contracts::{AiProvider, ChatMessage, EndpointMode, ReasoningMode};
 use rimcrow_ai::gateway::{AiCallConfig, complete_chat};
+use rimcrow_ai::model_capabilities::resolved_max_output_tokens;
 use rimcrow_services::network::{ProxyConfig, ProxyMode, build_http_client};
 
 fn dispatch_ai_prompt(this: &mut RimCrowApp, user_prompt: String, cx: &mut Context<RimCrowApp>) {
@@ -40,7 +41,12 @@ fn dispatch_ai_prompt(this: &mut RimCrowApp, user_prompt: String, cx: &mut Conte
         endpoint_mode: EndpointMode::Auto,
         reasoning_mode: ReasoningMode::Auto,
         temperature: this.state.settings.ai.temperature,
-        max_output_tokens: this.state.settings.ai.max_output_tokens,
+        max_output_tokens: Some(resolved_max_output_tokens(
+            &this.state.settings.ai.provider,
+            &this.state.settings.ai.model,
+            &this.state.settings.ai.base_url,
+            this.state.settings.ai.max_output_tokens,
+        )),
     };
     let proxy_cfg = if this.state.settings.network.use_proxy_on_ai {
         ProxyConfig {
