@@ -1,6 +1,7 @@
 //! 排序策略、規則警告、備份輪換與 `RC-` 分享碼視圖。
 
-use crate::state::{COMMUNITY_RULES_URL, commit_downloaded_community_rules, shared_runtime};
+use crate::state::external_data::{ExternalDataKind, commit_external_data, staged_path};
+use crate::state::shared_runtime;
 use crate::views::RimCrowApp;
 use gpui::{Context, IntoElement, ParentElement as _, Styled as _, div};
 use gpui_component::button::{Button, ButtonVariants as _};
@@ -8,8 +9,99 @@ use gpui_component::input::Input;
 use gpui_component::{ActiveTheme as _, Sizable as _, StyledExt as _};
 use rimcrow_engine::sorter::SortStrategy;
 use rimcrow_services::network::{
-    ProxyConfig, ProxyMode, build_http_client, download_file_atomic, github_blob_to_raw_url,
+    GithubMirror, ProxyConfig, ProxyMode, build_http_client, download_with_fallbacks,
+    github_download_candidates,
 };
+
+/// 下載並提交一項外部資料（對應原版 `update_external_db`）；下載與匯入都在背景執行。
+fn start_external_update(
+    this: &mut RimCrowApp,
+    kind: ExternalDataKind,
+    cx: &mut Context<RimCrowApp>,
+) {
+    let Some(paths) = this.state.paths.clone() else {
+        this.state.status_message = format!("找不到資料目錄，無法更新{}", kind.label());
+        cx.notify();
+        return;
+    };
+    let settings = &this.state.settings;
+    let mirrors: Vec<GithubMirror> = settings
+        .external_data
+        .github_mirrors
+        .iter()
+        .map(|m| GithubMirror {
+            id: m.id.clone(),
+            label: m.label.clone(),
+            url_template: m.url_template.clone(),
+            url_mode: m.url_mode.clone(),
+            enabled: m.enabled,
+        })
+        .collect();
+    let candidates = github_download_candidates(
+        &kind.url(settings),
+        &settings.external_data.github_mirror_id,
+        &mirrors,
+    );
+    let proxy_cfg = ProxyConfig {
+        mode: ProxyMode::from_str_lossy(&settings.network.proxy_mode),
+        custom_url: settings.network.proxy_url.clone(),
+    };
+    let target = kind.target(&paths);
+    let cache_db = paths.workshop_cache_db_path();
+    this.state.status_message = format!("{}開始更新...", kind.label());
+    cx.notify();
+    cx.spawn(async move |weak_this, cx| {
+        let res = shared_runtime()
+            .spawn(async move {
+                let staged = staged_path(&target);
+                let client = build_http_client(&proxy_cfg, 300).map_err(|e| e.to_string())?;
+                download_with_fallbacks(&client, &candidates, &staged)
+                    .await
+                    .map_err(|e| format!("下載失敗: {e}"))?;
+                tokio::task::spawn_blocking(move || {
+                    commit_external_data(kind, &staged, &target, &cache_db)
+                })
+                .await
+                .map_err(|e| e.to_string())?
+            })
+            .await;
+        let msg = match res {
+            Ok(Ok(summary)) => format!("{}更新完畢（{summary}）", kind.label()),
+            Ok(Err(e)) => format!("{}更新失敗: {e}", kind.label()),
+            Err(e) => format!("背景任務失敗: {e}"),
+        };
+        let _ = weak_this.update(cx, |app, cx| {
+            app.state.status_message = msg;
+            cx.notify();
+        });
+    })
+    .detach();
+}
+
+fn update_button_id(kind: ExternalDataKind) -> &'static str {
+    match kind {
+        ExternalDataKind::CommunityRules => "update-community-rules",
+        ExternalDataKind::WorkshopDb => "update-workshop-db",
+        ExternalDataKind::InsteadDb => "update-instead-db",
+        ExternalDataKind::MultiplayerCompatibility => "update-mp-compat",
+    }
+}
+
+/// 鏡像選項依序循環：直連 → 自動 → 各自訂節點。
+fn next_mirror_selection(current: &str, custom_ids: &[String]) -> String {
+    let mut options = vec!["direct".to_string(), "auto".to_string()];
+    options.extend(custom_ids.iter().cloned());
+    let pos = options.iter().position(|o| o == current).unwrap_or(0);
+    options[(pos + 1) % options.len()].clone()
+}
+
+fn mirror_label(selection: &str) -> String {
+    match selection {
+        "direct" | "" => "直連".into(),
+        "auto" => "自動（GH-Proxy）".into(),
+        other => other.into(),
+    }
+}
 
 pub fn render_rules_backups_view(
     app: &RimCrowApp,
@@ -21,6 +113,7 @@ pub fn render_rules_backups_view(
     let follow_deps = app.state.sort_config.regular_mods_follow_dependencies;
     let follow_lang = app.state.sort_config.language_packs_follow_targets;
     let wide_lang = app.state.sort_config.wide_language_pack_detection;
+    let mirror_selection = app.state.settings.external_data.github_mirror_id.clone();
 
     div()
         .flex()
@@ -108,56 +201,6 @@ pub fn render_rules_backups_view(
                         })),
                 )
                 .child(
-                    Button::new("update-community-rules")
-                        .small()
-                        .label("更新社群規則庫")
-                        .on_click(cx.listener(|this, _, _, cx| {
-                            let Some(target) =
-                                this.state.paths.as_ref().map(|p| p.community_rules_path())
-                            else {
-                                this.state.status_message = "找不到資料目錄，無法更新社群規則庫".into();
-                                cx.notify();
-                                return;
-                            };
-                            let proxy_cfg = ProxyConfig {
-                                mode: ProxyMode::from_str_lossy(
-                                    &this.state.settings.network.proxy_mode,
-                                ),
-                                custom_url: this.state.settings.network.proxy_url.clone(),
-                            };
-                            this.state.status_message = "社群規則庫開始更新...".into();
-                            cx.notify();
-                            cx.spawn(async move |weak_this, cx| {
-                                let staged = target.with_extension("json.download");
-                                let res = shared_runtime()
-                                    .spawn({
-                                        let staged = staged.clone();
-                                        async move {
-                                            let client = build_http_client(&proxy_cfg, 120)?;
-                                            let url = github_blob_to_raw_url(COMMUNITY_RULES_URL);
-                                            download_file_atomic(&client, &url, &staged).await
-                                        }
-                                    })
-                                    .await;
-                                let msg = match res {
-                                    Ok(Ok(_)) => {
-                                        match commit_downloaded_community_rules(&staged, &target) {
-                                            Ok(n) => format!("社群規則庫更新完畢（{n} 條規則）"),
-                                            Err(e) => format!("社群規則庫更新失敗: {e}"),
-                                        }
-                                    }
-                                    Ok(Err(e)) => format!("社群規則庫下載失敗: {e}"),
-                                    Err(e) => format!("背景任務失敗: {e}"),
-                                };
-                                let _ = weak_this.update(cx, |app, cx| {
-                                    app.state.status_message = msg;
-                                    cx.notify();
-                                });
-                            })
-                            .detach();
-                        })),
-                )
-                .child(
                     Button::new("gen-share-code")
                         .small()
                         .primary()
@@ -167,6 +210,39 @@ pub fn render_rules_backups_view(
                             cx.notify();
                         })),
                 ),
+        )
+        .child(
+            ExternalDataKind::ALL.into_iter().fold(
+                div()
+                    .flex()
+                    .items_center()
+                    .gap_2()
+                    .child(div().font_semibold().child("外部資料：")),
+                |row, kind| {
+                    row.child(
+                        Button::new(update_button_id(kind))
+                            .small()
+                            .label(format!("更新{}", kind.label()))
+                            .on_click(cx.listener(move |this, _, _, cx| {
+                                start_external_update(this, kind, cx);
+                            })),
+                    )
+                },
+            )
+            .child(
+                Button::new("toggle-github-mirror")
+                    .small()
+                    .label(format!("GitHub 鏡像: {}", mirror_label(&mirror_selection)))
+                    .on_click(cx.listener(|this, _, _, cx| {
+                        let ext = &this.state.settings.external_data;
+                        let ids: Vec<String> =
+                            ext.github_mirrors.iter().map(|m| m.id.clone()).collect();
+                        let next = next_mirror_selection(&ext.github_mirror_id, &ids);
+                        this.state.settings.external_data.github_mirror_id = next;
+                        this.state.save_settings();
+                        cx.notify();
+                    })),
+            ),
         )
         .child(
             div()

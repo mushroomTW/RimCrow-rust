@@ -56,6 +56,21 @@ impl AppPaths {
         self.data_dir.join("rules").join("user_rules.json")
     }
 
+    /// 社群工坊資料庫，對齊原版 `DATA_DIR / "steamDB.json"`。
+    pub fn community_workshop_db_path(&self) -> PathBuf {
+        self.data_dir.join("steamDB.json")
+    }
+
+    /// 替代 Mod 資料庫，對齊原版 `DATA_DIR / "replacements.json.gz"`。
+    pub fn community_instead_db_path(&self) -> PathBuf {
+        self.data_dir.join("replacements.json.gz")
+    }
+
+    /// Multiplayer 官方相容表，對齊原版 `DATA_DIR / "multiplayerCompatibility.json"`。
+    pub fn multiplayer_compatibility_path(&self) -> PathBuf {
+        self.data_dir.join("multiplayerCompatibility.json")
+    }
+
     pub fn workshop_cache_db_path(&self) -> PathBuf {
         self.cache_dir.join("workshop_cache.db")
     }

@@ -180,20 +180,270 @@ pub async fn fetch_latest_github_release(
     })
 }
 
-/// 原版 `_github_download_candidates` 的直連部分：GitHub 網頁的 `/blob/` 網址改走 raw.githubusercontent.com。
-pub fn github_blob_to_raw_url(url: &str) -> String {
-    let trimmed = url.trim();
-    for host in ["https://github.com/", "https://www.github.com/"] {
-        if let Some(rest) = trimmed.strip_prefix(host)
-            && rest.contains("/blob/")
-        {
-            return format!(
-                "https://raw.githubusercontent.com/{}",
-                rest.replacen("/blob/", "/", 1)
-            );
+/// 原版允許改走鏡像的 GitHub 下載主機。
+const GITHUB_DOWNLOAD_HOSTS: [&str; 8] = [
+    "github.com",
+    "www.github.com",
+    "raw.githubusercontent.com",
+    "codeload.github.com",
+    "api.github.com",
+    "gist.github.com",
+    "gist.githubusercontent.com",
+    "media.githubusercontent.com",
+];
+
+/// 原版每次下載最多嘗試的鏡像數。
+const GITHUB_MIRROR_MAX_CANDIDATES: usize = 3;
+
+/// GitHub 下載鏡像節點（原版 `github_mirrors` 的自訂節點；網址樣板含一個 `{url}`）。
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct GithubMirror {
+    pub id: String,
+    #[serde(default)]
+    pub label: String,
+    pub url_template: String,
+    /// `full_url`、`github_host_path` 或 `github_path`。
+    #[serde(default = "default_url_mode")]
+    pub url_mode: String,
+    #[serde(default = "default_true")]
+    pub enabled: bool,
+}
+
+fn default_url_mode() -> String {
+    "full_url".into()
+}
+
+fn default_true() -> bool {
+    true
+}
+
+/// 原版內建的 GH-Proxy 節點與其支援的下載類型。
+fn builtin_mirror() -> (GithubMirror, &'static [&'static str]) {
+    (
+        GithubMirror {
+            id: "gh_proxy".into(),
+            label: "GH-Proxy".into(),
+            url_template: "https://gh-proxy.org/{url}".into(),
+            url_mode: "full_url".into(),
+            enabled: true,
+        },
+        &[
+            "raw",
+            "archive",
+            "release_asset",
+            "api",
+            "gist",
+            "git_clone",
+        ],
+    )
+}
+
+/// 原版 `normalize_github_mirrors` 的驗證：ID 限英數、底線與短橫線且不可為 direct/auto 或重複；
+/// 樣板必須是 HTTPS、恰含一個 `{url}`、不含登入資訊或片段。不合格的節點直接略過。
+pub fn valid_custom_mirrors(raw: &[GithubMirror]) -> Vec<GithubMirror> {
+    let mut seen = std::collections::HashSet::new();
+    raw.iter()
+        .filter_map(|item| {
+            let id = item.id.trim().to_lowercase();
+            let template = item.url_template.trim();
+            let id_ok = !id.is_empty()
+                && id
+                    .chars()
+                    .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_' || c == '-')
+                && id != "direct"
+                && id != "auto";
+            let rest = template.replace("{url}", "");
+            let probe = template.replace("{url}", "https://github.com/example/repo");
+            let template_ok = template.matches("{url}").count() == 1
+                && !rest.contains(['{', '}', '\r', '\n'])
+                && reqwest::Url::parse(&probe).is_ok_and(|u| {
+                    u.scheme() == "https"
+                        && u.host_str().is_some()
+                        && u.username().is_empty()
+                        && u.password().is_none()
+                        && u.fragment().is_none()
+                });
+            (id_ok && template_ok && seen.insert(id.clone())).then(|| GithubMirror {
+                id,
+                url_template: template.to_string(),
+                ..item.clone()
+            })
+        })
+        .collect()
+}
+
+/// 原版 `github_url_capability`：判斷 GitHub 網址的下載類型。
+pub fn github_url_capability(url: &str) -> Option<&'static str> {
+    let parsed = reqwest::Url::parse(url).ok()?;
+    if parsed.scheme() != "https" || !parsed.username().is_empty() || parsed.password().is_some() {
+        return None;
+    }
+    let host = parsed.host_str().unwrap_or("").to_ascii_lowercase();
+    let path = parsed.path();
+    match host.as_str() {
+        "api.github.com" => return Some("api"),
+        "raw.githubusercontent.com" => return Some("raw"),
+        "codeload.github.com" => return Some("archive"),
+        "gist.githubusercontent.com" => return Some("gist"),
+        "gist.github.com" => {
+            let parts: Vec<&str> = path.split('/').collect();
+            let is_raw = parts.len() >= 4
+                && !parts[1].is_empty()
+                && !parts[2].is_empty()
+                && parts[3] == "raw";
+            return Some(if is_raw { "gist" } else { "web" });
+        }
+        "media.githubusercontent.com" => return Some("lfs_media"),
+        "github.com" | "www.github.com" => {}
+        _ => return None,
+    }
+    Some(if path.contains("/releases/download/") {
+        "release_asset"
+    } else if path.contains("/archive/") {
+        "archive"
+    } else if path.ends_with("/info/refs") || path.contains("/git-upload-pack") {
+        "git_clone"
+    } else if path.contains("/raw/") {
+        "raw"
+    } else {
+        "web"
+    })
+}
+
+/// 原版 `_render_mirror_url`。
+fn render_mirror_url(template: &str, target: &str, url_mode: &str) -> String {
+    let value = match url_mode {
+        "github_host_path" => {
+            let lower = target.to_ascii_lowercase();
+            ["https://", "http://"]
+                .iter()
+                .find(|p| lower.starts_with(*p))
+                .map_or(target.to_string(), |p| target[p.len()..].to_string())
+        }
+        "github_path" => {
+            let Ok(parsed) = reqwest::Url::parse(target) else {
+                return String::new();
+            };
+            if !matches!(parsed.host_str(), Some("github.com" | "www.github.com")) {
+                return String::new();
+            }
+            let mut value = parsed.path().trim_start_matches('/').to_string();
+            if let Some(q) = parsed.query().filter(|q| !q.is_empty()) {
+                value.push('?');
+                value.push_str(q);
+            }
+            value
+        }
+        _ => target.to_string(),
+    };
+    template.replace("{url}", &value)
+}
+
+/// 原版 `get_mirror_candidates`／`get_effective_mirrors`（不含動態節點目錄、健康探測與冷卻）：
+/// `direct` 不用鏡像；`auto` 只用內建節點（自訂節點沒有探測結果時不算健康）；
+/// 其他值依節點 ID 或 `origin:id` 選定單一節點。
+fn mirror_candidates(
+    url: &str,
+    capability: &str,
+    selection: &str,
+    custom: &[GithubMirror],
+) -> Vec<String> {
+    let selection = match selection.trim().to_lowercase() {
+        s if s.is_empty() => "direct".to_string(),
+        s => s,
+    };
+    if selection == "direct" {
+        return Vec::new();
+    }
+    let (builtin, builtin_support) = builtin_mirror();
+    let mut nodes: Vec<(bool, GithubMirror)> = Vec::new();
+    if builtin_support.contains(&capability) {
+        nodes.push((true, builtin));
+    }
+    nodes.extend(valid_custom_mirrors(custom).into_iter().map(|m| (false, m)));
+    let mut selected: Vec<(bool, GithubMirror)> = nodes
+        .into_iter()
+        .filter(|(is_builtin, node)| {
+            let origin = if *is_builtin { "builtin" } else { "custom" };
+            let chosen = selection == "auto"
+                || selection == node.id
+                || selection == format!("{origin}:{}", node.id);
+            let healthy = *is_builtin || selection != "auto";
+            node.enabled && chosen && healthy
+        })
+        .collect();
+    selected.sort_by(|(a_builtin, a), (b_builtin, b)| {
+        b_builtin.cmp(a_builtin).then_with(|| a.label.cmp(&b.label))
+    });
+    let mut candidates: Vec<String> = Vec::new();
+    for (_, node) in selected {
+        let rendered = render_mirror_url(&node.url_template, url, &node.url_mode);
+        if !rendered.is_empty() && rendered != url && !candidates.contains(&rendered) {
+            candidates.push(rendered);
         }
     }
-    trimmed.to_string()
+    candidates.truncate(GITHUB_MIRROR_MAX_CANDIDATES);
+    candidates
+}
+
+/// 原版 `_github_download_candidates`：GitHub 網頁的 `/blob/` 網址改走 raw.githubusercontent.com，
+/// 可走鏡像的類型先排鏡像、最後才是原網址。非 GitHub 網址原樣回傳。
+pub fn github_download_candidates(
+    url: &str,
+    selection: &str,
+    custom: &[GithubMirror],
+) -> Vec<String> {
+    let original = url.trim();
+    if original.is_empty() {
+        return Vec::new();
+    }
+    let Ok(mut parsed) = reqwest::Url::parse(original) else {
+        return vec![original.to_string()];
+    };
+    let host = parsed.host_str().unwrap_or("").to_ascii_lowercase();
+    if parsed.scheme() != "https"
+        || !parsed.username().is_empty()
+        || parsed.password().is_some()
+        || !GITHUB_DOWNLOAD_HOSTS.contains(&host.as_str())
+    {
+        return vec![original.to_string()];
+    }
+    let mut target = original.to_string();
+    if (host == "github.com" || host == "www.github.com") && parsed.path().contains("/blob/") {
+        let path = parsed.path().replacen("/blob/", "/", 1);
+        parsed.set_path(&path);
+        if parsed.set_host(Some("raw.githubusercontent.com")).is_ok() {
+            target = parsed.to_string();
+        }
+    }
+    let capability = github_url_capability(&target).unwrap_or("");
+    if !["raw", "archive", "release_asset", "gist", "lfs_media"].contains(&capability) {
+        return vec![target];
+    }
+    let mut candidates = mirror_candidates(&target, capability, selection, custom);
+    candidates.push(target);
+    candidates
+}
+
+/// 依序嘗試候選網址下載，任一成功即停止；全部失敗時回傳最後一個錯誤。回傳實際使用的網址與位元組數。
+pub async fn download_with_fallbacks(
+    client: &Client,
+    candidates: &[String],
+    dest: &Path,
+) -> Result<(String, u64), ServiceError> {
+    let mut last_err = None;
+    for url in candidates {
+        match download_file_atomic(client, url, dest).await {
+            Ok(n) => return Ok((url.clone(), n)),
+            Err(e) => last_err = Some(e),
+        }
+    }
+    Err(last_err.unwrap_or_else(|| {
+        ServiceError::Io(std::io::Error::new(
+            std::io::ErrorKind::InvalidInput,
+            "沒有可用的下載網址",
+        ))
+    }))
 }
 
 /// 非同步分塊串流下載檔案至指定路徑（逐塊寫入 `.download.tmp` 後原子重命名，不整檔載入記憶體）。
@@ -237,14 +487,45 @@ mod tests {
     }
 
     #[test]
-    fn github_blob_url_becomes_raw() {
+    fn github_candidates_follow_original_rules() {
+        let blob =
+            "https://github.com/RimSort/Community-Rules-Database/blob/main/communityRules.json";
+        let raw = "https://raw.githubusercontent.com/RimSort/Community-Rules-Database/main/communityRules.json";
+        assert_eq!(github_download_candidates(blob, "direct", &[]), vec![raw]);
         assert_eq!(
-            github_blob_to_raw_url(
-                "https://github.com/RimSort/Community-Rules-Database/blob/main/communityRules.json"
-            ),
-            "https://raw.githubusercontent.com/RimSort/Community-Rules-Database/main/communityRules.json"
+            github_download_candidates(blob, "auto", &[]),
+            vec![format!("https://gh-proxy.org/{raw}"), raw.to_string()]
         );
-        let other = "https://example.com/a/blob/b.json";
-        assert_eq!(github_blob_to_raw_url(other), other);
+        let custom = GithubMirror {
+            id: "mine".into(),
+            label: "Mine".into(),
+            url_template: "https://m.example.com/{url}".into(),
+            url_mode: "github_host_path".into(),
+            enabled: true,
+        };
+        // 自訂節點沒有健康探測結果，只有被明確選定時才使用。
+        let only_custom = std::slice::from_ref(&custom);
+        assert_eq!(
+            github_download_candidates(blob, "auto", only_custom).len(),
+            2
+        );
+        assert_eq!(
+            github_download_candidates(blob, "custom:mine", only_custom),
+            vec![
+                format!("https://m.example.com/{}", &raw["https://".len()..]),
+                raw.to_string()
+            ]
+        );
+        let other =
+            "https://bot.rimworldmultiplayer.com/mod-compatibility?version=1.1&format=metadata";
+        assert_eq!(github_download_candidates(other, "auto", &[]), vec![other]);
+        // 網頁類型不走鏡像。
+        let web = "https://github.com/a/b";
+        assert_eq!(github_download_candidates(web, "auto", &[]), vec![web]);
+        assert_eq!(
+            github_url_capability("https://gist.github.com/u/abc/raw/x"),
+            Some("gist")
+        );
+        assert_eq!(github_url_capability("http://github.com/a/b"), None);
     }
 }

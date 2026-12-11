@@ -17,6 +17,62 @@ pub struct AppSettings {
     pub keybindings: KeybindingOverrides,
     pub window: WindowState,
     pub sort: SortSettings,
+    pub external_data: ExternalDataSettings,
+}
+
+/// 外部資料下載設定；網址與鏡像鍵名、預設值對齊原版 settings.py。
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ExternalDataSettings {
+    pub community_rules_url: String,
+    pub community_workshop_db_url: String,
+    pub community_instead_db_url: String,
+    pub multiplayer_compatibility_url: String,
+    /// `direct`、`auto` 或鏡像節點 ID。
+    pub github_mirror_id: String,
+    /// 使用者自訂 GitHub 鏡像節點。
+    pub github_mirrors: Vec<GithubMirrorSetting>,
+}
+
+impl Default for ExternalDataSettings {
+    fn default() -> Self {
+        Self {
+            community_rules_url:
+                "https://github.com/RimSort/Community-Rules-Database/blob/main/communityRules.json"
+                    .into(),
+            community_workshop_db_url:
+                "https://github.com/RimSort/Steam-Workshop-Database/blob/main/steamDB.json".into(),
+            community_instead_db_url:
+                "https://github.com/emipa606/UseThisInstead/blob/main/replacements.json.gz".into(),
+            multiplayer_compatibility_url:
+                "https://bot.rimworldmultiplayer.com/mod-compatibility?version=1.1&format=metadata"
+                    .into(),
+            github_mirror_id: "direct".into(),
+            github_mirrors: Vec::new(),
+        }
+    }
+}
+
+/// 自訂 GitHub 鏡像節點；`url_template` 需含一個 `{url}`。
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct GithubMirrorSetting {
+    pub id: String,
+    #[serde(default)]
+    pub label: String,
+    pub url_template: String,
+    /// `full_url`、`github_host_path` 或 `github_path`。
+    #[serde(default = "default_mirror_url_mode")]
+    pub url_mode: String,
+    #[serde(default = "default_true")]
+    pub enabled: bool,
+}
+
+fn default_mirror_url_mode() -> String {
+    "full_url".into()
+}
+
+fn default_true() -> bool {
+    true
 }
 
 /// 自動排序設定；鍵名與預設值對齊原版 settings.py。

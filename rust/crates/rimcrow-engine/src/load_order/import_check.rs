@@ -334,7 +334,7 @@ fn normalize_workshop_id_with(
     Ok(value)
 }
 
-fn normalize_workshop_id(v: &Value) -> Result<String, String> {
+pub(crate) fn normalize_workshop_id(v: &Value) -> Result<String, String> {
     normalize_workshop_id_with(v, false, 1, None)
 }
 

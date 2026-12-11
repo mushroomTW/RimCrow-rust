@@ -1,6 +1,7 @@
 //! RimCrow 原生 Rust 資料儲存層（SQLite WAL + FTS5 + `settings.toml`）。
 
 pub mod db;
+pub mod external_data;
 pub mod migrations;
 pub mod paths;
 pub mod settings;

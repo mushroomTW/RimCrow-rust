@@ -5,6 +5,8 @@ pub mod rules;
 pub mod rules_store;
 pub mod scanner;
 pub mod sorter;
+pub mod workshop_lookup;
+pub mod workshop_selection;
 
 use thiserror::Error;
 

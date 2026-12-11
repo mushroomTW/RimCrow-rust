@@ -1,6 +1,7 @@
 //! 模組掃描、排序、載入順序儲存、備份還原、分享碼與遊戲啟動操作。
 
 use super::RimCrowState;
+use super::external_data::CacheSource;
 use rimcrow_core::package_tokens::normalize_package_id;
 use rimcrow_core::path_utils::{TargetOs, resolve_rimworld_layout};
 use rimcrow_core::{ModAssetState, ModInterlock, ModUserMeta};
@@ -15,7 +16,13 @@ use rimcrow_engine::rules::{RuleContext, resolve_mod_rules};
 use rimcrow_engine::rules_store::load_rule_context;
 use rimcrow_engine::scanner::{ScanSource, analyze_load_order, scan_mods_parallel};
 use rimcrow_engine::sorter::sort_mods;
+use rimcrow_engine::workshop_lookup::{
+    install_sources_by_package_ids, replacements_by_old_workshop_id,
+    workshop_details_by_package_ids, workshop_details_by_workshop_ids,
+};
 use rimcrow_services::game::launch_rimworld;
+use rimcrow_storage::WorkshopCacheDb;
+use serde_json::json;
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 
@@ -365,13 +372,60 @@ impl RimCrowState {
             .current_profile()
             .and_then(|p| p.game_version.clone())
             .unwrap_or_default();
-        build_import_check_report(
-            parsed,
-            &installed,
-            &ImportCheckLookups::default(),
-            &game_version,
-        )
-        .ok()
+        let lookups = self.import_check_lookups(parsed, &game_version);
+        build_import_check_report(parsed, &installed, &lookups, &game_version).ok()
+    }
+
+    /// 原版 `_build_import_check` 的查表：任一查詢失敗時該項退回空表，不影響其餘檢查。
+    fn import_check_lookups(
+        &self,
+        parsed: &ParsedLoadOrderData,
+        game_version: &str,
+    ) -> ImportCheckLookups {
+        let Some(db) = self
+            .paths
+            .as_ref()
+            .and_then(|p| WorkshopCacheDb::open(&p.workshop_cache_db_path()).ok())
+        else {
+            return ImportCheckLookups::default();
+        };
+        let src = CacheSource(&db);
+        let assets: Vec<_> = self
+            .assets_by_id
+            .values()
+            .map(|a| {
+                json!({
+                    "package_id": a.package_id,
+                    "workshop_id": a.workshop_id,
+                    "url": a.url,
+                    "name": a.name,
+                    "supported_versions": a.supported_versions,
+                    "state": a.state.as_str(),
+                })
+            })
+            .collect();
+        ImportCheckLookups {
+            details_by_package_id: workshop_details_by_package_ids(
+                &src,
+                &parsed.package_ids,
+                game_version,
+            )
+            .unwrap_or_default(),
+            install_sources_by_package_id: install_sources_by_package_ids(
+                &src,
+                &parsed.package_ids,
+                &assets,
+                game_version,
+            )
+            .unwrap_or_default(),
+            details_by_workshop_id: workshop_details_by_workshop_ids(&src, &parsed.workshop_ids)
+                .unwrap_or_default(),
+            replacements_by_old_workshop_id: replacements_by_old_workshop_id(
+                &src,
+                &parsed.workshop_ids,
+            )
+            .unwrap_or_default(),
+        }
     }
 
     pub fn reload_backups(&mut self) {

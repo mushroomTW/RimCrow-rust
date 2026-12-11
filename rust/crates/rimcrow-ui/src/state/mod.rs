@@ -1,9 +1,8 @@
 //! RimCrow GPUI 應用程式核心狀態模組（拆分為核心狀態、Mod 操作與工具／設定操作）。
 
+pub mod external_data;
 mod mod_ops;
 mod tools_ops;
-
-pub use tools_ops::{COMMUNITY_RULES_URL, commit_downloaded_community_rules};
 
 use crate::i18n::LocaleCatalog;
 use rimcrow_core::{GameProfile, ModAsset};
@@ -131,6 +130,10 @@ pub struct RimCrowState {
 impl RimCrowState {
     pub fn bootstrap() -> Self {
         let paths = AppPaths::resolve(None).ok();
+        if let Some(p) = paths.clone() {
+            // 與原版啟動時的背景預熱相同：資料檔有變動才重新匯入工坊快取庫。
+            std::thread::spawn(move || external_data::rebuild_external_caches(&p));
+        }
         let settings = paths
             .as_ref()
             .and_then(|p| load_settings(&p.settings_toml_path()).ok())

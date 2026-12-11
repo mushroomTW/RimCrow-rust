@@ -109,6 +109,10 @@ impl WorkshopCacheDb {
         &self.conn
     }
 
+    pub fn conn_mut(&mut self) -> &mut Connection {
+        &mut self.conn
+    }
+
     pub fn upsert_manifest(
         &self,
         workshop_id: &str,

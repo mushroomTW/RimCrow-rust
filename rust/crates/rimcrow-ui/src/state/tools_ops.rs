@@ -3,7 +3,6 @@
 use super::{AI_KEYRING_ACCOUNT, RimCrowState};
 use rimcrow_core::GameProfile;
 use rimcrow_core::package_tokens::normalize_package_id;
-use rimcrow_engine::rules_store::prepare_community_rules;
 use rimcrow_legacy_import::{
     ImportReport, import_legacy_main_db, import_legacy_settings_json, import_legacy_workshop_cache,
 };
@@ -17,24 +16,6 @@ use rimcrow_storage::{WorkshopCacheDb, settings::save_settings_atomic};
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 use std::time::{SystemTime, UNIX_EPOCH};
-
-/// 原版 settings.py 的 `community_rules_url` 預設值。
-pub const COMMUNITY_RULES_URL: &str =
-    "https://github.com/RimSort/Community-Rules-Database/blob/main/communityRules.json";
-
-/// 驗證已下載的社群規則檔，通過才取代正式檔；失敗時刪除暫存檔並保留舊檔。回傳規則數量。
-pub fn commit_downloaded_community_rules(staged: &Path, target: &Path) -> Result<usize, String> {
-    match prepare_community_rules(staged) {
-        Ok(rules) => {
-            std::fs::rename(staged, target).map_err(|e| format!("取代規則檔失敗: {e}"))?;
-            Ok(rules.len())
-        }
-        Err(e) => {
-            let _ = std::fs::remove_file(staged);
-            Err(format!("下載內容不是有效的社群規則: {e}"))
-        }
-    }
-}
 
 impl RimCrowState {
     pub fn run_text_search(&mut self, pattern: &str) {
@@ -412,36 +393,5 @@ impl RimCrowState {
                 log_lines.join("\n")
             }
         )
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use tempfile::tempdir;
-
-    #[test]
-    fn downloaded_rules_replace_only_when_valid() {
-        let dir = tempdir().unwrap();
-        let target = dir.path().join("communityRules.json");
-        let staged = dir.path().join("communityRules.json.download");
-        std::fs::write(&target, r#"{"old.mod": {}}"#).unwrap();
-
-        std::fs::write(&staged, "<html>not json</html>").unwrap();
-        assert!(commit_downloaded_community_rules(&staged, &target).is_err());
-        assert!(!staged.exists());
-        assert_eq!(
-            std::fs::read_to_string(&target).unwrap(),
-            r#"{"old.mod": {}}"#
-        );
-
-        std::fs::write(
-            &staged,
-            r#"{"timestamp": 1, "rules": {"a.mod": {}, "b.mod": {}}}"#,
-        )
-        .unwrap();
-        assert_eq!(commit_downloaded_community_rules(&staged, &target), Ok(2));
-        assert!(!staged.exists());
-        assert!(std::fs::read_to_string(&target).unwrap().contains("a.mod"));
     }
 }
