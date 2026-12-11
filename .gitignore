@@ -9,6 +9,7 @@ updates/
 *.md
 !README.md
 !README_EN.md
+!README_ZH-TW.md
 !doc/*.md
 !doc/en/
 !doc/en/*.md
