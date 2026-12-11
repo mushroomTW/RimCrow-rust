@@ -21,6 +21,7 @@ use rimcrow_engine::workshop_lookup::{
     workshop_details_by_package_ids, workshop_details_by_workshop_ids,
 };
 use rimcrow_services::game::launch_rimworld;
+use rimcrow_services::mod_links::{DeployRoots, plan_deploy_paths, sync_managed_links};
 use rimcrow_storage::WorkshopCacheDb;
 use serde_json::json;
 use std::collections::{HashMap, HashSet};
@@ -46,8 +47,9 @@ impl RimCrowState {
             });
         }
         // 自動納入 Steam 工坊目錄（若環境啟用工坊且存在）
+        let workshop_dir = rimcrow_platform::detect_default_rimworld_paths().workshop_dir;
         if profile.use_workshop_mods
-            && let Some(ws_dir) = rimcrow_platform::detect_default_rimworld_paths().workshop_dir
+            && let Some(ws_dir) = workshop_dir.clone()
         {
             sources.push(ScanSource {
                 root: ws_dir,
@@ -58,6 +60,27 @@ impl RimCrowState {
 
         let scanned =
             scan_mods_parallel(Some(&PathBuf::from(&layout.official_data_root)), &sources);
+
+        // 同原版 runtime capabilities：Steam 啟動時工坊由 Steam 載入，不部署連結
+        let has_ws = workshop_dir.is_some();
+        let prefer_steam = profile.prefer_steam_launch;
+        let use_ws = profile.use_workshop_mods && !prefer_steam;
+        self.deploy_paths = plan_deploy_paths(
+            &scanned,
+            &DeployRoots {
+                dlc_root: layout.official_data_root.clone(),
+                local_root: layout.local_mods_root.clone(),
+                self_root: self.settings.general.library_mods_dir.clone(),
+                workshop_root: workshop_dir
+                    .map(|p| p.to_string_lossy().to_string())
+                    .unwrap_or_default(),
+                use_self_mods: profile.use_self_mods,
+                detect_workshop: has_ws && (prefer_steam || use_ws),
+                deploy_workshop: has_ws && use_ws,
+            },
+        );
+        let link_result = self.sync_runtime_links();
+
         self.assets_by_id.clear();
         for asset in scanned {
             if let Some(db) = &self.db {
@@ -79,6 +102,26 @@ impl RimCrowState {
         self.is_dirty = false;
         self.rebuild_inactive_and_issues();
         self.status_message = format!("掃描完成：共 {} 個 Mod 資產", self.assets_by_id.len());
+        if let Err(e) = link_result {
+            self.status_message = format!("{}；{e}", self.status_message);
+        }
+    }
+
+    /// 依最近的部署計畫同步遊戲 Mods 目錄中的 `_Link_` 連結。
+    pub fn sync_runtime_links(&self) -> Result<(), String> {
+        let Some(profile) = self.current_profile() else {
+            return Err("目標環境沒有有效的遊戲模組目錄。".into());
+        };
+        let layout = resolve_rimworld_layout(&profile.game_install_path, TargetOs::current());
+        if layout.local_mods_root.trim().is_empty() {
+            return Err("目標環境沒有有效的遊戲模組目錄。".into());
+        }
+        sync_managed_links(
+            Path::new(&layout.local_mods_root),
+            &self.deploy_paths,
+            false,
+        )
+        .map(|_| ())
     }
 
     pub fn rebuild_inactive_and_issues(&mut self) {
@@ -285,6 +328,10 @@ impl RimCrowState {
         };
         let layout = resolve_rimworld_layout(&profile.game_install_path, TargetOs::current());
         let exe = PathBuf::from(&layout.executable_path);
+        if let Err(e) = self.sync_runtime_links() {
+            self.status_message = format!("啟動前{e}");
+            return;
+        }
         match launch_rimworld(&exe, &profile.run_commands, profile.prefer_steam_launch) {
             Ok(_) => self.status_message = "已送出 RimWorld 啟動指令".into(),
             Err(e) => self.status_message = format!("啟動失敗: {e}"),

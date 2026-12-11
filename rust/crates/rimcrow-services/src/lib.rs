@@ -3,6 +3,7 @@
 pub mod export;
 pub mod game;
 pub mod maintenance;
+pub mod mod_links;
 pub mod network;
 pub mod platform_ops;
 pub mod steam;

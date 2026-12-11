@@ -119,7 +119,13 @@ pub fn scan_mods_parallel(
         if let Ok(rd) = fs::read_dir(&src.root) {
             for entry in rd.flatten() {
                 let p = entry.path();
-                if p.is_dir() {
+                // 管理器產生的連結目錄直接跳過，避免重複與遞迴（同原版）
+                let is_managed_link = entry
+                    .file_name()
+                    .to_string_lossy()
+                    .to_lowercase()
+                    .starts_with(&rimcrow_core::path_utils::LINK_PREFIX.to_lowercase());
+                if p.is_dir() && !is_managed_link {
                     dirs_to_scan.push((p, src));
                 }
             }

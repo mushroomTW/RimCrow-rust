@@ -277,6 +277,9 @@ pub fn normalize_steam_root(path: &str, os: TargetOs) -> String {
     trimmed.to_string()
 }
 
+/// 管理器建立的目錄連結統一前綴（同原版 `FileManager.LINK_PREFIX`）。
+pub const LINK_PREFIX: &str = "_Link_";
+
 /// 解析 SteamCMD 執行檔路徑。
 pub fn resolve_steamcmd_executable_path(steamcmd_dir: &str, os: TargetOs) -> String {
     let root = steamcmd_dir.trim();
