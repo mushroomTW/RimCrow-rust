@@ -3,6 +3,8 @@
 mod mod_ops;
 mod tools_ops;
 
+pub use tools_ops::{COMMUNITY_RULES_URL, commit_downloaded_community_rules};
+
 use crate::i18n::LocaleCatalog;
 use rimcrow_core::{GameProfile, ModAsset};
 use rimcrow_engine::load_order::LoadOrderBackupInfo;

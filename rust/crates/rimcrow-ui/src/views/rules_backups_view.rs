@@ -1,11 +1,15 @@
 //! 排序策略、規則警告、備份輪換與 `RC-` 分享碼視圖。
 
+use crate::state::{COMMUNITY_RULES_URL, commit_downloaded_community_rules, shared_runtime};
 use crate::views::RimCrowApp;
 use gpui::{Context, IntoElement, ParentElement as _, Styled as _, div};
 use gpui_component::button::{Button, ButtonVariants as _};
 use gpui_component::input::Input;
 use gpui_component::{ActiveTheme as _, Sizable as _, StyledExt as _};
 use rimcrow_engine::sorter::SortStrategy;
+use rimcrow_services::network::{
+    ProxyConfig, ProxyMode, build_http_client, download_file_atomic, github_blob_to_raw_url,
+};
 
 pub fn render_rules_backups_view(
     app: &RimCrowApp,
@@ -101,6 +105,56 @@ pub fn render_rules_backups_view(
                                 !this.state.sort_config.wide_language_pack_detection;
                             this.state.persist_sort_config();
                             cx.notify();
+                        })),
+                )
+                .child(
+                    Button::new("update-community-rules")
+                        .small()
+                        .label("更新社群規則庫")
+                        .on_click(cx.listener(|this, _, _, cx| {
+                            let Some(target) =
+                                this.state.paths.as_ref().map(|p| p.community_rules_path())
+                            else {
+                                this.state.status_message = "找不到資料目錄，無法更新社群規則庫".into();
+                                cx.notify();
+                                return;
+                            };
+                            let proxy_cfg = ProxyConfig {
+                                mode: ProxyMode::from_str_lossy(
+                                    &this.state.settings.network.proxy_mode,
+                                ),
+                                custom_url: this.state.settings.network.proxy_url.clone(),
+                            };
+                            this.state.status_message = "社群規則庫開始更新...".into();
+                            cx.notify();
+                            cx.spawn(async move |weak_this, cx| {
+                                let staged = target.with_extension("json.download");
+                                let res = shared_runtime()
+                                    .spawn({
+                                        let staged = staged.clone();
+                                        async move {
+                                            let client = build_http_client(&proxy_cfg, 120)?;
+                                            let url = github_blob_to_raw_url(COMMUNITY_RULES_URL);
+                                            download_file_atomic(&client, &url, &staged).await
+                                        }
+                                    })
+                                    .await;
+                                let msg = match res {
+                                    Ok(Ok(_)) => {
+                                        match commit_downloaded_community_rules(&staged, &target) {
+                                            Ok(n) => format!("社群規則庫更新完畢（{n} 條規則）"),
+                                            Err(e) => format!("社群規則庫更新失敗: {e}"),
+                                        }
+                                    }
+                                    Ok(Err(e)) => format!("社群規則庫下載失敗: {e}"),
+                                    Err(e) => format!("背景任務失敗: {e}"),
+                                };
+                                let _ = weak_this.update(cx, |app, cx| {
+                                    app.state.status_message = msg;
+                                    cx.notify();
+                                });
+                            })
+                            .detach();
                         })),
                 )
                 .child(

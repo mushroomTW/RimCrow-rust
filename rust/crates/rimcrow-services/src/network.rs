@@ -180,6 +180,22 @@ pub async fn fetch_latest_github_release(
     })
 }
 
+/// 原版 `_github_download_candidates` 的直連部分：GitHub 網頁的 `/blob/` 網址改走 raw.githubusercontent.com。
+pub fn github_blob_to_raw_url(url: &str) -> String {
+    let trimmed = url.trim();
+    for host in ["https://github.com/", "https://www.github.com/"] {
+        if let Some(rest) = trimmed.strip_prefix(host)
+            && rest.contains("/blob/")
+        {
+            return format!(
+                "https://raw.githubusercontent.com/{}",
+                rest.replacen("/blob/", "/", 1)
+            );
+        }
+    }
+    trimmed.to_string()
+}
+
 /// 非同步分塊串流下載檔案至指定路徑（逐塊寫入 `.download.tmp` 後原子重命名，不整檔載入記憶體）。
 pub async fn download_file_atomic(
     client: &Client,
@@ -218,5 +234,17 @@ mod tests {
         assert_eq!(lz.share_id, "b00mq4tqgf");
         assert!(is_lanzou_url("https://wwbns.lanzouu.com/b00mq4tqgf"));
         assert!(!is_lanzou_url("https://example.com"));
+    }
+
+    #[test]
+    fn github_blob_url_becomes_raw() {
+        assert_eq!(
+            github_blob_to_raw_url(
+                "https://github.com/RimSort/Community-Rules-Database/blob/main/communityRules.json"
+            ),
+            "https://raw.githubusercontent.com/RimSort/Community-Rules-Database/main/communityRules.json"
+        );
+        let other = "https://example.com/a/blob/b.json";
+        assert_eq!(github_blob_to_raw_url(other), other);
     }
 }
