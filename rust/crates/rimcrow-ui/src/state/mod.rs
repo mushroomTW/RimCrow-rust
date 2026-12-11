@@ -129,6 +129,8 @@ pub struct RimCrowState {
     pub task_cancel: Option<std::sync::Arc<std::sync::atomic::AtomicBool>>,
     /// 最近解析的工坊合集（合集 ID, 子項目 ID）；操作時合集 ID 會展開成子項目。
     pub parsed_collection: Option<(String, Vec<String>)>,
+    /// Git 倉庫與 zip 直連的訂閱紀錄。
+    pub remote_sources: Vec<rimcrow_core::RemoteSource>,
     pub legacy_import_summary: String,
     pub status_message: String,
     pub dark_mode: bool,
@@ -193,11 +195,13 @@ impl RimCrowState {
             workshop_lookup_result: String::new(),
             task_cancel: None,
             parsed_collection: None,
+            remote_sources: Vec::new(),
             legacy_import_summary: String::new(),
             status_message: "就緒".into(),
             dark_mode,
         };
         state.reload_backups();
+        state.reload_remote_sources();
         if state.profiles.is_empty() {
             let (def_install, def_user) = Self::detect_default_rimworld_paths();
             if Path::new(&def_install).is_dir() && Path::new(&def_user).is_dir() {
@@ -304,6 +308,7 @@ mod tests {
             workshop_lookup_result: String::new(),
             task_cancel: None,
             parsed_collection: None,
+            remote_sources: Vec::new(),
             legacy_import_summary: String::new(),
             status_message: String::new(),
             dark_mode: true,

@@ -89,6 +89,8 @@ pub struct ModalInputs {
     pub share_code: Entity<InputState>,
     pub text_search: Entity<InputState>,
     pub workshop_query: Entity<InputState>,
+    /// Git / zip 安裝的壓縮包內部路徑（多模組倉庫時指定）。
+    pub remote_subpath: Entity<InputState>,
     pub ai_prompt: Entity<InputState>,
     pub profile_name: Entity<InputState>,
     pub game_path: Entity<InputState>,
@@ -140,6 +142,9 @@ impl RimCrowApp {
             workshop_query: cx.new(|cx| {
                 InputState::new(window, cx)
                     .placeholder("輸入工坊 ID / Steam 網址 / GitHub / 藍奏雲網址...")
+            }),
+            remote_subpath: cx.new(|cx| {
+                InputState::new(window, cx).placeholder("壓縮包內部路徑（可選，多模組倉庫時填寫）")
             }),
             ai_prompt: cx
                 .new(|cx| InputState::new(window, cx).placeholder("輸入問題詢問 AI 診斷助手...")),

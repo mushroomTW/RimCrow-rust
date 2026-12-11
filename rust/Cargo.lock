@@ -5614,6 +5614,7 @@ version = "0.1.0"
 dependencies = [
  "docx-rs",
  "flate2",
+ "hex",
  "ignore",
  "junction",
  "krilla",
@@ -5624,6 +5625,7 @@ dependencies = [
  "rimcrow-platform",
  "serde",
  "serde_json",
+ "sha2 0.10.9",
  "tar",
  "tempfile",
  "thiserror 2.0.21",

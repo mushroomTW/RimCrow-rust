@@ -63,6 +63,7 @@ pub fn run_job<F>(
         let res = handle.await;
         let _ = weak_this.update(cx, |app, cx| {
             app.state.task_cancel = None;
+            app.state.reload_remote_sources();
             let msg = match res {
                 Ok(Ok(summary)) => format!("{label}完成：{summary}"),
                 Ok(Err(e)) => format!("{label}失敗：{e}"),

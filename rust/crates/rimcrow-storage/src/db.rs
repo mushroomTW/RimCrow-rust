@@ -284,6 +284,46 @@ impl MainDatabase {
         append_remote_timeline_on_conn(&self.conn, entry)
     }
 
+    /// 列出所有遠端來源（Git 倉庫 / zip 直連）訂閱紀錄。
+    pub fn list_remote_sources(&self) -> Result<Vec<RemoteSource>, StorageError> {
+        let mut stmt = self.conn.prepare(
+            "SELECT repo_url, provider, host, owner, repo_name, install_type, target_branch,
+                    installed_version, local_folder, install_options_json, installed_info_json,
+                    online_info_json, last_sync_time
+             FROM remote_sources ORDER BY repo_name COLLATE NOCASE ASC, repo_url ASC",
+        )?;
+        let json = |s: String| serde_json::from_str(&s).unwrap_or(serde_json::Value::Null);
+        let rows = stmt.query_map([], |row| {
+            Ok(RemoteSource {
+                repo_url: row.get(0)?,
+                provider: row.get(1)?,
+                host: row.get(2)?,
+                owner: row.get(3)?,
+                repo_name: row.get(4)?,
+                install_type: row.get(5)?,
+                target_branch: row.get(6)?,
+                installed_version: row.get(7)?,
+                local_folder: row.get(8)?,
+                install_options: json(row.get(9)?),
+                installed_info: json(row.get(10)?),
+                online_info_cache: json(row.get(11)?),
+                last_sync_time: row.get(12)?,
+            })
+        })?;
+        Ok(rows.collect::<Result<_, _>>()?)
+    }
+
+    /// 刪除遠端來源紀錄與其時間軸（不刪除已安裝的模組檔案）。
+    pub fn delete_remote_source(&self, repo_url: &str) -> Result<(), StorageError> {
+        self.conn
+            .execute("DELETE FROM remote_sources WHERE repo_url = ?1", [repo_url])?;
+        self.conn.execute(
+            "DELETE FROM remote_timeline WHERE repo_url = ?1",
+            [repo_url],
+        )?;
+        Ok(())
+    }
+
     pub fn upsert_collection(&self, col: &SubscribedCollection) -> Result<(), StorageError> {
         upsert_collection_on_conn(&self.conn, col)
     }

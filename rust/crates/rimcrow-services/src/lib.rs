@@ -3,6 +3,7 @@
 pub mod archive;
 pub mod export;
 pub mod game;
+pub mod git_install;
 pub mod maintenance;
 pub mod mod_links;
 pub mod network;

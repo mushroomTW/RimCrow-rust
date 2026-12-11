@@ -1,6 +1,6 @@
 //! 原生工坊瀏覽與遠端來源（GitHub / GitLab / 藍奏雲）視圖（取代內建子瀏覽器）。
 
-use crate::state::installs::parse_workshop_ids;
+use crate::state::installs::{deploy_remote_source, new_remote_source, parse_workshop_ids};
 use crate::state::shared_runtime;
 use crate::views::RimCrowApp;
 use crate::views::tasks::{cancel_job, run_job};
@@ -8,6 +8,7 @@ use gpui::{Context, IntoElement, ParentElement as _, Styled as _, div};
 use gpui_component::button::{Button, ButtonVariants as _};
 use gpui_component::input::Input;
 use gpui_component::{ActiveTheme as _, Sizable as _, StyledExt as _};
+use rimcrow_core::RemoteSource;
 use rimcrow_services::network::{
     ProxyConfig, ProxyMode, build_http_client, parse_git_repo_url, parse_lanzou_url,
 };
@@ -205,6 +206,102 @@ fn start_steam_action(this: &mut RimCrowApp, action: &'static str, cx: &mut Cont
         } else {
             Ok(format!("已送出 {} 項，Steam 用戶端會在背景處理", ids.len()))
         }
+    });
+}
+
+/// 訂閱並部署 Git 倉庫或 zip 直連（install_type: source / release / zip）。
+fn start_remote_subscribe(
+    this: &mut RimCrowApp,
+    install_type: &'static str,
+    cx: &mut Context<RimCrowApp>,
+) {
+    let url = query_text(this, cx);
+    let subpath = this
+        .modal_inputs
+        .remote_subpath
+        .read(cx)
+        .value()
+        .trim()
+        .to_string();
+    let mut source = match new_remote_source(&url, install_type, &subpath) {
+        Ok(s) => s,
+        Err(e) => {
+            this.state.status_message = e;
+            cx.notify();
+            return;
+        }
+    };
+    // 既有訂閱保留部署目錄與已安裝資訊，只更新安裝方式與內部路徑
+    if let Some(old) = this
+        .state
+        .remote_sources
+        .iter()
+        .find(|r| r.repo_url == source.repo_url)
+    {
+        let mut merged = old.clone();
+        merged.install_type = source.install_type.clone();
+        merged.install_options = source.install_options.clone();
+        source = merged;
+    }
+    start_remote_deploy(this, source, true, cx);
+}
+
+fn start_remote_deploy(
+    this: &mut RimCrowApp,
+    source: RemoteSource,
+    force: bool,
+    cx: &mut Context<RimCrowApp>,
+) {
+    let input = match this.state.remote_deploy_input(source) {
+        Ok(i) => i,
+        Err(e) => {
+            this.state.status_message = e;
+            cx.notify();
+            return;
+        }
+    };
+    run_job(this, "遠端模組部署", true, cx, move |job| {
+        deploy_remote_source(input, force, &|m| job.report(m))
+    });
+}
+
+/// 依序檢查並更新全部遠端來源（版本未變者略過）。
+fn start_remote_update_all(this: &mut RimCrowApp, cx: &mut Context<RimCrowApp>) {
+    let inputs: Result<Vec<_>, String> = this
+        .state
+        .remote_sources
+        .iter()
+        .filter(|s| s.install_type != "zip")
+        .map(|s| this.state.remote_deploy_input(s.clone()))
+        .collect();
+    let inputs = match inputs {
+        Ok(i) if !i.is_empty() => i,
+        Ok(_) => {
+            this.state.status_message = "沒有可檢查更新的 Git 訂閱".into();
+            cx.notify();
+            return;
+        }
+        Err(e) => {
+            this.state.status_message = e;
+            cx.notify();
+            return;
+        }
+    };
+    run_job(this, "Git 訂閱更新", true, cx, move |job| {
+        let total = inputs.len();
+        let mut lines = Vec::new();
+        for (i, input) in inputs.into_iter().enumerate() {
+            if job.cancel.load(std::sync::atomic::Ordering::Relaxed) {
+                break;
+            }
+            let name = input.source.repo_name.clone();
+            job.report(format!("Git 訂閱更新 ({}/{total})：{name}", i + 1));
+            match deploy_remote_source(input, false, &|m| job.report(m)) {
+                Ok(m) => lines.push(m),
+                Err(e) => lines.push(format!("{name} 失敗：{e}")),
+            }
+        }
+        Ok(lines.join("；"))
     });
 }
 
@@ -429,4 +526,127 @@ pub fn render_workshop_view(app: &RimCrowApp, cx: &mut Context<RimCrowApp>) -> i
                         })),
                 ),
         )
+        .child(render_remote_sources(app, cx))
+}
+
+/// Git 倉庫 / zip 直連訂閱區塊：新增訂閱、檢查更新、重新部署與移除。
+fn render_remote_sources(app: &RimCrowApp, cx: &mut Context<RimCrowApp>) -> impl IntoElement {
+    let border = cx.theme().border;
+    let muted_fg = cx.theme().muted_foreground;
+    let mut list = div().flex().flex_col().gap_1();
+    if app.state.remote_sources.is_empty() {
+        list = list.child(
+            div()
+                .text_xs()
+                .text_color(muted_fg)
+                .child("尚無 Git / zip 訂閱。"),
+        );
+    }
+    for (ix, src) in app.state.remote_sources.iter().enumerate() {
+        let version = src
+            .installed_version
+            .clone()
+            .unwrap_or_else(|| "未部署".into());
+        let label = format!(
+            "{}（{}）{} · {}",
+            src.repo_name,
+            src.install_type,
+            if src.target_branch.is_empty() {
+                String::new()
+            } else {
+                format!(" [{}]", src.target_branch)
+            },
+            version
+        );
+        let redeploy = src.clone();
+        let url = src.repo_url.clone();
+        list = list.child(
+            div()
+                .flex()
+                .items_center()
+                .gap_2()
+                .child(div().flex_1().text_xs().child(label))
+                .child(
+                    Button::new(("remote-redeploy", ix))
+                        .xsmall()
+                        .label("重新部署")
+                        .on_click(cx.listener(move |this, _, _, cx| {
+                            start_remote_deploy(this, redeploy.clone(), true, cx);
+                        })),
+                )
+                .child(
+                    Button::new(("remote-remove", ix))
+                        .xsmall()
+                        .label("移除訂閱")
+                        .on_click(cx.listener(move |this, _, _, cx| {
+                            if let Some(db) = &this.state.db {
+                                let _ = db.delete_remote_source(&url);
+                            }
+                            this.state.reload_remote_sources();
+                            this.state.status_message = "已移除訂閱（模組檔案保留在模組庫）".into();
+                            cx.notify();
+                        })),
+                ),
+        );
+    }
+    div()
+        .border_1()
+        .border_color(border)
+        .rounded_md()
+        .p_3()
+        .flex()
+        .flex_col()
+        .gap_2()
+        .child(
+            div()
+                .text_sm()
+                .font_semibold()
+                .child("Git 倉庫 / zip 直連模組"),
+        )
+        .child(
+            div()
+                .text_xs()
+                .text_color(muted_fg)
+                .child("在上方輸入框填入倉庫或 zip 網址；模組會部署到模組庫並在掃描後連結到遊戲。"),
+        )
+        .child(Input::new(&app.modal_inputs.remote_subpath).small())
+        .child(
+            div()
+                .flex()
+                .flex_wrap()
+                .gap_2()
+                .child(
+                    Button::new("remote-subscribe-source")
+                        .small()
+                        .label("訂閱原始碼（預設分支）")
+                        .on_click(cx.listener(|this, _, _, cx| {
+                            start_remote_subscribe(this, "source", cx);
+                        })),
+                )
+                .child(
+                    Button::new("remote-subscribe-release")
+                        .small()
+                        .label("訂閱發行版")
+                        .on_click(cx.listener(|this, _, _, cx| {
+                            start_remote_subscribe(this, "release", cx);
+                        })),
+                )
+                .child(
+                    Button::new("remote-install-zip")
+                        .small()
+                        .label("安裝 zip 直連")
+                        .on_click(cx.listener(|this, _, _, cx| {
+                            start_remote_subscribe(this, "zip", cx);
+                        })),
+                )
+                .child(
+                    Button::new("remote-update-all")
+                        .small()
+                        .label("檢查並更新全部")
+                        .on_click(cx.listener(|this, _, _, cx| {
+                            start_remote_update_all(this, cx);
+                        })),
+                ),
+        )
+        .child(list)
 }
