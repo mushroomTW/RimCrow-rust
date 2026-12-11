@@ -1,0 +1,932 @@
+{"fn": "is_sensitive_key", "args": [{}], "ok": false, "post": true}
+{"fn": "is_sensitive_key", "args": [[]], "ok": false, "post": true}
+{"fn": "is_sensitive_key", "args": [0], "ok": false, "post": true}
+{"fn": "is_sensitive_key", "args": [null], "ok": false, "post": true}
+{"fn": "is_sensitive_key", "args": [{"a": "b"}], "ok": false, "post": true}
+{"fn": "is_sensitive_key", "args": ["x"], "ok": false, "post": true}
+{"fn": "is_sensitive_key", "args": [["a", 1]], "ok": false, "post": true}
+{"fn": "is_sensitive_key", "args": [{"a": {"b": "c"}}], "ok": false, "post": true}
+{"fn": "is_sensitive_key", "args": [true], "ok": false, "post": true}
+{"fn": "is_sensitive_key", "args": [{"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}], "ok": false, "post": true}
+{"fn": "is_sensitive_key", "args": [{"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}], "ok": false, "post": true}
+{"fn": "is_sensitive_key", "args": [[3, 1, 2]], "ok": false, "post": true}
+{"fn": "mask_secret", "args": [{}], "ok": "", "post": true}
+{"fn": "mask_secret", "args": [["a", 1]], "ok": "***", "post": true}
+{"fn": "mask_secret", "args": [{"a": {"b": "c"}}], "ok": "{'a'...c'}}", "post": true}
+{"fn": "mask_secret", "args": [0], "ok": "", "post": true}
+{"fn": "mask_secret", "args": [{"a": "b"}], "ok": "{'a'...'b'}", "post": true}
+{"fn": "mask_secret", "args": [[]], "ok": "", "post": true}
+{"fn": "mask_secret", "args": [true], "ok": "***", "post": true}
+{"fn": "mask_secret", "args": [null], "ok": "", "post": true}
+{"fn": "mask_secret", "args": ["x"], "ok": "***", "post": true}
+{"fn": "mask_secret", "args": [{"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}], "ok": "{'ze...: 6}", "post": true}
+{"fn": "mask_secret", "args": [{"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}], "ok": "{'n'... -7}", "post": true}
+{"fn": "mask_secret", "args": [[3, 1, 2]], "ok": "[3, ..., 2]", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": {"b": "c"}}], "kwargs": {"length": 42}, "ok": "0c321ae193fe6c9656656c693007c8d56b588accfc", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": "b"}], "kwargs": {"length": 100}, "ok": "786cd97a1aab145b408dc7298795aa73138af54acaf36df39d3c5267fbcebf71", "post": true}
+{"fn": "fingerprint_secret", "args": ["x"], "kwargs": {}, "ok": "2d711642b726b044", "post": true}
+{"fn": "fingerprint_secret", "args": [0], "kwargs": {}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [{}], "kwargs": {"length": 100}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [null], "kwargs": {"length": -1}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [[]], "kwargs": {"length": 7}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [true], "kwargs": {"length": 42}, "ok": "3cbc87c7681f34db4617feaa2c8801931bc5e42d8d", "post": true}
+{"fn": "fingerprint_secret", "args": ["x"], "kwargs": {"length": 100}, "ok": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": {"b": "c"}}], "kwargs": {"length": 9223372036854775807}, "ok": "0c321ae193fe6c9656656c693007c8d56b588accfc8b0d87db5020236dd3c949", "post": true}
+{"fn": "fingerprint_secret", "args": [true], "kwargs": {}, "ok": "3cbc87c7681f34db", "post": true}
+{"fn": "fingerprint_secret", "args": ["x"], "kwargs": {"length": -1}, "ok": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a488", "post": true}
+{"fn": "fingerprint_secret", "args": [null], "kwargs": {}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [["a", 1]], "kwargs": {"length": -1}, "ok": "1d80946614ee16afe9f06ce5ca9c1d106a1882262126748b7c5d851cc753f02", "post": true}
+{"fn": "fingerprint_secret", "args": [null], "kwargs": {"length": -2147483648}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": {"b": "c"}}], "kwargs": {"length": 0}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [0], "kwargs": {"length": 42}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": ["x"], "kwargs": {"length": 2147483647}, "ok": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881", "post": true}
+{"fn": "fingerprint_secret", "args": [true], "kwargs": {"length": 100}, "ok": "3cbc87c7681f34db4617feaa2c8801931bc5e42d8d0f560e756dd4cd92885f18", "post": true}
+{"fn": "fingerprint_secret", "args": ["x"], "kwargs": {"length": 2}, "ok": "2d", "post": true}
+{"fn": "fingerprint_secret", "args": [["a", 1]], "kwargs": {"length": 1}, "ok": "1", "post": true}
+{"fn": "fingerprint_secret", "args": ["x"], "kwargs": {}, "ok": "2d711642b726b044", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": "b"}], "kwargs": {"length": -2147483648}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": ["x"], "kwargs": {"length": 1}, "ok": "2", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": "b"}], "kwargs": {}, "ok": "786cd97a1aab145b", "post": true}
+{"fn": "fingerprint_secret", "args": [[]], "kwargs": {"length": -1}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [[]], "kwargs": {}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [[]], "kwargs": {"length": 100}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": ["x"], "kwargs": {"length": 255}, "ok": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881", "post": true}
+{"fn": "fingerprint_secret", "args": [null], "kwargs": {"length": 7}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": "b"}], "kwargs": {"length": 1}, "ok": "7", "post": true}
+{"fn": "fingerprint_secret", "args": [{}], "kwargs": {"length": 1}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": {"b": "c"}}], "kwargs": {"length": -100}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [["a", 1]], "kwargs": {"length": 255}, "ok": "1d80946614ee16afe9f06ce5ca9c1d106a1882262126748b7c5d851cc753f023", "post": true}
+{"fn": "fingerprint_secret", "args": [null], "kwargs": {"length": 2}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [true], "kwargs": {"length": 1}, "ok": "3", "post": true}
+{"fn": "fingerprint_secret", "args": [["a", 1]], "kwargs": {}, "ok": "1d80946614ee16af", "post": true}
+{"fn": "fingerprint_secret", "args": [{}], "kwargs": {"length": 255}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [0], "kwargs": {"length": 2}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": "b"}], "kwargs": {"length": 7}, "ok": "786cd97", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": "b"}], "kwargs": {"length": -100}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": "b"}], "kwargs": {"length": 9223372036854775807}, "ok": "786cd97a1aab145b408dc7298795aa73138af54acaf36df39d3c5267fbcebf71", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": {"b": "c"}}], "kwargs": {}, "ok": "0c321ae193fe6c96", "post": true}
+{"fn": "fingerprint_secret", "args": [{}], "kwargs": {"length": -2147483648}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": ["x"], "kwargs": {"length": 7}, "ok": "2d71164", "post": true}
+{"fn": "fingerprint_secret", "args": [["a", 1]], "kwargs": {"length": -2147483648}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [["a", 1]], "kwargs": {"length": 2}, "ok": "1d", "post": true}
+{"fn": "fingerprint_secret", "args": [0], "kwargs": {"length": -1}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [true], "kwargs": {"length": 9223372036854775807}, "ok": "3cbc87c7681f34db4617feaa2c8801931bc5e42d8d0f560e756dd4cd92885f18", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": "b"}], "kwargs": {"length": 2}, "ok": "78", "post": true}
+{"fn": "fingerprint_secret", "args": ["x"], "kwargs": {"length": -100}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [0], "kwargs": {"length": 7}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [0], "kwargs": {"length": 255}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": {"b": "c"}}], "kwargs": {"length": 100}, "ok": "0c321ae193fe6c9656656c693007c8d56b588accfc8b0d87db5020236dd3c949", "post": true}
+{"fn": "fingerprint_secret", "args": [{}], "kwargs": {}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": "b"}], "kwargs": {"length": 2147483647}, "ok": "786cd97a1aab145b408dc7298795aa73138af54acaf36df39d3c5267fbcebf71", "post": true}
+{"fn": "fingerprint_secret", "args": [["a", 1]], "kwargs": {"length": 7}, "ok": "1d80946", "post": true}
+{"fn": "fingerprint_secret", "args": [0], "kwargs": {"length": -100}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [0], "kwargs": {"length": 100}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [{}], "kwargs": {"length": 0}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [["a", 1]], "kwargs": {}, "ok": "1d80946614ee16af", "post": true}
+{"fn": "fingerprint_secret", "args": ["x"], "kwargs": {"length": 42}, "ok": "2d711642b726b04401627ca9fbac32f5c8530fb190", "post": true}
+{"fn": "fingerprint_secret", "args": [0], "kwargs": {"length": 2147483647}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": "b"}], "kwargs": {}, "ok": "786cd97a1aab145b", "post": true}
+{"fn": "fingerprint_secret", "args": [null], "kwargs": {"length": 1}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [[]], "kwargs": {"length": 0}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [{}], "kwargs": {"length": 42}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [[]], "kwargs": {}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": "b"}], "kwargs": {"length": 255}, "ok": "786cd97a1aab145b408dc7298795aa73138af54acaf36df39d3c5267fbcebf71", "post": true}
+{"fn": "fingerprint_secret", "args": ["x"], "kwargs": {"length": 0}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [[]], "kwargs": {"length": 1}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [true], "kwargs": {"length": -1}, "ok": "3cbc87c7681f34db4617feaa2c8801931bc5e42d8d0f560e756dd4cd92885f1", "post": true}
+{"fn": "fingerprint_secret", "args": [true], "kwargs": {"length": 2147483647}, "ok": "3cbc87c7681f34db4617feaa2c8801931bc5e42d8d0f560e756dd4cd92885f18", "post": true}
+{"fn": "fingerprint_secret", "args": [0], "kwargs": {"length": 0}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": {"b": "c"}}], "kwargs": {"length": -2147483648}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [{}], "kwargs": {}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": {"b": "c"}}], "kwargs": {}, "ok": "0c321ae193fe6c96", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": "b"}], "kwargs": {"length": 0}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [["a", 1]], "kwargs": {"length": -100}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [{}], "kwargs": {"length": 7}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [true], "kwargs": {"length": 7}, "ok": "3cbc87c", "post": true}
+{"fn": "fingerprint_secret", "args": [[]], "kwargs": {"length": 2}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [null], "kwargs": {"length": 2147483647}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [{}], "kwargs": {"length": 2147483647}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [null], "kwargs": {"length": 100}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [["a", 1]], "kwargs": {"length": 0}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [null], "kwargs": {"length": -100}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [["a", 1]], "kwargs": {"length": 42}, "ok": "1d80946614ee16afe9f06ce5ca9c1d106a18822621", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": "b"}], "kwargs": {"length": -1}, "ok": "786cd97a1aab145b408dc7298795aa73138af54acaf36df39d3c5267fbcebf7", "post": true}
+{"fn": "fingerprint_secret", "args": [true], "kwargs": {}, "ok": "3cbc87c7681f34db", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": {"b": "c"}}], "kwargs": {"length": -1}, "ok": "0c321ae193fe6c9656656c693007c8d56b588accfc8b0d87db5020236dd3c94", "post": true}
+{"fn": "fingerprint_secret", "args": [null], "kwargs": {"length": 0}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": {"b": "c"}}], "kwargs": {"length": 255}, "ok": "0c321ae193fe6c9656656c693007c8d56b588accfc8b0d87db5020236dd3c949", "post": true}
+{"fn": "fingerprint_secret", "args": [["a", 1]], "kwargs": {"length": 2147483647}, "ok": "1d80946614ee16afe9f06ce5ca9c1d106a1882262126748b7c5d851cc753f023", "post": true}
+{"fn": "fingerprint_secret", "args": [0], "kwargs": {}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [true], "kwargs": {"length": 0}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [[]], "kwargs": {"length": 2147483647}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [{}], "kwargs": {"length": 9223372036854775807}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [[]], "kwargs": {"length": -2147483648}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": "b"}], "kwargs": {"length": 42}, "ok": "786cd97a1aab145b408dc7298795aa73138af54aca", "post": true}
+{"fn": "fingerprint_secret", "args": [null], "kwargs": {"length": 42}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [null], "kwargs": {"length": 255}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": {"b": "c"}}], "kwargs": {"length": 1}, "ok": "0", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": {"b": "c"}}], "kwargs": {"length": 2}, "ok": "0c", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": {"b": "c"}}], "kwargs": {"length": 7}, "ok": "0c321ae", "post": true}
+{"fn": "fingerprint_secret", "args": [null], "kwargs": {}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [[]], "kwargs": {"length": -100}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [[]], "kwargs": {"length": 255}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": ["x"], "kwargs": {"length": -2147483648}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [true], "kwargs": {"length": 255}, "ok": "3cbc87c7681f34db4617feaa2c8801931bc5e42d8d0f560e756dd4cd92885f18", "post": true}
+{"fn": "fingerprint_secret", "args": [true], "kwargs": {"length": -2147483648}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [0], "kwargs": {"length": 9223372036854775807}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [{}], "kwargs": {"length": -100}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [{}], "kwargs": {"length": -1}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [0], "kwargs": {"length": -2147483648}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [0], "kwargs": {"length": 1}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": ["x"], "kwargs": {"length": 9223372036854775807}, "ok": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881", "post": true}
+{"fn": "fingerprint_secret", "args": [null], "kwargs": {"length": 9223372036854775807}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [[]], "kwargs": {"length": 9223372036854775807}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [true], "kwargs": {"length": 2}, "ok": "3c", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": {"b": "c"}}], "kwargs": {"length": 2147483647}, "ok": "0c321ae193fe6c9656656c693007c8d56b588accfc8b0d87db5020236dd3c949", "post": true}
+{"fn": "fingerprint_secret", "args": [["a", 1]], "kwargs": {"length": 100}, "ok": "1d80946614ee16afe9f06ce5ca9c1d106a1882262126748b7c5d851cc753f023", "post": true}
+{"fn": "fingerprint_secret", "args": [["a", 1]], "kwargs": {"length": 9223372036854775807}, "ok": "1d80946614ee16afe9f06ce5ca9c1d106a1882262126748b7c5d851cc753f023", "post": true}
+{"fn": "fingerprint_secret", "args": [true], "kwargs": {"length": -100}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [{}], "kwargs": {"length": 2}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [[]], "kwargs": {"length": 42}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [{"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}], "kwargs": {"length": 42}, "ok": "3fd05bc183596cb8b7dc79301022d39fe93f7a731c", "post": true}
+{"fn": "fingerprint_secret", "args": [{"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}], "kwargs": {"length": 42}, "ok": "921d4644aafa8a58a8a253b0698e237060a0dd5333", "post": true}
+{"fn": "fingerprint_secret", "args": [[3, 1, 2]], "kwargs": {"length": 42}, "ok": "649eda3a580ae01969a08fffc4defe1905c1cefaee", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": {"b": "c"}}], "kwargs": {"length": -7}, "ok": "0c321ae193fe6c9656656c693007c8d56b588accfc8b0d87db5020236", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": {"b": "c"}}], "kwargs": {"length": 2147483648}, "ok": "0c321ae193fe6c9656656c693007c8d56b588accfc8b0d87db5020236dd3c949", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": {"b": "c"}}], "kwargs": {"length": -2147483649}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": {"b": "c"}}], "kwargs": {"length": 9007199254740993}, "ok": "0c321ae193fe6c9656656c693007c8d56b588accfc8b0d87db5020236dd3c949", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": {"b": "c"}}], "kwargs": {"length": -9223372036854775808}, "ok": "", "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": "b"}], "kwargs": {"max_depth": 9223372036854775807}, "ok": {"a": "b"}, "post": true}
+{"fn": "redact_sensitive_data", "args": ["x"], "kwargs": {"max_depth": 9223372036854775807}, "ok": "x", "post": true}
+{"fn": "redact_sensitive_data", "args": [{}], "kwargs": {"max_depth": 2}, "ok": {}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{}], "kwargs": {"max_depth": 9223372036854775807}, "ok": {}, "post": true}
+{"fn": "redact_sensitive_data", "args": [null], "kwargs": {}, "ok": null, "post": true}
+{"fn": "redact_sensitive_data", "args": ["x"], "kwargs": {}, "ok": "x", "post": true}
+{"fn": "redact_sensitive_data", "args": [true], "kwargs": {"max_depth": 9223372036854775807}, "ok": true, "post": true}
+{"fn": "redact_sensitive_data", "args": ["x"], "kwargs": {"max_depth": 1}, "ok": "x", "post": true}
+{"fn": "redact_sensitive_data", "args": [["a", 1]], "kwargs": {"max_depth": 9223372036854775807}, "ok": ["a", 1], "post": true}
+{"fn": "redact_sensitive_data", "args": [0], "kwargs": {"max_depth": 9223372036854775807}, "ok": 0, "post": true}
+{"fn": "redact_sensitive_data", "args": [[]], "kwargs": {"max_depth": 2}, "ok": [], "post": true}
+{"fn": "redact_sensitive_data", "args": [null], "kwargs": {"max_depth": -100}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [{}], "kwargs": {"max_depth": 42}, "ok": {}, "post": true}
+{"fn": "redact_sensitive_data", "args": [0], "kwargs": {}, "ok": 0, "post": true}
+{"fn": "redact_sensitive_data", "args": [{}], "kwargs": {}, "ok": {}, "post": true}
+{"fn": "redact_sensitive_data", "args": [true], "kwargs": {}, "ok": true, "post": true}
+{"fn": "redact_sensitive_data", "args": [0], "kwargs": {"max_depth": 1}, "ok": 0, "post": true}
+{"fn": "redact_sensitive_data", "args": [["a", 1]], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [{}], "kwargs": {"max_depth": 7}, "ok": {}, "post": true}
+{"fn": "redact_sensitive_data", "args": [[]], "kwargs": {"max_depth": -2147483648}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": {"b": "c"}}], "kwargs": {}, "ok": {"a": {"b": "c"}}, "post": true}
+{"fn": "redact_sensitive_data", "args": [0], "kwargs": {"max_depth": 2}, "ok": 0, "post": true}
+{"fn": "redact_sensitive_data", "args": ["x"], "kwargs": {"max_depth": 255}, "ok": "x", "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": "b"}], "kwargs": {"max_depth": -2147483648}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": {"b": "c"}}], "kwargs": {"max_depth": 1}, "ok": {"a": "<max-depth>"}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": {"b": "c"}}], "kwargs": {"max_depth": 9223372036854775807}, "ok": {"a": {"b": "c"}}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": "b"}], "kwargs": {}, "ok": {"a": "b"}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": "b"}], "kwargs": {}, "ok": {"a": "b"}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": "b"}], "kwargs": {"max_depth": 42}, "ok": {"a": "b"}, "post": true}
+{"fn": "redact_sensitive_data", "args": [[]], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": {"b": "c"}}], "kwargs": {"max_depth": 100}, "ok": {"a": {"b": "c"}}, "post": true}
+{"fn": "redact_sensitive_data", "args": [null], "kwargs": {"max_depth": 255}, "ok": null, "post": true}
+{"fn": "redact_sensitive_data", "args": [["a", 1]], "kwargs": {"max_depth": 1}, "ok": ["<max-depth>", "<max-depth>"], "post": true}
+{"fn": "redact_sensitive_data", "args": [{}], "kwargs": {}, "ok": {}, "post": true}
+{"fn": "redact_sensitive_data", "args": [0], "kwargs": {"max_depth": -2147483648}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [["a", 1]], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": {"b": "c"}}], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [["a", 1]], "kwargs": {"max_depth": -100}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [["a", 1]], "kwargs": {}, "ok": ["a", 1], "post": true}
+{"fn": "redact_sensitive_data", "args": ["x"], "kwargs": {}, "ok": "x", "post": true}
+{"fn": "redact_sensitive_data", "args": ["x"], "kwargs": {"max_depth": -2147483648}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [{}], "kwargs": {"max_depth": 1}, "ok": {}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": {"b": "c"}}], "kwargs": {"max_depth": 7}, "ok": {"a": {"b": "c"}}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": {"b": "c"}}], "kwargs": {"max_depth": 255}, "ok": {"a": {"b": "c"}}, "post": true}
+{"fn": "redact_sensitive_data", "args": ["x"], "kwargs": {"max_depth": 7}, "ok": "x", "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": {"b": "c"}}], "kwargs": {"max_depth": 2}, "ok": {"a": {"b": "<max-depth>"}}, "post": true}
+{"fn": "redact_sensitive_data", "args": [[]], "kwargs": {}, "ok": [], "post": true}
+{"fn": "redact_sensitive_data", "args": [["a", 1]], "kwargs": {"max_depth": 42}, "ok": ["a", 1], "post": true}
+{"fn": "redact_sensitive_data", "args": [true], "kwargs": {"max_depth": 100}, "ok": true, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": "b"}], "kwargs": {"max_depth": 2}, "ok": {"a": "b"}, "post": true}
+{"fn": "redact_sensitive_data", "args": [0], "kwargs": {"max_depth": -100}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": {"b": "c"}}], "kwargs": {}, "ok": {"a": {"b": "c"}}, "post": true}
+{"fn": "redact_sensitive_data", "args": [true], "kwargs": {"max_depth": 1}, "ok": true, "post": true}
+{"fn": "redact_sensitive_data", "args": [0], "kwargs": {"max_depth": 255}, "ok": 0, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": "b"}], "kwargs": {"max_depth": 1}, "ok": {"a": "<max-depth>"}, "post": true}
+{"fn": "redact_sensitive_data", "args": [[]], "kwargs": {"max_depth": 1}, "ok": [], "post": true}
+{"fn": "redact_sensitive_data", "args": [[]], "kwargs": {}, "ok": [], "post": true}
+{"fn": "redact_sensitive_data", "args": [{}], "kwargs": {"max_depth": 100}, "ok": {}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{}], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [["a", 1]], "kwargs": {"max_depth": 2147483647}, "ok": ["a", 1], "post": true}
+{"fn": "redact_sensitive_data", "args": [["a", 1]], "kwargs": {}, "ok": ["a", 1], "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": {"b": "c"}}], "kwargs": {"max_depth": 42}, "ok": {"a": {"b": "c"}}, "post": true}
+{"fn": "redact_sensitive_data", "args": [0], "kwargs": {"max_depth": 2147483647}, "ok": 0, "post": true}
+{"fn": "redact_sensitive_data", "args": [null], "kwargs": {"max_depth": 42}, "ok": null, "post": true}
+{"fn": "redact_sensitive_data", "args": ["x"], "kwargs": {"max_depth": 100}, "ok": "x", "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": "b"}], "kwargs": {"max_depth": 2147483647}, "ok": {"a": "b"}, "post": true}
+{"fn": "redact_sensitive_data", "args": [null], "kwargs": {"max_depth": 7}, "ok": null, "post": true}
+{"fn": "redact_sensitive_data", "args": [{}], "kwargs": {"max_depth": -2147483648}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [["a", 1]], "kwargs": {"max_depth": 2}, "ok": ["a", 1], "post": true}
+{"fn": "redact_sensitive_data", "args": [["a", 1]], "kwargs": {"max_depth": -2147483648}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": "b"}], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [null], "kwargs": {}, "ok": null, "post": true}
+{"fn": "redact_sensitive_data", "args": [0], "kwargs": {"max_depth": 7}, "ok": 0, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": "b"}], "kwargs": {"max_depth": -100}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [true], "kwargs": {"max_depth": -2147483648}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": "b"}], "kwargs": {"max_depth": 100}, "ok": {"a": "b"}, "post": true}
+{"fn": "redact_sensitive_data", "args": [[]], "kwargs": {"max_depth": -100}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [[]], "kwargs": {"max_depth": 42}, "ok": [], "post": true}
+{"fn": "redact_sensitive_data", "args": [null], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [true], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [0], "kwargs": {}, "ok": 0, "post": true}
+{"fn": "redact_sensitive_data", "args": [[]], "kwargs": {"max_depth": 100}, "ok": [], "post": true}
+{"fn": "redact_sensitive_data", "args": [[]], "kwargs": {"max_depth": 255}, "ok": [], "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": {"b": "c"}}], "kwargs": {"max_depth": 2147483647}, "ok": {"a": {"b": "c"}}, "post": true}
+{"fn": "redact_sensitive_data", "args": ["x"], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [null], "kwargs": {"max_depth": 9223372036854775807}, "ok": null, "post": true}
+{"fn": "redact_sensitive_data", "args": ["x"], "kwargs": {"max_depth": 42}, "ok": "x", "post": true}
+{"fn": "redact_sensitive_data", "args": [null], "kwargs": {"max_depth": -2147483648}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [0], "kwargs": {"max_depth": 42}, "ok": 0, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": {"b": "c"}}], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [true], "kwargs": {"max_depth": 255}, "ok": true, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": "b"}], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [[]], "kwargs": {"max_depth": 9223372036854775807}, "ok": [], "post": true}
+{"fn": "redact_sensitive_data", "args": [[]], "kwargs": {"max_depth": 2147483647}, "ok": [], "post": true}
+{"fn": "redact_sensitive_data", "args": [["a", 1]], "kwargs": {"max_depth": 255}, "ok": ["a", 1], "post": true}
+{"fn": "redact_sensitive_data", "args": [{}], "kwargs": {"max_depth": 2147483647}, "ok": {}, "post": true}
+{"fn": "redact_sensitive_data", "args": [["a", 1]], "kwargs": {"max_depth": 100}, "ok": ["a", 1], "post": true}
+{"fn": "redact_sensitive_data", "args": ["x"], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [null], "kwargs": {"max_depth": 100}, "ok": null, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": {"b": "c"}}], "kwargs": {"max_depth": -2147483648}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [null], "kwargs": {"max_depth": 2}, "ok": null, "post": true}
+{"fn": "redact_sensitive_data", "args": [["a", 1]], "kwargs": {"max_depth": 7}, "ok": ["a", 1], "post": true}
+{"fn": "redact_sensitive_data", "args": [true], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [true], "kwargs": {}, "ok": true, "post": true}
+{"fn": "redact_sensitive_data", "args": [true], "kwargs": {"max_depth": 42}, "ok": true, "post": true}
+{"fn": "redact_sensitive_data", "args": [0], "kwargs": {"max_depth": 100}, "ok": 0, "post": true}
+{"fn": "redact_sensitive_data", "args": [null], "kwargs": {"max_depth": 2147483647}, "ok": null, "post": true}
+{"fn": "redact_sensitive_data", "args": [true], "kwargs": {"max_depth": 2}, "ok": true, "post": true}
+{"fn": "redact_sensitive_data", "args": ["x"], "kwargs": {"max_depth": -100}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [true], "kwargs": {"max_depth": -100}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [null], "kwargs": {"max_depth": 1}, "ok": null, "post": true}
+{"fn": "redact_sensitive_data", "args": [[]], "kwargs": {"max_depth": 7}, "ok": [], "post": true}
+{"fn": "redact_sensitive_data", "args": [{}], "kwargs": {"max_depth": -100}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": "b"}], "kwargs": {"max_depth": 255}, "ok": {"a": "b"}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": "b"}], "kwargs": {"max_depth": 7}, "ok": {"a": "b"}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{}], "kwargs": {"max_depth": 255}, "ok": {}, "post": true}
+{"fn": "redact_sensitive_data", "args": [true], "kwargs": {"max_depth": 2147483647}, "ok": true, "post": true}
+{"fn": "redact_sensitive_data", "args": [0], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [null], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [0], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": {"b": "c"}}], "kwargs": {"max_depth": -100}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [{}], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [[]], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": ["x"], "kwargs": {"max_depth": 2147483647}, "ok": "x", "post": true}
+{"fn": "redact_sensitive_data", "args": ["x"], "kwargs": {"max_depth": 2}, "ok": "x", "post": true}
+{"fn": "redact_sensitive_data", "args": [true], "kwargs": {"max_depth": 7}, "ok": true, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}], "kwargs": {"max_depth": 9223372036854775807}, "ok": {"zebra": 1, "apple": 2, "10": 3, "2": 4, "é": 5, "Apple": 6}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"n": 9007199254740993, "f": 1e+21, "t": 0.1, "neg": -7}], "kwargs": {"max_depth": 9223372036854775807}, "ok": {"n": {"$int": "9007199254740993"}, "f": {"$float": "1e+21"}, "t": 0.1, "neg": -7}, "post": true}
+{"fn": "redact_sensitive_data", "args": [[3, 1, 2]], "kwargs": {"max_depth": 9223372036854775807}, "ok": [3, 1, 2], "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": "b"}], "kwargs": {"max_depth": -7}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": "b"}], "kwargs": {"max_depth": 2147483648}, "ok": {"a": "b"}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": "b"}], "kwargs": {"max_depth": -2147483649}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": "b"}], "kwargs": {"max_depth": 9007199254740993}, "ok": {"a": "b"}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": "b"}], "kwargs": {"max_depth": -9223372036854775808}, "ok": "<max-depth>", "post": true}
+{"fn": "is_sensitive_key", "args": ["api_key"], "ok": true, "post": true}
+{"fn": "is_sensitive_key", "args": ["API_KEY"], "ok": true, "post": true}
+{"fn": "is_sensitive_key", "args": [" api_key "], "ok": true, "post": true}
+{"fn": "is_sensitive_key", "args": ["Authorization"], "ok": true, "post": true}
+{"fn": "is_sensitive_key", "args": ["password"], "ok": true, "post": true}
+{"fn": "is_sensitive_key", "args": ["secret"], "ok": true, "post": true}
+{"fn": "is_sensitive_key", "args": ["steam_web_api_key"], "ok": true, "post": true}
+{"fn": "is_sensitive_key", "args": ["openai_api_key"], "ok": true, "post": true}
+{"fn": "is_sensitive_key", "args": ["github_token"], "ok": true, "post": true}
+{"fn": "is_sensitive_key", "args": ["proxy_password"], "ok": true, "post": true}
+{"fn": "is_sensitive_key", "args": ["client_secret"], "ok": true, "post": true}
+{"fn": "is_sensitive_key", "args": ["access_token_expiry"], "ok": true, "post": true}
+{"fn": "is_sensitive_key", "args": ["my_refresh_token_v2"], "ok": true, "post": true}
+{"fn": "is_sensitive_key", "args": ["token"], "ok": false, "post": true}
+{"fn": "is_sensitive_key", "args": ["apikey"], "ok": false, "post": true}
+{"fn": "is_sensitive_key", "args": ["passwords"], "ok": false, "post": true}
+{"fn": "is_sensitive_key", "args": ["secret_name"], "ok": false, "post": true}
+{"fn": "is_sensitive_key", "args": ["model"], "ok": false, "post": true}
+{"fn": "is_sensitive_key", "args": [""], "ok": false, "post": true}
+{"fn": "is_sensitive_key", "args": ["  "], "ok": false, "post": true}
+{"fn": "is_sensitive_key", "args": [" password　"], "ok": true, "post": true}
+{"fn": "is_sensitive_key", "args": ["\u001capi_key\u001f"], "ok": true, "post": true}
+{"fn": "is_sensitive_key", "args": ["ＡＰＩ_KEY"], "ok": false, "post": true}
+{"fn": "is_sensitive_key", "args": ["İ_token"], "ok": true, "post": true}
+{"fn": "is_sensitive_key", "args": ["x_ACCESS_TOKEN_y"], "ok": true, "post": true}
+{"fn": "is_sensitive_key", "args": ["名稱_token"], "ok": true, "post": true}
+{"fn": "is_sensitive_key", "args": [null], "ok": false, "post": true}
+{"fn": "is_sensitive_key", "args": [0], "ok": false, "post": true}
+{"fn": "is_sensitive_key", "args": [1], "ok": false, "post": true}
+{"fn": "is_sensitive_key", "args": [true], "ok": false, "post": true}
+{"fn": "is_sensitive_key", "args": [false], "ok": false, "post": true}
+{"fn": "is_sensitive_key", "args": [1.5], "ok": false, "post": true}
+{"fn": "is_sensitive_key", "args": [[]], "ok": false, "post": true}
+{"fn": "is_sensitive_key", "args": [["api_key"]], "ok": false, "post": true}
+{"fn": "is_sensitive_key", "args": [{}], "ok": false, "post": true}
+{"fn": "is_sensitive_key", "args": [{"k": "v"}], "ok": false, "post": true}
+{"fn": "mask_secret", "args": ["sk-1234567890abcdef"], "ok": "sk-1...cdef", "post": true}
+{"fn": "fingerprint_secret", "args": ["sk-1234567890abcdef"], "kwargs": {"length": 16}, "ok": "dd65e03569cfa4fa", "post": true}
+{"fn": "fingerprint_secret", "args": ["sk-1234567890abcdef"], "kwargs": {"length": 0}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": ["sk-1234567890abcdef"], "kwargs": {"length": 1}, "ok": "d", "post": true}
+{"fn": "fingerprint_secret", "args": ["sk-1234567890abcdef"], "kwargs": {"length": 8}, "ok": "dd65e035", "post": true}
+{"fn": "fingerprint_secret", "args": ["sk-1234567890abcdef"], "kwargs": {"length": 64}, "ok": "dd65e03569cfa4fa17f41cc914529f60fa210b46a7ee8647c7c2f1ed5844a3ea", "post": true}
+{"fn": "fingerprint_secret", "args": ["sk-1234567890abcdef"], "kwargs": {"length": 100}, "ok": "dd65e03569cfa4fa17f41cc914529f60fa210b46a7ee8647c7c2f1ed5844a3ea", "post": true}
+{"fn": "fingerprint_secret", "args": ["sk-1234567890abcdef"], "kwargs": {"length": -1}, "ok": "dd65e03569cfa4fa17f41cc914529f60fa210b46a7ee8647c7c2f1ed5844a3e", "post": true}
+{"fn": "fingerprint_secret", "args": ["sk-1234567890abcdef"], "kwargs": {"length": -4}, "ok": "dd65e03569cfa4fa17f41cc914529f60fa210b46a7ee8647c7c2f1ed5844", "post": true}
+{"fn": "fingerprint_secret", "args": ["sk-1234567890abcdef"], "kwargs": {"length": -63}, "ok": "d", "post": true}
+{"fn": "fingerprint_secret", "args": ["sk-1234567890abcdef"], "kwargs": {"length": -64}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": ["sk-1234567890abcdef"], "kwargs": {"length": -100}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": ["sk-1234567890abcdef"], "ok": "dd65e03569cfa4fa", "post": true}
+{"fn": "mask_secret", "args": ["12345678"], "ok": "***", "post": true}
+{"fn": "fingerprint_secret", "args": ["12345678"], "kwargs": {"length": 16}, "ok": "ef797c8118f02dfb", "post": true}
+{"fn": "fingerprint_secret", "args": ["12345678"], "kwargs": {"length": 0}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": ["12345678"], "kwargs": {"length": 1}, "ok": "e", "post": true}
+{"fn": "fingerprint_secret", "args": ["12345678"], "kwargs": {"length": 8}, "ok": "ef797c81", "post": true}
+{"fn": "fingerprint_secret", "args": ["12345678"], "kwargs": {"length": 64}, "ok": "ef797c8118f02dfb649607dd5d3f8c7623048c9c063d532cc95c5ed7a898a64f", "post": true}
+{"fn": "fingerprint_secret", "args": ["12345678"], "kwargs": {"length": 100}, "ok": "ef797c8118f02dfb649607dd5d3f8c7623048c9c063d532cc95c5ed7a898a64f", "post": true}
+{"fn": "fingerprint_secret", "args": ["12345678"], "kwargs": {"length": -1}, "ok": "ef797c8118f02dfb649607dd5d3f8c7623048c9c063d532cc95c5ed7a898a64", "post": true}
+{"fn": "fingerprint_secret", "args": ["12345678"], "kwargs": {"length": -4}, "ok": "ef797c8118f02dfb649607dd5d3f8c7623048c9c063d532cc95c5ed7a898", "post": true}
+{"fn": "fingerprint_secret", "args": ["12345678"], "kwargs": {"length": -63}, "ok": "e", "post": true}
+{"fn": "fingerprint_secret", "args": ["12345678"], "kwargs": {"length": -64}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": ["12345678"], "kwargs": {"length": -100}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": ["12345678"], "ok": "ef797c8118f02dfb", "post": true}
+{"fn": "mask_secret", "args": ["123456789"], "ok": "1234...6789", "post": true}
+{"fn": "fingerprint_secret", "args": ["123456789"], "kwargs": {"length": 16}, "ok": "15e2b0d3c33891eb", "post": true}
+{"fn": "fingerprint_secret", "args": ["123456789"], "kwargs": {"length": 0}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": ["123456789"], "kwargs": {"length": 1}, "ok": "1", "post": true}
+{"fn": "fingerprint_secret", "args": ["123456789"], "kwargs": {"length": 8}, "ok": "15e2b0d3", "post": true}
+{"fn": "fingerprint_secret", "args": ["123456789"], "kwargs": {"length": 64}, "ok": "15e2b0d3c33891ebb0f1ef609ec419420c20e320ce94c65fbc8c3312448eb225", "post": true}
+{"fn": "fingerprint_secret", "args": ["123456789"], "kwargs": {"length": 100}, "ok": "15e2b0d3c33891ebb0f1ef609ec419420c20e320ce94c65fbc8c3312448eb225", "post": true}
+{"fn": "fingerprint_secret", "args": ["123456789"], "kwargs": {"length": -1}, "ok": "15e2b0d3c33891ebb0f1ef609ec419420c20e320ce94c65fbc8c3312448eb22", "post": true}
+{"fn": "fingerprint_secret", "args": ["123456789"], "kwargs": {"length": -4}, "ok": "15e2b0d3c33891ebb0f1ef609ec419420c20e320ce94c65fbc8c3312448e", "post": true}
+{"fn": "fingerprint_secret", "args": ["123456789"], "kwargs": {"length": -63}, "ok": "1", "post": true}
+{"fn": "fingerprint_secret", "args": ["123456789"], "kwargs": {"length": -64}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": ["123456789"], "kwargs": {"length": -100}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": ["123456789"], "ok": "15e2b0d3c33891eb", "post": true}
+{"fn": "mask_secret", "args": ["短"], "ok": "***", "post": true}
+{"fn": "fingerprint_secret", "args": ["短"], "kwargs": {"length": 16}, "ok": "4ca8d4f77574e43a", "post": true}
+{"fn": "fingerprint_secret", "args": ["短"], "kwargs": {"length": 0}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": ["短"], "kwargs": {"length": 1}, "ok": "4", "post": true}
+{"fn": "fingerprint_secret", "args": ["短"], "kwargs": {"length": 8}, "ok": "4ca8d4f7", "post": true}
+{"fn": "fingerprint_secret", "args": ["短"], "kwargs": {"length": 64}, "ok": "4ca8d4f77574e43a0b515436ee0a86ca80c4f397ac1fc1b396ec05eaedef3d7d", "post": true}
+{"fn": "fingerprint_secret", "args": ["短"], "kwargs": {"length": 100}, "ok": "4ca8d4f77574e43a0b515436ee0a86ca80c4f397ac1fc1b396ec05eaedef3d7d", "post": true}
+{"fn": "fingerprint_secret", "args": ["短"], "kwargs": {"length": -1}, "ok": "4ca8d4f77574e43a0b515436ee0a86ca80c4f397ac1fc1b396ec05eaedef3d7", "post": true}
+{"fn": "fingerprint_secret", "args": ["短"], "kwargs": {"length": -4}, "ok": "4ca8d4f77574e43a0b515436ee0a86ca80c4f397ac1fc1b396ec05eaedef", "post": true}
+{"fn": "fingerprint_secret", "args": ["短"], "kwargs": {"length": -63}, "ok": "4", "post": true}
+{"fn": "fingerprint_secret", "args": ["短"], "kwargs": {"length": -64}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": ["短"], "kwargs": {"length": -100}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": ["短"], "ok": "4ca8d4f77574e43a", "post": true}
+{"fn": "mask_secret", "args": ["密碼一二三四五六七八九"], "ok": "密碼一二...六七八九", "post": true}
+{"fn": "fingerprint_secret", "args": ["密碼一二三四五六七八九"], "kwargs": {"length": 16}, "ok": "bbfc33d480c46b14", "post": true}
+{"fn": "fingerprint_secret", "args": ["密碼一二三四五六七八九"], "kwargs": {"length": 0}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": ["密碼一二三四五六七八九"], "kwargs": {"length": 1}, "ok": "b", "post": true}
+{"fn": "fingerprint_secret", "args": ["密碼一二三四五六七八九"], "kwargs": {"length": 8}, "ok": "bbfc33d4", "post": true}
+{"fn": "fingerprint_secret", "args": ["密碼一二三四五六七八九"], "kwargs": {"length": 64}, "ok": "bbfc33d480c46b14e23d80df8c284bfa04462a9dd36c37b7a6fd9618f21383fe", "post": true}
+{"fn": "fingerprint_secret", "args": ["密碼一二三四五六七八九"], "kwargs": {"length": 100}, "ok": "bbfc33d480c46b14e23d80df8c284bfa04462a9dd36c37b7a6fd9618f21383fe", "post": true}
+{"fn": "fingerprint_secret", "args": ["密碼一二三四五六七八九"], "kwargs": {"length": -1}, "ok": "bbfc33d480c46b14e23d80df8c284bfa04462a9dd36c37b7a6fd9618f21383f", "post": true}
+{"fn": "fingerprint_secret", "args": ["密碼一二三四五六七八九"], "kwargs": {"length": -4}, "ok": "bbfc33d480c46b14e23d80df8c284bfa04462a9dd36c37b7a6fd9618f213", "post": true}
+{"fn": "fingerprint_secret", "args": ["密碼一二三四五六七八九"], "kwargs": {"length": -63}, "ok": "b", "post": true}
+{"fn": "fingerprint_secret", "args": ["密碼一二三四五六七八九"], "kwargs": {"length": -64}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": ["密碼一二三四五六七八九"], "kwargs": {"length": -100}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": ["密碼一二三四五六七八九"], "ok": "bbfc33d480c46b14", "post": true}
+{"fn": "mask_secret", "args": ["😀😀😀😀😀😀😀😀😀"], "ok": "😀😀😀😀...😀😀😀😀", "post": true}
+{"fn": "fingerprint_secret", "args": ["😀😀😀😀😀😀😀😀😀"], "kwargs": {"length": 16}, "ok": "ba930b98aa274136", "post": true}
+{"fn": "fingerprint_secret", "args": ["😀😀😀😀😀😀😀😀😀"], "kwargs": {"length": 0}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": ["😀😀😀😀😀😀😀😀😀"], "kwargs": {"length": 1}, "ok": "b", "post": true}
+{"fn": "fingerprint_secret", "args": ["😀😀😀😀😀😀😀😀😀"], "kwargs": {"length": 8}, "ok": "ba930b98", "post": true}
+{"fn": "fingerprint_secret", "args": ["😀😀😀😀😀😀😀😀😀"], "kwargs": {"length": 64}, "ok": "ba930b98aa2741367add429fd8e01c8faa2a1bcde064c8c3bc169149a64fb2c2", "post": true}
+{"fn": "fingerprint_secret", "args": ["😀😀😀😀😀😀😀😀😀"], "kwargs": {"length": 100}, "ok": "ba930b98aa2741367add429fd8e01c8faa2a1bcde064c8c3bc169149a64fb2c2", "post": true}
+{"fn": "fingerprint_secret", "args": ["😀😀😀😀😀😀😀😀😀"], "kwargs": {"length": -1}, "ok": "ba930b98aa2741367add429fd8e01c8faa2a1bcde064c8c3bc169149a64fb2c", "post": true}
+{"fn": "fingerprint_secret", "args": ["😀😀😀😀😀😀😀😀😀"], "kwargs": {"length": -4}, "ok": "ba930b98aa2741367add429fd8e01c8faa2a1bcde064c8c3bc169149a64f", "post": true}
+{"fn": "fingerprint_secret", "args": ["😀😀😀😀😀😀😀😀😀"], "kwargs": {"length": -63}, "ok": "b", "post": true}
+{"fn": "fingerprint_secret", "args": ["😀😀😀😀😀😀😀😀😀"], "kwargs": {"length": -64}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": ["😀😀😀😀😀😀😀😀😀"], "kwargs": {"length": -100}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": ["😀😀😀😀😀😀😀😀😀"], "ok": "ba930b98aa274136", "post": true}
+{"fn": "mask_secret", "args": [""], "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [""], "kwargs": {"length": 16}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [""], "kwargs": {"length": 0}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [""], "kwargs": {"length": 1}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [""], "kwargs": {"length": 8}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [""], "kwargs": {"length": 64}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [""], "kwargs": {"length": 100}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [""], "kwargs": {"length": -1}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [""], "kwargs": {"length": -4}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [""], "kwargs": {"length": -63}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [""], "kwargs": {"length": -64}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [""], "kwargs": {"length": -100}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [""], "ok": "", "post": true}
+{"fn": "mask_secret", "args": [" "], "ok": "***", "post": true}
+{"fn": "fingerprint_secret", "args": [" "], "kwargs": {"length": 16}, "ok": "36a9e7f1c95b82ff", "post": true}
+{"fn": "fingerprint_secret", "args": [" "], "kwargs": {"length": 0}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [" "], "kwargs": {"length": 1}, "ok": "3", "post": true}
+{"fn": "fingerprint_secret", "args": [" "], "kwargs": {"length": 8}, "ok": "36a9e7f1", "post": true}
+{"fn": "fingerprint_secret", "args": [" "], "kwargs": {"length": 64}, "ok": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068", "post": true}
+{"fn": "fingerprint_secret", "args": [" "], "kwargs": {"length": 100}, "ok": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068", "post": true}
+{"fn": "fingerprint_secret", "args": [" "], "kwargs": {"length": -1}, "ok": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab614506", "post": true}
+{"fn": "fingerprint_secret", "args": [" "], "kwargs": {"length": -4}, "ok": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab614", "post": true}
+{"fn": "fingerprint_secret", "args": [" "], "kwargs": {"length": -63}, "ok": "3", "post": true}
+{"fn": "fingerprint_secret", "args": [" "], "kwargs": {"length": -64}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [" "], "kwargs": {"length": -100}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [" "], "ok": "36a9e7f1c95b82ff", "post": true}
+{"fn": "mask_secret", "args": [null], "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [null], "kwargs": {"length": 16}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [null], "kwargs": {"length": 0}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [null], "kwargs": {"length": 1}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [null], "kwargs": {"length": 8}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [null], "kwargs": {"length": 64}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [null], "kwargs": {"length": 100}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [null], "kwargs": {"length": -1}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [null], "kwargs": {"length": -4}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [null], "kwargs": {"length": -63}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [null], "kwargs": {"length": -64}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [null], "kwargs": {"length": -100}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [null], "ok": "", "post": true}
+{"fn": "mask_secret", "args": [0], "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [0], "kwargs": {"length": 16}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [0], "kwargs": {"length": 0}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [0], "kwargs": {"length": 1}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [0], "kwargs": {"length": 8}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [0], "kwargs": {"length": 64}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [0], "kwargs": {"length": 100}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [0], "kwargs": {"length": -1}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [0], "kwargs": {"length": -4}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [0], "kwargs": {"length": -63}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [0], "kwargs": {"length": -64}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [0], "kwargs": {"length": -100}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [0], "ok": "", "post": true}
+{"fn": "mask_secret", "args": [1], "ok": "***", "post": true}
+{"fn": "fingerprint_secret", "args": [1], "kwargs": {"length": 16}, "ok": "6b86b273ff34fce1", "post": true}
+{"fn": "fingerprint_secret", "args": [1], "kwargs": {"length": 0}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [1], "kwargs": {"length": 1}, "ok": "6", "post": true}
+{"fn": "fingerprint_secret", "args": [1], "kwargs": {"length": 8}, "ok": "6b86b273", "post": true}
+{"fn": "fingerprint_secret", "args": [1], "kwargs": {"length": 64}, "ok": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b", "post": true}
+{"fn": "fingerprint_secret", "args": [1], "kwargs": {"length": 100}, "ok": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b", "post": true}
+{"fn": "fingerprint_secret", "args": [1], "kwargs": {"length": -1}, "ok": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4", "post": true}
+{"fn": "fingerprint_secret", "args": [1], "kwargs": {"length": -4}, "ok": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb787", "post": true}
+{"fn": "fingerprint_secret", "args": [1], "kwargs": {"length": -63}, "ok": "6", "post": true}
+{"fn": "fingerprint_secret", "args": [1], "kwargs": {"length": -64}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [1], "kwargs": {"length": -100}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [1], "ok": "6b86b273ff34fce1", "post": true}
+{"fn": "mask_secret", "args": [-1], "ok": "***", "post": true}
+{"fn": "fingerprint_secret", "args": [-1], "kwargs": {"length": 16}, "ok": "1bad6b8cf97131fc", "post": true}
+{"fn": "fingerprint_secret", "args": [-1], "kwargs": {"length": 0}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [-1], "kwargs": {"length": 1}, "ok": "1", "post": true}
+{"fn": "fingerprint_secret", "args": [-1], "kwargs": {"length": 8}, "ok": "1bad6b8c", "post": true}
+{"fn": "fingerprint_secret", "args": [-1], "kwargs": {"length": 64}, "ok": "1bad6b8cf97131fceab8543e81f7757195fbb1d36b376ee994ad1cf17699c464", "post": true}
+{"fn": "fingerprint_secret", "args": [-1], "kwargs": {"length": 100}, "ok": "1bad6b8cf97131fceab8543e81f7757195fbb1d36b376ee994ad1cf17699c464", "post": true}
+{"fn": "fingerprint_secret", "args": [-1], "kwargs": {"length": -1}, "ok": "1bad6b8cf97131fceab8543e81f7757195fbb1d36b376ee994ad1cf17699c46", "post": true}
+{"fn": "fingerprint_secret", "args": [-1], "kwargs": {"length": -4}, "ok": "1bad6b8cf97131fceab8543e81f7757195fbb1d36b376ee994ad1cf17699", "post": true}
+{"fn": "fingerprint_secret", "args": [-1], "kwargs": {"length": -63}, "ok": "1", "post": true}
+{"fn": "fingerprint_secret", "args": [-1], "kwargs": {"length": -64}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [-1], "kwargs": {"length": -100}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [-1], "ok": "1bad6b8cf97131fc", "post": true}
+{"fn": "mask_secret", "args": [true], "ok": "***", "post": true}
+{"fn": "fingerprint_secret", "args": [true], "kwargs": {"length": 16}, "ok": "3cbc87c7681f34db", "post": true}
+{"fn": "fingerprint_secret", "args": [true], "kwargs": {"length": 0}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [true], "kwargs": {"length": 1}, "ok": "3", "post": true}
+{"fn": "fingerprint_secret", "args": [true], "kwargs": {"length": 8}, "ok": "3cbc87c7", "post": true}
+{"fn": "fingerprint_secret", "args": [true], "kwargs": {"length": 64}, "ok": "3cbc87c7681f34db4617feaa2c8801931bc5e42d8d0f560e756dd4cd92885f18", "post": true}
+{"fn": "fingerprint_secret", "args": [true], "kwargs": {"length": 100}, "ok": "3cbc87c7681f34db4617feaa2c8801931bc5e42d8d0f560e756dd4cd92885f18", "post": true}
+{"fn": "fingerprint_secret", "args": [true], "kwargs": {"length": -1}, "ok": "3cbc87c7681f34db4617feaa2c8801931bc5e42d8d0f560e756dd4cd92885f1", "post": true}
+{"fn": "fingerprint_secret", "args": [true], "kwargs": {"length": -4}, "ok": "3cbc87c7681f34db4617feaa2c8801931bc5e42d8d0f560e756dd4cd9288", "post": true}
+{"fn": "fingerprint_secret", "args": [true], "kwargs": {"length": -63}, "ok": "3", "post": true}
+{"fn": "fingerprint_secret", "args": [true], "kwargs": {"length": -64}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [true], "kwargs": {"length": -100}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [true], "ok": "3cbc87c7681f34db", "post": true}
+{"fn": "mask_secret", "args": [false], "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [false], "kwargs": {"length": 16}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [false], "kwargs": {"length": 0}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [false], "kwargs": {"length": 1}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [false], "kwargs": {"length": 8}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [false], "kwargs": {"length": 64}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [false], "kwargs": {"length": 100}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [false], "kwargs": {"length": -1}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [false], "kwargs": {"length": -4}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [false], "kwargs": {"length": -63}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [false], "kwargs": {"length": -64}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [false], "kwargs": {"length": -100}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [false], "ok": "", "post": true}
+{"fn": "mask_secret", "args": [3.14], "ok": "***", "post": true}
+{"fn": "fingerprint_secret", "args": [3.14], "kwargs": {"length": 16}, "ok": "2efff1261c25d94d", "post": true}
+{"fn": "fingerprint_secret", "args": [3.14], "kwargs": {"length": 0}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [3.14], "kwargs": {"length": 1}, "ok": "2", "post": true}
+{"fn": "fingerprint_secret", "args": [3.14], "kwargs": {"length": 8}, "ok": "2efff126", "post": true}
+{"fn": "fingerprint_secret", "args": [3.14], "kwargs": {"length": 64}, "ok": "2efff1261c25d94dd6698ea1047f5c0a7107ca98b0a6c2427ee6614143500215", "post": true}
+{"fn": "fingerprint_secret", "args": [3.14], "kwargs": {"length": 100}, "ok": "2efff1261c25d94dd6698ea1047f5c0a7107ca98b0a6c2427ee6614143500215", "post": true}
+{"fn": "fingerprint_secret", "args": [3.14], "kwargs": {"length": -1}, "ok": "2efff1261c25d94dd6698ea1047f5c0a7107ca98b0a6c2427ee661414350021", "post": true}
+{"fn": "fingerprint_secret", "args": [3.14], "kwargs": {"length": -4}, "ok": "2efff1261c25d94dd6698ea1047f5c0a7107ca98b0a6c2427ee661414350", "post": true}
+{"fn": "fingerprint_secret", "args": [3.14], "kwargs": {"length": -63}, "ok": "2", "post": true}
+{"fn": "fingerprint_secret", "args": [3.14], "kwargs": {"length": -64}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [3.14], "kwargs": {"length": -100}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [3.14], "ok": "2efff1261c25d94d", "post": true}
+{"fn": "mask_secret", "args": [1e+20], "ok": "***", "post": true}
+{"fn": "fingerprint_secret", "args": [1e+20], "kwargs": {"length": 16}, "ok": "7c18c9fbdcc82815", "post": true}
+{"fn": "fingerprint_secret", "args": [1e+20], "kwargs": {"length": 0}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [1e+20], "kwargs": {"length": 1}, "ok": "7", "post": true}
+{"fn": "fingerprint_secret", "args": [1e+20], "kwargs": {"length": 8}, "ok": "7c18c9fb", "post": true}
+{"fn": "fingerprint_secret", "args": [1e+20], "kwargs": {"length": 64}, "ok": "7c18c9fbdcc8281573e9db9e04f04c3790b10696f3706f0f03fa87427d33e28b", "post": true}
+{"fn": "fingerprint_secret", "args": [1e+20], "kwargs": {"length": 100}, "ok": "7c18c9fbdcc8281573e9db9e04f04c3790b10696f3706f0f03fa87427d33e28b", "post": true}
+{"fn": "fingerprint_secret", "args": [1e+20], "kwargs": {"length": -1}, "ok": "7c18c9fbdcc8281573e9db9e04f04c3790b10696f3706f0f03fa87427d33e28", "post": true}
+{"fn": "fingerprint_secret", "args": [1e+20], "kwargs": {"length": -4}, "ok": "7c18c9fbdcc8281573e9db9e04f04c3790b10696f3706f0f03fa87427d33", "post": true}
+{"fn": "fingerprint_secret", "args": [1e+20], "kwargs": {"length": -63}, "ok": "7", "post": true}
+{"fn": "fingerprint_secret", "args": [1e+20], "kwargs": {"length": -64}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [1e+20], "kwargs": {"length": -100}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [1e+20], "ok": "7c18c9fbdcc82815", "post": true}
+{"fn": "mask_secret", "args": [1e-07], "ok": "***", "post": true}
+{"fn": "fingerprint_secret", "args": [1e-07], "kwargs": {"length": 16}, "ok": "e485fac25775a7da", "post": true}
+{"fn": "fingerprint_secret", "args": [1e-07], "kwargs": {"length": 0}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [1e-07], "kwargs": {"length": 1}, "ok": "e", "post": true}
+{"fn": "fingerprint_secret", "args": [1e-07], "kwargs": {"length": 8}, "ok": "e485fac2", "post": true}
+{"fn": "fingerprint_secret", "args": [1e-07], "kwargs": {"length": 64}, "ok": "e485fac25775a7da830698e7daac582737fc8b43ba4b351467a16cf8ed83122a", "post": true}
+{"fn": "fingerprint_secret", "args": [1e-07], "kwargs": {"length": 100}, "ok": "e485fac25775a7da830698e7daac582737fc8b43ba4b351467a16cf8ed83122a", "post": true}
+{"fn": "fingerprint_secret", "args": [1e-07], "kwargs": {"length": -1}, "ok": "e485fac25775a7da830698e7daac582737fc8b43ba4b351467a16cf8ed83122", "post": true}
+{"fn": "fingerprint_secret", "args": [1e-07], "kwargs": {"length": -4}, "ok": "e485fac25775a7da830698e7daac582737fc8b43ba4b351467a16cf8ed83", "post": true}
+{"fn": "fingerprint_secret", "args": [1e-07], "kwargs": {"length": -63}, "ok": "e", "post": true}
+{"fn": "fingerprint_secret", "args": [1e-07], "kwargs": {"length": -64}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [1e-07], "kwargs": {"length": -100}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [1e-07], "ok": "e485fac25775a7da", "post": true}
+{"fn": "mask_secret", "args": [12345678901234567890], "ok": "1234...7890", "post": true}
+{"fn": "fingerprint_secret", "args": [12345678901234567890], "kwargs": {"length": 16}, "ok": "6ed645ef0e1abea1", "post": true}
+{"fn": "fingerprint_secret", "args": [12345678901234567890], "kwargs": {"length": 0}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [12345678901234567890], "kwargs": {"length": 1}, "ok": "6", "post": true}
+{"fn": "fingerprint_secret", "args": [12345678901234567890], "kwargs": {"length": 8}, "ok": "6ed645ef", "post": true}
+{"fn": "fingerprint_secret", "args": [12345678901234567890], "kwargs": {"length": 64}, "ok": "6ed645ef0e1abea1bf1e4e935ff04f9e18d39812387f63cda3415b46240f0405", "post": true}
+{"fn": "fingerprint_secret", "args": [12345678901234567890], "kwargs": {"length": 100}, "ok": "6ed645ef0e1abea1bf1e4e935ff04f9e18d39812387f63cda3415b46240f0405", "post": true}
+{"fn": "fingerprint_secret", "args": [12345678901234567890], "kwargs": {"length": -1}, "ok": "6ed645ef0e1abea1bf1e4e935ff04f9e18d39812387f63cda3415b46240f040", "post": true}
+{"fn": "fingerprint_secret", "args": [12345678901234567890], "kwargs": {"length": -4}, "ok": "6ed645ef0e1abea1bf1e4e935ff04f9e18d39812387f63cda3415b46240f", "post": true}
+{"fn": "fingerprint_secret", "args": [12345678901234567890], "kwargs": {"length": -63}, "ok": "6", "post": true}
+{"fn": "fingerprint_secret", "args": [12345678901234567890], "kwargs": {"length": -64}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [12345678901234567890], "kwargs": {"length": -100}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [12345678901234567890], "ok": "6ed645ef0e1abea1", "post": true}
+{"fn": "mask_secret", "args": [[]], "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [[]], "kwargs": {"length": 16}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [[]], "kwargs": {"length": 0}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [[]], "kwargs": {"length": 1}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [[]], "kwargs": {"length": 8}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [[]], "kwargs": {"length": 64}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [[]], "kwargs": {"length": 100}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [[]], "kwargs": {"length": -1}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [[]], "kwargs": {"length": -4}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [[]], "kwargs": {"length": -63}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [[]], "kwargs": {"length": -64}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [[]], "kwargs": {"length": -100}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [[]], "ok": "", "post": true}
+{"fn": "mask_secret", "args": [["abc", 1]], "ok": "['ab..., 1]", "post": true}
+{"fn": "fingerprint_secret", "args": [["abc", 1]], "kwargs": {"length": 16}, "ok": "8b23ddc9690c81e7", "post": true}
+{"fn": "fingerprint_secret", "args": [["abc", 1]], "kwargs": {"length": 0}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [["abc", 1]], "kwargs": {"length": 1}, "ok": "8", "post": true}
+{"fn": "fingerprint_secret", "args": [["abc", 1]], "kwargs": {"length": 8}, "ok": "8b23ddc9", "post": true}
+{"fn": "fingerprint_secret", "args": [["abc", 1]], "kwargs": {"length": 64}, "ok": "8b23ddc9690c81e74859fa5a9ee840487ee6bf70d4bec5555b8803f512d38b6e", "post": true}
+{"fn": "fingerprint_secret", "args": [["abc", 1]], "kwargs": {"length": 100}, "ok": "8b23ddc9690c81e74859fa5a9ee840487ee6bf70d4bec5555b8803f512d38b6e", "post": true}
+{"fn": "fingerprint_secret", "args": [["abc", 1]], "kwargs": {"length": -1}, "ok": "8b23ddc9690c81e74859fa5a9ee840487ee6bf70d4bec5555b8803f512d38b6", "post": true}
+{"fn": "fingerprint_secret", "args": [["abc", 1]], "kwargs": {"length": -4}, "ok": "8b23ddc9690c81e74859fa5a9ee840487ee6bf70d4bec5555b8803f512d3", "post": true}
+{"fn": "fingerprint_secret", "args": [["abc", 1]], "kwargs": {"length": -63}, "ok": "8", "post": true}
+{"fn": "fingerprint_secret", "args": [["abc", 1]], "kwargs": {"length": -64}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [["abc", 1]], "kwargs": {"length": -100}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [["abc", 1]], "ok": "8b23ddc9690c81e7", "post": true}
+{"fn": "mask_secret", "args": [{}], "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [{}], "kwargs": {"length": 16}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [{}], "kwargs": {"length": 0}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [{}], "kwargs": {"length": 1}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [{}], "kwargs": {"length": 8}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [{}], "kwargs": {"length": 64}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [{}], "kwargs": {"length": 100}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [{}], "kwargs": {"length": -1}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [{}], "kwargs": {"length": -4}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [{}], "kwargs": {"length": -63}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [{}], "kwargs": {"length": -64}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [{}], "kwargs": {"length": -100}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [{}], "ok": "", "post": true}
+{"fn": "mask_secret", "args": [{"a": "b"}], "ok": "{'a'...'b'}", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": "b"}], "kwargs": {"length": 16}, "ok": "786cd97a1aab145b", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": "b"}], "kwargs": {"length": 0}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": "b"}], "kwargs": {"length": 1}, "ok": "7", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": "b"}], "kwargs": {"length": 8}, "ok": "786cd97a", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": "b"}], "kwargs": {"length": 64}, "ok": "786cd97a1aab145b408dc7298795aa73138af54acaf36df39d3c5267fbcebf71", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": "b"}], "kwargs": {"length": 100}, "ok": "786cd97a1aab145b408dc7298795aa73138af54acaf36df39d3c5267fbcebf71", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": "b"}], "kwargs": {"length": -1}, "ok": "786cd97a1aab145b408dc7298795aa73138af54acaf36df39d3c5267fbcebf7", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": "b"}], "kwargs": {"length": -4}, "ok": "786cd97a1aab145b408dc7298795aa73138af54acaf36df39d3c5267fbce", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": "b"}], "kwargs": {"length": -63}, "ok": "7", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": "b"}], "kwargs": {"length": -64}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": "b"}], "kwargs": {"length": -100}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": [{"a": "b"}], "ok": "786cd97a1aab145b", "post": true}
+{"fn": "mask_secret", "args": ["line\nbreak\ttab'quote\""], "ok": "line...ote\"", "post": true}
+{"fn": "fingerprint_secret", "args": ["line\nbreak\ttab'quote\""], "kwargs": {"length": 16}, "ok": "0b9d0c5bccc7167b", "post": true}
+{"fn": "fingerprint_secret", "args": ["line\nbreak\ttab'quote\""], "kwargs": {"length": 0}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": ["line\nbreak\ttab'quote\""], "kwargs": {"length": 1}, "ok": "0", "post": true}
+{"fn": "fingerprint_secret", "args": ["line\nbreak\ttab'quote\""], "kwargs": {"length": 8}, "ok": "0b9d0c5b", "post": true}
+{"fn": "fingerprint_secret", "args": ["line\nbreak\ttab'quote\""], "kwargs": {"length": 64}, "ok": "0b9d0c5bccc7167b79ecf66dc4784b42b071b4ba9c1d56b7b0dc79b5b0fa14b8", "post": true}
+{"fn": "fingerprint_secret", "args": ["line\nbreak\ttab'quote\""], "kwargs": {"length": 100}, "ok": "0b9d0c5bccc7167b79ecf66dc4784b42b071b4ba9c1d56b7b0dc79b5b0fa14b8", "post": true}
+{"fn": "fingerprint_secret", "args": ["line\nbreak\ttab'quote\""], "kwargs": {"length": -1}, "ok": "0b9d0c5bccc7167b79ecf66dc4784b42b071b4ba9c1d56b7b0dc79b5b0fa14b", "post": true}
+{"fn": "fingerprint_secret", "args": ["line\nbreak\ttab'quote\""], "kwargs": {"length": -4}, "ok": "0b9d0c5bccc7167b79ecf66dc4784b42b071b4ba9c1d56b7b0dc79b5b0fa", "post": true}
+{"fn": "fingerprint_secret", "args": ["line\nbreak\ttab'quote\""], "kwargs": {"length": -63}, "ok": "0", "post": true}
+{"fn": "fingerprint_secret", "args": ["line\nbreak\ttab'quote\""], "kwargs": {"length": -64}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": ["line\nbreak\ttab'quote\""], "kwargs": {"length": -100}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": ["line\nbreak\ttab'quote\""], "ok": "0b9d0c5bccc7167b", "post": true}
+{"fn": "mask_secret", "args": ["\u0000​"], "ok": "***", "post": true}
+{"fn": "fingerprint_secret", "args": ["\u0000​"], "kwargs": {"length": 16}, "ok": "9da82b0cdc20a025", "post": true}
+{"fn": "fingerprint_secret", "args": ["\u0000​"], "kwargs": {"length": 0}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": ["\u0000​"], "kwargs": {"length": 1}, "ok": "9", "post": true}
+{"fn": "fingerprint_secret", "args": ["\u0000​"], "kwargs": {"length": 8}, "ok": "9da82b0c", "post": true}
+{"fn": "fingerprint_secret", "args": ["\u0000​"], "kwargs": {"length": 64}, "ok": "9da82b0cdc20a0255554c5b316964708c73c1993748dce8e4839176b035f9289", "post": true}
+{"fn": "fingerprint_secret", "args": ["\u0000​"], "kwargs": {"length": 100}, "ok": "9da82b0cdc20a0255554c5b316964708c73c1993748dce8e4839176b035f9289", "post": true}
+{"fn": "fingerprint_secret", "args": ["\u0000​"], "kwargs": {"length": -1}, "ok": "9da82b0cdc20a0255554c5b316964708c73c1993748dce8e4839176b035f928", "post": true}
+{"fn": "fingerprint_secret", "args": ["\u0000​"], "kwargs": {"length": -4}, "ok": "9da82b0cdc20a0255554c5b316964708c73c1993748dce8e4839176b035f", "post": true}
+{"fn": "fingerprint_secret", "args": ["\u0000​"], "kwargs": {"length": -63}, "ok": "9", "post": true}
+{"fn": "fingerprint_secret", "args": ["\u0000​"], "kwargs": {"length": -64}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": ["\u0000​"], "kwargs": {"length": -100}, "ok": "", "post": true}
+{"fn": "fingerprint_secret", "args": ["\u0000​"], "ok": "9da82b0cdc20a025", "post": true}
+{"fn": "redact_sensitive_data", "args": [{"api_key": "sk-1234567890abcdef", "model": "gpt-5", "nested": {"proxy_password": "secret"}}], "ok": {"api_key": "sk-1...cdef", "model": "gpt-5", "nested": {"proxy_password": "***"}}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"api_key": "sk-1234567890abcdef", "model": "gpt-5", "nested": {"proxy_password": "secret"}}], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [{"api_key": "sk-1234567890abcdef", "model": "gpt-5", "nested": {"proxy_password": "secret"}}], "kwargs": {"max_depth": 1}, "ok": {"api_key": "sk-1...cdef", "model": "<max-depth>", "nested": "<max-depth>"}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"api_key": "sk-1234567890abcdef", "model": "gpt-5", "nested": {"proxy_password": "secret"}}], "kwargs": {"max_depth": 2}, "ok": {"api_key": "sk-1...cdef", "model": "gpt-5", "nested": {"proxy_password": "***"}}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"api_key": "sk-1234567890abcdef", "model": "gpt-5", "nested": {"proxy_password": "secret"}}], "kwargs": {"max_depth": 3}, "ok": {"api_key": "sk-1...cdef", "model": "gpt-5", "nested": {"proxy_password": "***"}}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"api_key": "sk-1234567890abcdef", "model": "gpt-5", "nested": {"proxy_password": "secret"}}], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [{"api_key": "sk-1234567890abcdef", "model": "gpt-5", "nested": {"proxy_password": "secret"}}], "kwargs": {"max_depth": 20}, "ok": {"api_key": "sk-1...cdef", "model": "gpt-5", "nested": {"proxy_password": "***"}}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"headers": {"Authorization": "Bearer abcdefghijklmnop"}, "params": [{"access_token": "tttttttttttttttttttttttttttttt"}]}], "ok": {"headers": {"Authorization": "Bear...mnop"}, "params": [{"access_token": "tttt...tttt"}]}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"headers": {"Authorization": "Bearer abcdefghijklmnop"}, "params": [{"access_token": "tttttttttttttttttttttttttttttt"}]}], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [{"headers": {"Authorization": "Bearer abcdefghijklmnop"}, "params": [{"access_token": "tttttttttttttttttttttttttttttt"}]}], "kwargs": {"max_depth": 1}, "ok": {"headers": "<max-depth>", "params": "<max-depth>"}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"headers": {"Authorization": "Bearer abcdefghijklmnop"}, "params": [{"access_token": "tttttttttttttttttttttttttttttt"}]}], "kwargs": {"max_depth": 2}, "ok": {"headers": {"Authorization": "Bear...mnop"}, "params": ["<max-depth>"]}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"headers": {"Authorization": "Bearer abcdefghijklmnop"}, "params": [{"access_token": "tttttttttttttttttttttttttttttt"}]}], "kwargs": {"max_depth": 3}, "ok": {"headers": {"Authorization": "Bear...mnop"}, "params": [{"access_token": "tttt...tttt"}]}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"headers": {"Authorization": "Bearer abcdefghijklmnop"}, "params": [{"access_token": "tttttttttttttttttttttttttttttt"}]}], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [{"headers": {"Authorization": "Bearer abcdefghijklmnop"}, "params": [{"access_token": "tttttttttttttttttttttttttttttt"}]}], "kwargs": {"max_depth": 20}, "ok": {"headers": {"Authorization": "Bear...mnop"}, "params": [{"access_token": "tttt...tttt"}]}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"steam_web_api_key": "ABCDEF0123456789ABCDEF0123456789", "query": {"appid": 294100, "page": 1}}], "ok": {"steam_web_api_key": "ABCD...6789", "query": {"appid": 294100, "page": 1}}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"steam_web_api_key": "ABCDEF0123456789ABCDEF0123456789", "query": {"appid": 294100, "page": 1}}], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [{"steam_web_api_key": "ABCDEF0123456789ABCDEF0123456789", "query": {"appid": 294100, "page": 1}}], "kwargs": {"max_depth": 1}, "ok": {"steam_web_api_key": "ABCD...6789", "query": "<max-depth>"}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"steam_web_api_key": "ABCDEF0123456789ABCDEF0123456789", "query": {"appid": 294100, "page": 1}}], "kwargs": {"max_depth": 2}, "ok": {"steam_web_api_key": "ABCD...6789", "query": {"appid": "<max-depth>", "page": "<max-depth>"}}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"steam_web_api_key": "ABCDEF0123456789ABCDEF0123456789", "query": {"appid": 294100, "page": 1}}], "kwargs": {"max_depth": 3}, "ok": {"steam_web_api_key": "ABCD...6789", "query": {"appid": 294100, "page": 1}}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"steam_web_api_key": "ABCDEF0123456789ABCDEF0123456789", "query": {"appid": 294100, "page": 1}}], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [{"steam_web_api_key": "ABCDEF0123456789ABCDEF0123456789", "query": {"appid": 294100, "page": 1}}], "kwargs": {"max_depth": 20}, "ok": {"steam_web_api_key": "ABCD...6789", "query": {"appid": 294100, "page": 1}}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": {"b": {"c": {"d": {"e": {"f": {"g": {"h": {"i": {"password": "deep"}}}}}}}}}}], "ok": {"a": {"b": {"c": {"d": {"e": {"f": {"g": {"h": "<max-depth>"}}}}}}}}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": {"b": {"c": {"d": {"e": {"f": {"g": {"h": {"i": {"password": "deep"}}}}}}}}}}], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": {"b": {"c": {"d": {"e": {"f": {"g": {"h": {"i": {"password": "deep"}}}}}}}}}}], "kwargs": {"max_depth": 1}, "ok": {"a": "<max-depth>"}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": {"b": {"c": {"d": {"e": {"f": {"g": {"h": {"i": {"password": "deep"}}}}}}}}}}], "kwargs": {"max_depth": 2}, "ok": {"a": {"b": "<max-depth>"}}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": {"b": {"c": {"d": {"e": {"f": {"g": {"h": {"i": {"password": "deep"}}}}}}}}}}], "kwargs": {"max_depth": 3}, "ok": {"a": {"b": {"c": "<max-depth>"}}}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": {"b": {"c": {"d": {"e": {"f": {"g": {"h": {"i": {"password": "deep"}}}}}}}}}}], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": {"b": {"c": {"d": {"e": {"f": {"g": {"h": {"i": {"password": "deep"}}}}}}}}}}], "kwargs": {"max_depth": 20}, "ok": {"a": {"b": {"c": {"d": {"e": {"f": {"g": {"h": {"i": {"password": "***"}}}}}}}}}}, "post": true}
+{"fn": "redact_sensitive_data", "args": [[{"token": 1}, {"github_token": null}, {"client_secret": ""}, {"x_secret": 0}, {"y_secret": false}]], "ok": [{"token": 1}, {"github_token": ""}, {"client_secret": ""}, {"x_secret": ""}, {"y_secret": ""}], "post": true}
+{"fn": "redact_sensitive_data", "args": [[{"token": 1}, {"github_token": null}, {"client_secret": ""}, {"x_secret": 0}, {"y_secret": false}]], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [[{"token": 1}, {"github_token": null}, {"client_secret": ""}, {"x_secret": 0}, {"y_secret": false}]], "kwargs": {"max_depth": 1}, "ok": ["<max-depth>", "<max-depth>", "<max-depth>", "<max-depth>", "<max-depth>"], "post": true}
+{"fn": "redact_sensitive_data", "args": [[{"token": 1}, {"github_token": null}, {"client_secret": ""}, {"x_secret": 0}, {"y_secret": false}]], "kwargs": {"max_depth": 2}, "ok": [{"token": "<max-depth>"}, {"github_token": ""}, {"client_secret": ""}, {"x_secret": ""}, {"y_secret": ""}], "post": true}
+{"fn": "redact_sensitive_data", "args": [[{"token": 1}, {"github_token": null}, {"client_secret": ""}, {"x_secret": 0}, {"y_secret": false}]], "kwargs": {"max_depth": 3}, "ok": [{"token": 1}, {"github_token": ""}, {"client_secret": ""}, {"x_secret": ""}, {"y_secret": ""}], "post": true}
+{"fn": "redact_sensitive_data", "args": [[{"token": 1}, {"github_token": null}, {"client_secret": ""}, {"x_secret": 0}, {"y_secret": false}]], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [[{"token": 1}, {"github_token": null}, {"client_secret": ""}, {"x_secret": 0}, {"y_secret": false}]], "kwargs": {"max_depth": 20}, "ok": [{"token": 1}, {"github_token": ""}, {"client_secret": ""}, {"x_secret": ""}, {"y_secret": ""}], "post": true}
+{"fn": "redact_sensitive_data", "args": [{"list": [[["x"]]], "empty": {}, "n": null, "f": 2.5, "b": true}], "ok": {"list": [[["x"]]], "empty": {}, "n": null, "f": 2.5, "b": true}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"list": [[["x"]]], "empty": {}, "n": null, "f": 2.5, "b": true}], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [{"list": [[["x"]]], "empty": {}, "n": null, "f": 2.5, "b": true}], "kwargs": {"max_depth": 1}, "ok": {"list": "<max-depth>", "empty": "<max-depth>", "n": "<max-depth>", "f": "<max-depth>", "b": "<max-depth>"}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"list": [[["x"]]], "empty": {}, "n": null, "f": 2.5, "b": true}], "kwargs": {"max_depth": 2}, "ok": {"list": ["<max-depth>"], "empty": {}, "n": null, "f": 2.5, "b": true}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"list": [[["x"]]], "empty": {}, "n": null, "f": 2.5, "b": true}], "kwargs": {"max_depth": 3}, "ok": {"list": [["<max-depth>"]], "empty": {}, "n": null, "f": 2.5, "b": true}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"list": [[["x"]]], "empty": {}, "n": null, "f": 2.5, "b": true}], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [{"list": [[["x"]]], "empty": {}, "n": null, "f": 2.5, "b": true}], "kwargs": {"max_depth": 20}, "ok": {"list": [[["x"]]], "empty": {}, "n": null, "f": 2.5, "b": true}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"名稱": "值", "passwords": ["a", "b"], "PASSWORD": ["a", "b"], "secret": {"k": "vvvvvvvvvv"}}], "ok": {"名稱": "值", "passwords": ["a", "b"], "PASSWORD": "['a'...'b']", "secret": "{'k'...vv'}"}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"名稱": "值", "passwords": ["a", "b"], "PASSWORD": ["a", "b"], "secret": {"k": "vvvvvvvvvv"}}], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [{"名稱": "值", "passwords": ["a", "b"], "PASSWORD": ["a", "b"], "secret": {"k": "vvvvvvvvvv"}}], "kwargs": {"max_depth": 1}, "ok": {"名稱": "<max-depth>", "passwords": "<max-depth>", "PASSWORD": "['a'...'b']", "secret": "{'k'...vv'}"}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"名稱": "值", "passwords": ["a", "b"], "PASSWORD": ["a", "b"], "secret": {"k": "vvvvvvvvvv"}}], "kwargs": {"max_depth": 2}, "ok": {"名稱": "值", "passwords": ["<max-depth>", "<max-depth>"], "PASSWORD": "['a'...'b']", "secret": "{'k'...vv'}"}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"名稱": "值", "passwords": ["a", "b"], "PASSWORD": ["a", "b"], "secret": {"k": "vvvvvvvvvv"}}], "kwargs": {"max_depth": 3}, "ok": {"名稱": "值", "passwords": ["a", "b"], "PASSWORD": "['a'...'b']", "secret": "{'k'...vv'}"}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"名稱": "值", "passwords": ["a", "b"], "PASSWORD": ["a", "b"], "secret": {"k": "vvvvvvvvvv"}}], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [{"名稱": "值", "passwords": ["a", "b"], "PASSWORD": ["a", "b"], "secret": {"k": "vvvvvvvvvv"}}], "kwargs": {"max_depth": 20}, "ok": {"名稱": "值", "passwords": ["a", "b"], "PASSWORD": "['a'...'b']", "secret": "{'k'...vv'}"}, "post": true}
+{"fn": "redact_sensitive_data", "args": ["plain"], "ok": "plain", "post": true}
+{"fn": "redact_sensitive_data", "args": ["plain"], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": ["plain"], "kwargs": {"max_depth": 1}, "ok": "plain", "post": true}
+{"fn": "redact_sensitive_data", "args": ["plain"], "kwargs": {"max_depth": 2}, "ok": "plain", "post": true}
+{"fn": "redact_sensitive_data", "args": ["plain"], "kwargs": {"max_depth": 3}, "ok": "plain", "post": true}
+{"fn": "redact_sensitive_data", "args": ["plain"], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": ["plain"], "kwargs": {"max_depth": 20}, "ok": "plain", "post": true}
+{"fn": "redact_sensitive_data", "args": [42], "ok": 42, "post": true}
+{"fn": "redact_sensitive_data", "args": [42], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [42], "kwargs": {"max_depth": 1}, "ok": 42, "post": true}
+{"fn": "redact_sensitive_data", "args": [42], "kwargs": {"max_depth": 2}, "ok": 42, "post": true}
+{"fn": "redact_sensitive_data", "args": [42], "kwargs": {"max_depth": 3}, "ok": 42, "post": true}
+{"fn": "redact_sensitive_data", "args": [42], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [42], "kwargs": {"max_depth": 20}, "ok": 42, "post": true}
+{"fn": "redact_sensitive_data", "args": [null], "ok": null, "post": true}
+{"fn": "redact_sensitive_data", "args": [null], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [null], "kwargs": {"max_depth": 1}, "ok": null, "post": true}
+{"fn": "redact_sensitive_data", "args": [null], "kwargs": {"max_depth": 2}, "ok": null, "post": true}
+{"fn": "redact_sensitive_data", "args": [null], "kwargs": {"max_depth": 3}, "ok": null, "post": true}
+{"fn": "redact_sensitive_data", "args": [null], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [null], "kwargs": {"max_depth": 20}, "ok": null, "post": true}
+{"fn": "redact_sensitive_data", "args": [true], "ok": true, "post": true}
+{"fn": "redact_sensitive_data", "args": [true], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [true], "kwargs": {"max_depth": 1}, "ok": true, "post": true}
+{"fn": "redact_sensitive_data", "args": [true], "kwargs": {"max_depth": 2}, "ok": true, "post": true}
+{"fn": "redact_sensitive_data", "args": [true], "kwargs": {"max_depth": 3}, "ok": true, "post": true}
+{"fn": "redact_sensitive_data", "args": [true], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [true], "kwargs": {"max_depth": 20}, "ok": true, "post": true}
+{"fn": "redact_sensitive_data", "args": [[]], "ok": [], "post": true}
+{"fn": "redact_sensitive_data", "args": [[]], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [[]], "kwargs": {"max_depth": 1}, "ok": [], "post": true}
+{"fn": "redact_sensitive_data", "args": [[]], "kwargs": {"max_depth": 2}, "ok": [], "post": true}
+{"fn": "redact_sensitive_data", "args": [[]], "kwargs": {"max_depth": 3}, "ok": [], "post": true}
+{"fn": "redact_sensitive_data", "args": [[]], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [[]], "kwargs": {"max_depth": 20}, "ok": [], "post": true}
+{"fn": "redact_sensitive_data", "args": [{}], "ok": {}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{}], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [{}], "kwargs": {"max_depth": 1}, "ok": {}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{}], "kwargs": {"max_depth": 2}, "ok": {}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{}], "kwargs": {"max_depth": 3}, "ok": {}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{}], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [{}], "kwargs": {"max_depth": 20}, "ok": {}, "post": true}
+{"fn": "redact_sensitive_data", "args": [[1, [2, [3, [4, [5, [6, [7, [8, [9]]]]]]]]]], "ok": [1, [2, [3, [4, [5, [6, [7, ["<max-depth>", "<max-depth>"]]]]]]]], "post": true}
+{"fn": "redact_sensitive_data", "args": [[1, [2, [3, [4, [5, [6, [7, [8, [9]]]]]]]]]], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [[1, [2, [3, [4, [5, [6, [7, [8, [9]]]]]]]]]], "kwargs": {"max_depth": 1}, "ok": ["<max-depth>", "<max-depth>"], "post": true}
+{"fn": "redact_sensitive_data", "args": [[1, [2, [3, [4, [5, [6, [7, [8, [9]]]]]]]]]], "kwargs": {"max_depth": 2}, "ok": [1, ["<max-depth>", "<max-depth>"]], "post": true}
+{"fn": "redact_sensitive_data", "args": [[1, [2, [3, [4, [5, [6, [7, [8, [9]]]]]]]]]], "kwargs": {"max_depth": 3}, "ok": [1, [2, ["<max-depth>", "<max-depth>"]]], "post": true}
+{"fn": "redact_sensitive_data", "args": [[1, [2, [3, [4, [5, [6, [7, [8, [9]]]]]]]]]], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [[1, [2, [3, [4, [5, [6, [7, [8, [9]]]]]]]]]], "kwargs": {"max_depth": 20}, "ok": [1, [2, [3, [4, [5, [6, [7, [8, [9]]]]]]]]], "post": true}
+{"fn": "redact_sensitive_data", "args": ["sk-1234567890abcdef"], "ok": "sk-1234567890abcdef", "post": true}
+{"fn": "redact_sensitive_data", "args": ["sk-1234567890abcdef"], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": ["sk-1234567890abcdef"], "kwargs": {"max_depth": 1}, "ok": "sk-1234567890abcdef", "post": true}
+{"fn": "redact_sensitive_data", "args": ["sk-1234567890abcdef"], "kwargs": {"max_depth": 2}, "ok": "sk-1234567890abcdef", "post": true}
+{"fn": "redact_sensitive_data", "args": ["sk-1234567890abcdef"], "kwargs": {"max_depth": 3}, "ok": "sk-1234567890abcdef", "post": true}
+{"fn": "redact_sensitive_data", "args": ["sk-1234567890abcdef"], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": ["sk-1234567890abcdef"], "kwargs": {"max_depth": 20}, "ok": "sk-1234567890abcdef", "post": true}
+{"fn": "redact_sensitive_data", "args": ["12345678"], "ok": "12345678", "post": true}
+{"fn": "redact_sensitive_data", "args": ["12345678"], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": ["12345678"], "kwargs": {"max_depth": 1}, "ok": "12345678", "post": true}
+{"fn": "redact_sensitive_data", "args": ["12345678"], "kwargs": {"max_depth": 2}, "ok": "12345678", "post": true}
+{"fn": "redact_sensitive_data", "args": ["12345678"], "kwargs": {"max_depth": 3}, "ok": "12345678", "post": true}
+{"fn": "redact_sensitive_data", "args": ["12345678"], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": ["12345678"], "kwargs": {"max_depth": 20}, "ok": "12345678", "post": true}
+{"fn": "redact_sensitive_data", "args": ["123456789"], "ok": "123456789", "post": true}
+{"fn": "redact_sensitive_data", "args": ["123456789"], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": ["123456789"], "kwargs": {"max_depth": 1}, "ok": "123456789", "post": true}
+{"fn": "redact_sensitive_data", "args": ["123456789"], "kwargs": {"max_depth": 2}, "ok": "123456789", "post": true}
+{"fn": "redact_sensitive_data", "args": ["123456789"], "kwargs": {"max_depth": 3}, "ok": "123456789", "post": true}
+{"fn": "redact_sensitive_data", "args": ["123456789"], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": ["123456789"], "kwargs": {"max_depth": 20}, "ok": "123456789", "post": true}
+{"fn": "redact_sensitive_data", "args": ["短"], "ok": "短", "post": true}
+{"fn": "redact_sensitive_data", "args": ["短"], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": ["短"], "kwargs": {"max_depth": 1}, "ok": "短", "post": true}
+{"fn": "redact_sensitive_data", "args": ["短"], "kwargs": {"max_depth": 2}, "ok": "短", "post": true}
+{"fn": "redact_sensitive_data", "args": ["短"], "kwargs": {"max_depth": 3}, "ok": "短", "post": true}
+{"fn": "redact_sensitive_data", "args": ["短"], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": ["短"], "kwargs": {"max_depth": 20}, "ok": "短", "post": true}
+{"fn": "redact_sensitive_data", "args": ["密碼一二三四五六七八九"], "ok": "密碼一二三四五六七八九", "post": true}
+{"fn": "redact_sensitive_data", "args": ["密碼一二三四五六七八九"], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": ["密碼一二三四五六七八九"], "kwargs": {"max_depth": 1}, "ok": "密碼一二三四五六七八九", "post": true}
+{"fn": "redact_sensitive_data", "args": ["密碼一二三四五六七八九"], "kwargs": {"max_depth": 2}, "ok": "密碼一二三四五六七八九", "post": true}
+{"fn": "redact_sensitive_data", "args": ["密碼一二三四五六七八九"], "kwargs": {"max_depth": 3}, "ok": "密碼一二三四五六七八九", "post": true}
+{"fn": "redact_sensitive_data", "args": ["密碼一二三四五六七八九"], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": ["密碼一二三四五六七八九"], "kwargs": {"max_depth": 20}, "ok": "密碼一二三四五六七八九", "post": true}
+{"fn": "redact_sensitive_data", "args": ["😀😀😀😀😀😀😀😀😀"], "ok": "😀😀😀😀😀😀😀😀😀", "post": true}
+{"fn": "redact_sensitive_data", "args": ["😀😀😀😀😀😀😀😀😀"], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": ["😀😀😀😀😀😀😀😀😀"], "kwargs": {"max_depth": 1}, "ok": "😀😀😀😀😀😀😀😀😀", "post": true}
+{"fn": "redact_sensitive_data", "args": ["😀😀😀😀😀😀😀😀😀"], "kwargs": {"max_depth": 2}, "ok": "😀😀😀😀😀😀😀😀😀", "post": true}
+{"fn": "redact_sensitive_data", "args": ["😀😀😀😀😀😀😀😀😀"], "kwargs": {"max_depth": 3}, "ok": "😀😀😀😀😀😀😀😀😀", "post": true}
+{"fn": "redact_sensitive_data", "args": ["😀😀😀😀😀😀😀😀😀"], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": ["😀😀😀😀😀😀😀😀😀"], "kwargs": {"max_depth": 20}, "ok": "😀😀😀😀😀😀😀😀😀", "post": true}
+{"fn": "redact_sensitive_data", "args": [""], "ok": "", "post": true}
+{"fn": "redact_sensitive_data", "args": [""], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [""], "kwargs": {"max_depth": 1}, "ok": "", "post": true}
+{"fn": "redact_sensitive_data", "args": [""], "kwargs": {"max_depth": 2}, "ok": "", "post": true}
+{"fn": "redact_sensitive_data", "args": [""], "kwargs": {"max_depth": 3}, "ok": "", "post": true}
+{"fn": "redact_sensitive_data", "args": [""], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [""], "kwargs": {"max_depth": 20}, "ok": "", "post": true}
+{"fn": "redact_sensitive_data", "args": [" "], "ok": " ", "post": true}
+{"fn": "redact_sensitive_data", "args": [" "], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [" "], "kwargs": {"max_depth": 1}, "ok": " ", "post": true}
+{"fn": "redact_sensitive_data", "args": [" "], "kwargs": {"max_depth": 2}, "ok": " ", "post": true}
+{"fn": "redact_sensitive_data", "args": [" "], "kwargs": {"max_depth": 3}, "ok": " ", "post": true}
+{"fn": "redact_sensitive_data", "args": [" "], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [" "], "kwargs": {"max_depth": 20}, "ok": " ", "post": true}
+{"fn": "redact_sensitive_data", "args": [null], "ok": null, "post": true}
+{"fn": "redact_sensitive_data", "args": [null], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [null], "kwargs": {"max_depth": 1}, "ok": null, "post": true}
+{"fn": "redact_sensitive_data", "args": [null], "kwargs": {"max_depth": 2}, "ok": null, "post": true}
+{"fn": "redact_sensitive_data", "args": [null], "kwargs": {"max_depth": 3}, "ok": null, "post": true}
+{"fn": "redact_sensitive_data", "args": [null], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [null], "kwargs": {"max_depth": 20}, "ok": null, "post": true}
+{"fn": "redact_sensitive_data", "args": [0], "ok": 0, "post": true}
+{"fn": "redact_sensitive_data", "args": [0], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [0], "kwargs": {"max_depth": 1}, "ok": 0, "post": true}
+{"fn": "redact_sensitive_data", "args": [0], "kwargs": {"max_depth": 2}, "ok": 0, "post": true}
+{"fn": "redact_sensitive_data", "args": [0], "kwargs": {"max_depth": 3}, "ok": 0, "post": true}
+{"fn": "redact_sensitive_data", "args": [0], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [0], "kwargs": {"max_depth": 20}, "ok": 0, "post": true}
+{"fn": "redact_sensitive_data", "args": [1], "ok": 1, "post": true}
+{"fn": "redact_sensitive_data", "args": [1], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [1], "kwargs": {"max_depth": 1}, "ok": 1, "post": true}
+{"fn": "redact_sensitive_data", "args": [1], "kwargs": {"max_depth": 2}, "ok": 1, "post": true}
+{"fn": "redact_sensitive_data", "args": [1], "kwargs": {"max_depth": 3}, "ok": 1, "post": true}
+{"fn": "redact_sensitive_data", "args": [1], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [1], "kwargs": {"max_depth": 20}, "ok": 1, "post": true}
+{"fn": "redact_sensitive_data", "args": [-1], "ok": -1, "post": true}
+{"fn": "redact_sensitive_data", "args": [-1], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [-1], "kwargs": {"max_depth": 1}, "ok": -1, "post": true}
+{"fn": "redact_sensitive_data", "args": [-1], "kwargs": {"max_depth": 2}, "ok": -1, "post": true}
+{"fn": "redact_sensitive_data", "args": [-1], "kwargs": {"max_depth": 3}, "ok": -1, "post": true}
+{"fn": "redact_sensitive_data", "args": [-1], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [-1], "kwargs": {"max_depth": 20}, "ok": -1, "post": true}
+{"fn": "redact_sensitive_data", "args": [true], "ok": true, "post": true}
+{"fn": "redact_sensitive_data", "args": [true], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [true], "kwargs": {"max_depth": 1}, "ok": true, "post": true}
+{"fn": "redact_sensitive_data", "args": [true], "kwargs": {"max_depth": 2}, "ok": true, "post": true}
+{"fn": "redact_sensitive_data", "args": [true], "kwargs": {"max_depth": 3}, "ok": true, "post": true}
+{"fn": "redact_sensitive_data", "args": [true], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [true], "kwargs": {"max_depth": 20}, "ok": true, "post": true}
+{"fn": "redact_sensitive_data", "args": [false], "ok": false, "post": true}
+{"fn": "redact_sensitive_data", "args": [false], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [false], "kwargs": {"max_depth": 1}, "ok": false, "post": true}
+{"fn": "redact_sensitive_data", "args": [false], "kwargs": {"max_depth": 2}, "ok": false, "post": true}
+{"fn": "redact_sensitive_data", "args": [false], "kwargs": {"max_depth": 3}, "ok": false, "post": true}
+{"fn": "redact_sensitive_data", "args": [false], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [false], "kwargs": {"max_depth": 20}, "ok": false, "post": true}
+{"fn": "redact_sensitive_data", "args": [3.14], "ok": 3.14, "post": true}
+{"fn": "redact_sensitive_data", "args": [3.14], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [3.14], "kwargs": {"max_depth": 1}, "ok": 3.14, "post": true}
+{"fn": "redact_sensitive_data", "args": [3.14], "kwargs": {"max_depth": 2}, "ok": 3.14, "post": true}
+{"fn": "redact_sensitive_data", "args": [3.14], "kwargs": {"max_depth": 3}, "ok": 3.14, "post": true}
+{"fn": "redact_sensitive_data", "args": [3.14], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [3.14], "kwargs": {"max_depth": 20}, "ok": 3.14, "post": true}
+{"fn": "redact_sensitive_data", "args": [1e+20], "ok": {"$float": "1e+20"}, "post": true}
+{"fn": "redact_sensitive_data", "args": [1e+20], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [1e+20], "kwargs": {"max_depth": 1}, "ok": {"$float": "1e+20"}, "post": true}
+{"fn": "redact_sensitive_data", "args": [1e+20], "kwargs": {"max_depth": 2}, "ok": {"$float": "1e+20"}, "post": true}
+{"fn": "redact_sensitive_data", "args": [1e+20], "kwargs": {"max_depth": 3}, "ok": {"$float": "1e+20"}, "post": true}
+{"fn": "redact_sensitive_data", "args": [1e+20], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [1e+20], "kwargs": {"max_depth": 20}, "ok": {"$float": "1e+20"}, "post": true}
+{"fn": "redact_sensitive_data", "args": [1e-07], "ok": 1e-07, "post": true}
+{"fn": "redact_sensitive_data", "args": [1e-07], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [1e-07], "kwargs": {"max_depth": 1}, "ok": 1e-07, "post": true}
+{"fn": "redact_sensitive_data", "args": [1e-07], "kwargs": {"max_depth": 2}, "ok": 1e-07, "post": true}
+{"fn": "redact_sensitive_data", "args": [1e-07], "kwargs": {"max_depth": 3}, "ok": 1e-07, "post": true}
+{"fn": "redact_sensitive_data", "args": [1e-07], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [1e-07], "kwargs": {"max_depth": 20}, "ok": 1e-07, "post": true}
+{"fn": "redact_sensitive_data", "args": [12345678901234567890], "ok": {"$int": "12345678901234567890"}, "post": true}
+{"fn": "redact_sensitive_data", "args": [12345678901234567890], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [12345678901234567890], "kwargs": {"max_depth": 1}, "ok": {"$int": "12345678901234567890"}, "post": true}
+{"fn": "redact_sensitive_data", "args": [12345678901234567890], "kwargs": {"max_depth": 2}, "ok": {"$int": "12345678901234567890"}, "post": true}
+{"fn": "redact_sensitive_data", "args": [12345678901234567890], "kwargs": {"max_depth": 3}, "ok": {"$int": "12345678901234567890"}, "post": true}
+{"fn": "redact_sensitive_data", "args": [12345678901234567890], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [12345678901234567890], "kwargs": {"max_depth": 20}, "ok": {"$int": "12345678901234567890"}, "post": true}
+{"fn": "redact_sensitive_data", "args": [[]], "ok": [], "post": true}
+{"fn": "redact_sensitive_data", "args": [[]], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [[]], "kwargs": {"max_depth": 1}, "ok": [], "post": true}
+{"fn": "redact_sensitive_data", "args": [[]], "kwargs": {"max_depth": 2}, "ok": [], "post": true}
+{"fn": "redact_sensitive_data", "args": [[]], "kwargs": {"max_depth": 3}, "ok": [], "post": true}
+{"fn": "redact_sensitive_data", "args": [[]], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [[]], "kwargs": {"max_depth": 20}, "ok": [], "post": true}
+{"fn": "redact_sensitive_data", "args": [["abc", 1]], "ok": ["abc", 1], "post": true}
+{"fn": "redact_sensitive_data", "args": [["abc", 1]], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [["abc", 1]], "kwargs": {"max_depth": 1}, "ok": ["<max-depth>", "<max-depth>"], "post": true}
+{"fn": "redact_sensitive_data", "args": [["abc", 1]], "kwargs": {"max_depth": 2}, "ok": ["abc", 1], "post": true}
+{"fn": "redact_sensitive_data", "args": [["abc", 1]], "kwargs": {"max_depth": 3}, "ok": ["abc", 1], "post": true}
+{"fn": "redact_sensitive_data", "args": [["abc", 1]], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [["abc", 1]], "kwargs": {"max_depth": 20}, "ok": ["abc", 1], "post": true}
+{"fn": "redact_sensitive_data", "args": [{}], "ok": {}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{}], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [{}], "kwargs": {"max_depth": 1}, "ok": {}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{}], "kwargs": {"max_depth": 2}, "ok": {}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{}], "kwargs": {"max_depth": 3}, "ok": {}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{}], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [{}], "kwargs": {"max_depth": 20}, "ok": {}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": "b"}], "ok": {"a": "b"}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": "b"}], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": "b"}], "kwargs": {"max_depth": 1}, "ok": {"a": "<max-depth>"}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": "b"}], "kwargs": {"max_depth": 2}, "ok": {"a": "b"}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": "b"}], "kwargs": {"max_depth": 3}, "ok": {"a": "b"}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": "b"}], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": [{"a": "b"}], "kwargs": {"max_depth": 20}, "ok": {"a": "b"}, "post": true}
+{"fn": "redact_sensitive_data", "args": ["line\nbreak\ttab'quote\""], "ok": "line\nbreak\ttab'quote\"", "post": true}
+{"fn": "redact_sensitive_data", "args": ["line\nbreak\ttab'quote\""], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": ["line\nbreak\ttab'quote\""], "kwargs": {"max_depth": 1}, "ok": "line\nbreak\ttab'quote\"", "post": true}
+{"fn": "redact_sensitive_data", "args": ["line\nbreak\ttab'quote\""], "kwargs": {"max_depth": 2}, "ok": "line\nbreak\ttab'quote\"", "post": true}
+{"fn": "redact_sensitive_data", "args": ["line\nbreak\ttab'quote\""], "kwargs": {"max_depth": 3}, "ok": "line\nbreak\ttab'quote\"", "post": true}
+{"fn": "redact_sensitive_data", "args": ["line\nbreak\ttab'quote\""], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": ["line\nbreak\ttab'quote\""], "kwargs": {"max_depth": 20}, "ok": "line\nbreak\ttab'quote\"", "post": true}
+{"fn": "redact_sensitive_data", "args": ["\u0000​"], "ok": "\u0000​", "post": true}
+{"fn": "redact_sensitive_data", "args": ["\u0000​"], "kwargs": {"max_depth": 0}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": ["\u0000​"], "kwargs": {"max_depth": 1}, "ok": "\u0000​", "post": true}
+{"fn": "redact_sensitive_data", "args": ["\u0000​"], "kwargs": {"max_depth": 2}, "ok": "\u0000​", "post": true}
+{"fn": "redact_sensitive_data", "args": ["\u0000​"], "kwargs": {"max_depth": 3}, "ok": "\u0000​", "post": true}
+{"fn": "redact_sensitive_data", "args": ["\u0000​"], "kwargs": {"max_depth": -1}, "ok": "<max-depth>", "post": true}
+{"fn": "redact_sensitive_data", "args": ["\u0000​"], "kwargs": {"max_depth": 20}, "ok": "\u0000​", "post": true}
+{"fn": "redact_sensitive_data", "args": [{"api_key": "abcdefghijk", "other": {"api_key": 7}}], "ok": {"api_key": "abcd...hijk", "other": {"api_key": "***"}}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"API_KEY": "abcdefghijk", "other": {"API_KEY": 7}}], "ok": {"API_KEY": "abcd...hijk", "other": {"API_KEY": "***"}}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{" api_key ": "abcdefghijk", "other": {" api_key ": 7}}], "ok": {" api_key ": "abcd...hijk", "other": {" api_key ": "***"}}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"Authorization": "abcdefghijk", "other": {"Authorization": 7}}], "ok": {"Authorization": "abcd...hijk", "other": {"Authorization": "***"}}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"password": "abcdefghijk", "other": {"password": 7}}], "ok": {"password": "abcd...hijk", "other": {"password": "***"}}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"secret": "abcdefghijk", "other": {"secret": 7}}], "ok": {"secret": "abcd...hijk", "other": {"secret": "***"}}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"steam_web_api_key": "abcdefghijk", "other": {"steam_web_api_key": 7}}], "ok": {"steam_web_api_key": "abcd...hijk", "other": {"steam_web_api_key": "***"}}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"openai_api_key": "abcdefghijk", "other": {"openai_api_key": 7}}], "ok": {"openai_api_key": "abcd...hijk", "other": {"openai_api_key": "***"}}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"github_token": "abcdefghijk", "other": {"github_token": 7}}], "ok": {"github_token": "abcd...hijk", "other": {"github_token": "***"}}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"proxy_password": "abcdefghijk", "other": {"proxy_password": 7}}], "ok": {"proxy_password": "abcd...hijk", "other": {"proxy_password": "***"}}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"client_secret": "abcdefghijk", "other": {"client_secret": 7}}], "ok": {"client_secret": "abcd...hijk", "other": {"client_secret": "***"}}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"access_token_expiry": "abcdefghijk", "other": {"access_token_expiry": 7}}], "ok": {"access_token_expiry": "abcd...hijk", "other": {"access_token_expiry": "***"}}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"my_refresh_token_v2": "abcdefghijk", "other": {"my_refresh_token_v2": 7}}], "ok": {"my_refresh_token_v2": "abcd...hijk", "other": {"my_refresh_token_v2": "***"}}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"token": "abcdefghijk", "other": {"token": 7}}], "ok": {"token": "abcdefghijk", "other": {"token": 7}}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"apikey": "abcdefghijk", "other": {"apikey": 7}}], "ok": {"apikey": "abcdefghijk", "other": {"apikey": 7}}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"passwords": "abcdefghijk", "other": {"passwords": 7}}], "ok": {"passwords": "abcdefghijk", "other": {"passwords": 7}}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"secret_name": "abcdefghijk", "other": {"secret_name": 7}}], "ok": {"secret_name": "abcdefghijk", "other": {"secret_name": 7}}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"model": "abcdefghijk", "other": {"model": 7}}], "ok": {"model": "abcdefghijk", "other": {"model": 7}}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"": "abcdefghijk", "other": {"": 7}}], "ok": {"": "abcdefghijk", "other": {"": 7}}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"  ": "abcdefghijk", "other": {"  ": 7}}], "ok": {"  ": "abcdefghijk", "other": {"  ": 7}}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{" password　": "abcdefghijk", "other": {" password　": 7}}], "ok": {" password　": "abcd...hijk", "other": {" password　": "***"}}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"\u001capi_key\u001f": "abcdefghijk", "other": {"\u001capi_key\u001f": 7}}], "ok": {"\u001capi_key\u001f": "abcd...hijk", "other": {"\u001capi_key\u001f": "***"}}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"ＡＰＩ_KEY": "abcdefghijk", "other": {"ＡＰＩ_KEY": 7}}], "ok": {"ＡＰＩ_KEY": "abcdefghijk", "other": {"ＡＰＩ_KEY": 7}}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"İ_token": "abcdefghijk", "other": {"İ_token": 7}}], "ok": {"İ_token": "abcd...hijk", "other": {"İ_token": "***"}}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"x_ACCESS_TOKEN_y": "abcdefghijk", "other": {"x_ACCESS_TOKEN_y": 7}}], "ok": {"x_ACCESS_TOKEN_y": "abcd...hijk", "other": {"x_ACCESS_TOKEN_y": "***"}}, "post": true}
+{"fn": "redact_sensitive_data", "args": [{"名稱_token": "abcdefghijk", "other": {"名稱_token": 7}}], "ok": {"名稱_token": "abcd...hijk", "other": {"名稱_token": "***"}}, "post": true}

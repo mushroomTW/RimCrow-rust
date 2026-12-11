@@ -1,0 +1,640 @@
+{"fn": "is_sensitive_key", "args": ["api_key"]}
+{"fn": "is_sensitive_key", "args": ["API_KEY"]}
+{"fn": "is_sensitive_key", "args": [" api_key "]}
+{"fn": "is_sensitive_key", "args": ["Authorization"]}
+{"fn": "is_sensitive_key", "args": ["password"]}
+{"fn": "is_sensitive_key", "args": ["secret"]}
+{"fn": "is_sensitive_key", "args": ["steam_web_api_key"]}
+{"fn": "is_sensitive_key", "args": ["openai_api_key"]}
+{"fn": "is_sensitive_key", "args": ["github_token"]}
+{"fn": "is_sensitive_key", "args": ["proxy_password"]}
+{"fn": "is_sensitive_key", "args": ["client_secret"]}
+{"fn": "is_sensitive_key", "args": ["access_token_expiry"]}
+{"fn": "is_sensitive_key", "args": ["my_refresh_token_v2"]}
+{"fn": "is_sensitive_key", "args": ["token"]}
+{"fn": "is_sensitive_key", "args": ["apikey"]}
+{"fn": "is_sensitive_key", "args": ["passwords"]}
+{"fn": "is_sensitive_key", "args": ["secret_name"]}
+{"fn": "is_sensitive_key", "args": ["model"]}
+{"fn": "is_sensitive_key", "args": [""]}
+{"fn": "is_sensitive_key", "args": ["  "]}
+{"fn": "is_sensitive_key", "args": [" password　"]}
+{"fn": "is_sensitive_key", "args": ["\u001capi_key\u001f"]}
+{"fn": "is_sensitive_key", "args": ["ＡＰＩ_KEY"]}
+{"fn": "is_sensitive_key", "args": ["İ_token"]}
+{"fn": "is_sensitive_key", "args": ["x_ACCESS_TOKEN_y"]}
+{"fn": "is_sensitive_key", "args": ["名稱_token"]}
+{"fn": "is_sensitive_key", "args": [null]}
+{"fn": "is_sensitive_key", "args": [0]}
+{"fn": "is_sensitive_key", "args": [1]}
+{"fn": "is_sensitive_key", "args": [true]}
+{"fn": "is_sensitive_key", "args": [false]}
+{"fn": "is_sensitive_key", "args": [1.5]}
+{"fn": "is_sensitive_key", "args": [[]]}
+{"fn": "is_sensitive_key", "args": [["api_key"]]}
+{"fn": "is_sensitive_key", "args": [{}]}
+{"fn": "is_sensitive_key", "args": [{"k": "v"}]}
+{"fn": "mask_secret", "args": ["sk-1234567890abcdef"]}
+{"fn": "fingerprint_secret", "args": ["sk-1234567890abcdef"], "kwargs": {"length": 16}}
+{"fn": "fingerprint_secret", "args": ["sk-1234567890abcdef"], "kwargs": {"length": 0}}
+{"fn": "fingerprint_secret", "args": ["sk-1234567890abcdef"], "kwargs": {"length": 1}}
+{"fn": "fingerprint_secret", "args": ["sk-1234567890abcdef"], "kwargs": {"length": 8}}
+{"fn": "fingerprint_secret", "args": ["sk-1234567890abcdef"], "kwargs": {"length": 64}}
+{"fn": "fingerprint_secret", "args": ["sk-1234567890abcdef"], "kwargs": {"length": 100}}
+{"fn": "fingerprint_secret", "args": ["sk-1234567890abcdef"], "kwargs": {"length": -1}}
+{"fn": "fingerprint_secret", "args": ["sk-1234567890abcdef"], "kwargs": {"length": -4}}
+{"fn": "fingerprint_secret", "args": ["sk-1234567890abcdef"], "kwargs": {"length": -63}}
+{"fn": "fingerprint_secret", "args": ["sk-1234567890abcdef"], "kwargs": {"length": -64}}
+{"fn": "fingerprint_secret", "args": ["sk-1234567890abcdef"], "kwargs": {"length": -100}}
+{"fn": "fingerprint_secret", "args": ["sk-1234567890abcdef"]}
+{"fn": "mask_secret", "args": ["12345678"]}
+{"fn": "fingerprint_secret", "args": ["12345678"], "kwargs": {"length": 16}}
+{"fn": "fingerprint_secret", "args": ["12345678"], "kwargs": {"length": 0}}
+{"fn": "fingerprint_secret", "args": ["12345678"], "kwargs": {"length": 1}}
+{"fn": "fingerprint_secret", "args": ["12345678"], "kwargs": {"length": 8}}
+{"fn": "fingerprint_secret", "args": ["12345678"], "kwargs": {"length": 64}}
+{"fn": "fingerprint_secret", "args": ["12345678"], "kwargs": {"length": 100}}
+{"fn": "fingerprint_secret", "args": ["12345678"], "kwargs": {"length": -1}}
+{"fn": "fingerprint_secret", "args": ["12345678"], "kwargs": {"length": -4}}
+{"fn": "fingerprint_secret", "args": ["12345678"], "kwargs": {"length": -63}}
+{"fn": "fingerprint_secret", "args": ["12345678"], "kwargs": {"length": -64}}
+{"fn": "fingerprint_secret", "args": ["12345678"], "kwargs": {"length": -100}}
+{"fn": "fingerprint_secret", "args": ["12345678"]}
+{"fn": "mask_secret", "args": ["123456789"]}
+{"fn": "fingerprint_secret", "args": ["123456789"], "kwargs": {"length": 16}}
+{"fn": "fingerprint_secret", "args": ["123456789"], "kwargs": {"length": 0}}
+{"fn": "fingerprint_secret", "args": ["123456789"], "kwargs": {"length": 1}}
+{"fn": "fingerprint_secret", "args": ["123456789"], "kwargs": {"length": 8}}
+{"fn": "fingerprint_secret", "args": ["123456789"], "kwargs": {"length": 64}}
+{"fn": "fingerprint_secret", "args": ["123456789"], "kwargs": {"length": 100}}
+{"fn": "fingerprint_secret", "args": ["123456789"], "kwargs": {"length": -1}}
+{"fn": "fingerprint_secret", "args": ["123456789"], "kwargs": {"length": -4}}
+{"fn": "fingerprint_secret", "args": ["123456789"], "kwargs": {"length": -63}}
+{"fn": "fingerprint_secret", "args": ["123456789"], "kwargs": {"length": -64}}
+{"fn": "fingerprint_secret", "args": ["123456789"], "kwargs": {"length": -100}}
+{"fn": "fingerprint_secret", "args": ["123456789"]}
+{"fn": "mask_secret", "args": ["短"]}
+{"fn": "fingerprint_secret", "args": ["短"], "kwargs": {"length": 16}}
+{"fn": "fingerprint_secret", "args": ["短"], "kwargs": {"length": 0}}
+{"fn": "fingerprint_secret", "args": ["短"], "kwargs": {"length": 1}}
+{"fn": "fingerprint_secret", "args": ["短"], "kwargs": {"length": 8}}
+{"fn": "fingerprint_secret", "args": ["短"], "kwargs": {"length": 64}}
+{"fn": "fingerprint_secret", "args": ["短"], "kwargs": {"length": 100}}
+{"fn": "fingerprint_secret", "args": ["短"], "kwargs": {"length": -1}}
+{"fn": "fingerprint_secret", "args": ["短"], "kwargs": {"length": -4}}
+{"fn": "fingerprint_secret", "args": ["短"], "kwargs": {"length": -63}}
+{"fn": "fingerprint_secret", "args": ["短"], "kwargs": {"length": -64}}
+{"fn": "fingerprint_secret", "args": ["短"], "kwargs": {"length": -100}}
+{"fn": "fingerprint_secret", "args": ["短"]}
+{"fn": "mask_secret", "args": ["密碼一二三四五六七八九"]}
+{"fn": "fingerprint_secret", "args": ["密碼一二三四五六七八九"], "kwargs": {"length": 16}}
+{"fn": "fingerprint_secret", "args": ["密碼一二三四五六七八九"], "kwargs": {"length": 0}}
+{"fn": "fingerprint_secret", "args": ["密碼一二三四五六七八九"], "kwargs": {"length": 1}}
+{"fn": "fingerprint_secret", "args": ["密碼一二三四五六七八九"], "kwargs": {"length": 8}}
+{"fn": "fingerprint_secret", "args": ["密碼一二三四五六七八九"], "kwargs": {"length": 64}}
+{"fn": "fingerprint_secret", "args": ["密碼一二三四五六七八九"], "kwargs": {"length": 100}}
+{"fn": "fingerprint_secret", "args": ["密碼一二三四五六七八九"], "kwargs": {"length": -1}}
+{"fn": "fingerprint_secret", "args": ["密碼一二三四五六七八九"], "kwargs": {"length": -4}}
+{"fn": "fingerprint_secret", "args": ["密碼一二三四五六七八九"], "kwargs": {"length": -63}}
+{"fn": "fingerprint_secret", "args": ["密碼一二三四五六七八九"], "kwargs": {"length": -64}}
+{"fn": "fingerprint_secret", "args": ["密碼一二三四五六七八九"], "kwargs": {"length": -100}}
+{"fn": "fingerprint_secret", "args": ["密碼一二三四五六七八九"]}
+{"fn": "mask_secret", "args": ["😀😀😀😀😀😀😀😀😀"]}
+{"fn": "fingerprint_secret", "args": ["😀😀😀😀😀😀😀😀😀"], "kwargs": {"length": 16}}
+{"fn": "fingerprint_secret", "args": ["😀😀😀😀😀😀😀😀😀"], "kwargs": {"length": 0}}
+{"fn": "fingerprint_secret", "args": ["😀😀😀😀😀😀😀😀😀"], "kwargs": {"length": 1}}
+{"fn": "fingerprint_secret", "args": ["😀😀😀😀😀😀😀😀😀"], "kwargs": {"length": 8}}
+{"fn": "fingerprint_secret", "args": ["😀😀😀😀😀😀😀😀😀"], "kwargs": {"length": 64}}
+{"fn": "fingerprint_secret", "args": ["😀😀😀😀😀😀😀😀😀"], "kwargs": {"length": 100}}
+{"fn": "fingerprint_secret", "args": ["😀😀😀😀😀😀😀😀😀"], "kwargs": {"length": -1}}
+{"fn": "fingerprint_secret", "args": ["😀😀😀😀😀😀😀😀😀"], "kwargs": {"length": -4}}
+{"fn": "fingerprint_secret", "args": ["😀😀😀😀😀😀😀😀😀"], "kwargs": {"length": -63}}
+{"fn": "fingerprint_secret", "args": ["😀😀😀😀😀😀😀😀😀"], "kwargs": {"length": -64}}
+{"fn": "fingerprint_secret", "args": ["😀😀😀😀😀😀😀😀😀"], "kwargs": {"length": -100}}
+{"fn": "fingerprint_secret", "args": ["😀😀😀😀😀😀😀😀😀"]}
+{"fn": "mask_secret", "args": [""]}
+{"fn": "fingerprint_secret", "args": [""], "kwargs": {"length": 16}}
+{"fn": "fingerprint_secret", "args": [""], "kwargs": {"length": 0}}
+{"fn": "fingerprint_secret", "args": [""], "kwargs": {"length": 1}}
+{"fn": "fingerprint_secret", "args": [""], "kwargs": {"length": 8}}
+{"fn": "fingerprint_secret", "args": [""], "kwargs": {"length": 64}}
+{"fn": "fingerprint_secret", "args": [""], "kwargs": {"length": 100}}
+{"fn": "fingerprint_secret", "args": [""], "kwargs": {"length": -1}}
+{"fn": "fingerprint_secret", "args": [""], "kwargs": {"length": -4}}
+{"fn": "fingerprint_secret", "args": [""], "kwargs": {"length": -63}}
+{"fn": "fingerprint_secret", "args": [""], "kwargs": {"length": -64}}
+{"fn": "fingerprint_secret", "args": [""], "kwargs": {"length": -100}}
+{"fn": "fingerprint_secret", "args": [""]}
+{"fn": "mask_secret", "args": [" "]}
+{"fn": "fingerprint_secret", "args": [" "], "kwargs": {"length": 16}}
+{"fn": "fingerprint_secret", "args": [" "], "kwargs": {"length": 0}}
+{"fn": "fingerprint_secret", "args": [" "], "kwargs": {"length": 1}}
+{"fn": "fingerprint_secret", "args": [" "], "kwargs": {"length": 8}}
+{"fn": "fingerprint_secret", "args": [" "], "kwargs": {"length": 64}}
+{"fn": "fingerprint_secret", "args": [" "], "kwargs": {"length": 100}}
+{"fn": "fingerprint_secret", "args": [" "], "kwargs": {"length": -1}}
+{"fn": "fingerprint_secret", "args": [" "], "kwargs": {"length": -4}}
+{"fn": "fingerprint_secret", "args": [" "], "kwargs": {"length": -63}}
+{"fn": "fingerprint_secret", "args": [" "], "kwargs": {"length": -64}}
+{"fn": "fingerprint_secret", "args": [" "], "kwargs": {"length": -100}}
+{"fn": "fingerprint_secret", "args": [" "]}
+{"fn": "mask_secret", "args": [null]}
+{"fn": "fingerprint_secret", "args": [null], "kwargs": {"length": 16}}
+{"fn": "fingerprint_secret", "args": [null], "kwargs": {"length": 0}}
+{"fn": "fingerprint_secret", "args": [null], "kwargs": {"length": 1}}
+{"fn": "fingerprint_secret", "args": [null], "kwargs": {"length": 8}}
+{"fn": "fingerprint_secret", "args": [null], "kwargs": {"length": 64}}
+{"fn": "fingerprint_secret", "args": [null], "kwargs": {"length": 100}}
+{"fn": "fingerprint_secret", "args": [null], "kwargs": {"length": -1}}
+{"fn": "fingerprint_secret", "args": [null], "kwargs": {"length": -4}}
+{"fn": "fingerprint_secret", "args": [null], "kwargs": {"length": -63}}
+{"fn": "fingerprint_secret", "args": [null], "kwargs": {"length": -64}}
+{"fn": "fingerprint_secret", "args": [null], "kwargs": {"length": -100}}
+{"fn": "fingerprint_secret", "args": [null]}
+{"fn": "mask_secret", "args": [0]}
+{"fn": "fingerprint_secret", "args": [0], "kwargs": {"length": 16}}
+{"fn": "fingerprint_secret", "args": [0], "kwargs": {"length": 0}}
+{"fn": "fingerprint_secret", "args": [0], "kwargs": {"length": 1}}
+{"fn": "fingerprint_secret", "args": [0], "kwargs": {"length": 8}}
+{"fn": "fingerprint_secret", "args": [0], "kwargs": {"length": 64}}
+{"fn": "fingerprint_secret", "args": [0], "kwargs": {"length": 100}}
+{"fn": "fingerprint_secret", "args": [0], "kwargs": {"length": -1}}
+{"fn": "fingerprint_secret", "args": [0], "kwargs": {"length": -4}}
+{"fn": "fingerprint_secret", "args": [0], "kwargs": {"length": -63}}
+{"fn": "fingerprint_secret", "args": [0], "kwargs": {"length": -64}}
+{"fn": "fingerprint_secret", "args": [0], "kwargs": {"length": -100}}
+{"fn": "fingerprint_secret", "args": [0]}
+{"fn": "mask_secret", "args": [1]}
+{"fn": "fingerprint_secret", "args": [1], "kwargs": {"length": 16}}
+{"fn": "fingerprint_secret", "args": [1], "kwargs": {"length": 0}}
+{"fn": "fingerprint_secret", "args": [1], "kwargs": {"length": 1}}
+{"fn": "fingerprint_secret", "args": [1], "kwargs": {"length": 8}}
+{"fn": "fingerprint_secret", "args": [1], "kwargs": {"length": 64}}
+{"fn": "fingerprint_secret", "args": [1], "kwargs": {"length": 100}}
+{"fn": "fingerprint_secret", "args": [1], "kwargs": {"length": -1}}
+{"fn": "fingerprint_secret", "args": [1], "kwargs": {"length": -4}}
+{"fn": "fingerprint_secret", "args": [1], "kwargs": {"length": -63}}
+{"fn": "fingerprint_secret", "args": [1], "kwargs": {"length": -64}}
+{"fn": "fingerprint_secret", "args": [1], "kwargs": {"length": -100}}
+{"fn": "fingerprint_secret", "args": [1]}
+{"fn": "mask_secret", "args": [-1]}
+{"fn": "fingerprint_secret", "args": [-1], "kwargs": {"length": 16}}
+{"fn": "fingerprint_secret", "args": [-1], "kwargs": {"length": 0}}
+{"fn": "fingerprint_secret", "args": [-1], "kwargs": {"length": 1}}
+{"fn": "fingerprint_secret", "args": [-1], "kwargs": {"length": 8}}
+{"fn": "fingerprint_secret", "args": [-1], "kwargs": {"length": 64}}
+{"fn": "fingerprint_secret", "args": [-1], "kwargs": {"length": 100}}
+{"fn": "fingerprint_secret", "args": [-1], "kwargs": {"length": -1}}
+{"fn": "fingerprint_secret", "args": [-1], "kwargs": {"length": -4}}
+{"fn": "fingerprint_secret", "args": [-1], "kwargs": {"length": -63}}
+{"fn": "fingerprint_secret", "args": [-1], "kwargs": {"length": -64}}
+{"fn": "fingerprint_secret", "args": [-1], "kwargs": {"length": -100}}
+{"fn": "fingerprint_secret", "args": [-1]}
+{"fn": "mask_secret", "args": [true]}
+{"fn": "fingerprint_secret", "args": [true], "kwargs": {"length": 16}}
+{"fn": "fingerprint_secret", "args": [true], "kwargs": {"length": 0}}
+{"fn": "fingerprint_secret", "args": [true], "kwargs": {"length": 1}}
+{"fn": "fingerprint_secret", "args": [true], "kwargs": {"length": 8}}
+{"fn": "fingerprint_secret", "args": [true], "kwargs": {"length": 64}}
+{"fn": "fingerprint_secret", "args": [true], "kwargs": {"length": 100}}
+{"fn": "fingerprint_secret", "args": [true], "kwargs": {"length": -1}}
+{"fn": "fingerprint_secret", "args": [true], "kwargs": {"length": -4}}
+{"fn": "fingerprint_secret", "args": [true], "kwargs": {"length": -63}}
+{"fn": "fingerprint_secret", "args": [true], "kwargs": {"length": -64}}
+{"fn": "fingerprint_secret", "args": [true], "kwargs": {"length": -100}}
+{"fn": "fingerprint_secret", "args": [true]}
+{"fn": "mask_secret", "args": [false]}
+{"fn": "fingerprint_secret", "args": [false], "kwargs": {"length": 16}}
+{"fn": "fingerprint_secret", "args": [false], "kwargs": {"length": 0}}
+{"fn": "fingerprint_secret", "args": [false], "kwargs": {"length": 1}}
+{"fn": "fingerprint_secret", "args": [false], "kwargs": {"length": 8}}
+{"fn": "fingerprint_secret", "args": [false], "kwargs": {"length": 64}}
+{"fn": "fingerprint_secret", "args": [false], "kwargs": {"length": 100}}
+{"fn": "fingerprint_secret", "args": [false], "kwargs": {"length": -1}}
+{"fn": "fingerprint_secret", "args": [false], "kwargs": {"length": -4}}
+{"fn": "fingerprint_secret", "args": [false], "kwargs": {"length": -63}}
+{"fn": "fingerprint_secret", "args": [false], "kwargs": {"length": -64}}
+{"fn": "fingerprint_secret", "args": [false], "kwargs": {"length": -100}}
+{"fn": "fingerprint_secret", "args": [false]}
+{"fn": "mask_secret", "args": [3.14]}
+{"fn": "fingerprint_secret", "args": [3.14], "kwargs": {"length": 16}}
+{"fn": "fingerprint_secret", "args": [3.14], "kwargs": {"length": 0}}
+{"fn": "fingerprint_secret", "args": [3.14], "kwargs": {"length": 1}}
+{"fn": "fingerprint_secret", "args": [3.14], "kwargs": {"length": 8}}
+{"fn": "fingerprint_secret", "args": [3.14], "kwargs": {"length": 64}}
+{"fn": "fingerprint_secret", "args": [3.14], "kwargs": {"length": 100}}
+{"fn": "fingerprint_secret", "args": [3.14], "kwargs": {"length": -1}}
+{"fn": "fingerprint_secret", "args": [3.14], "kwargs": {"length": -4}}
+{"fn": "fingerprint_secret", "args": [3.14], "kwargs": {"length": -63}}
+{"fn": "fingerprint_secret", "args": [3.14], "kwargs": {"length": -64}}
+{"fn": "fingerprint_secret", "args": [3.14], "kwargs": {"length": -100}}
+{"fn": "fingerprint_secret", "args": [3.14]}
+{"fn": "mask_secret", "args": [1e+20]}
+{"fn": "fingerprint_secret", "args": [1e+20], "kwargs": {"length": 16}}
+{"fn": "fingerprint_secret", "args": [1e+20], "kwargs": {"length": 0}}
+{"fn": "fingerprint_secret", "args": [1e+20], "kwargs": {"length": 1}}
+{"fn": "fingerprint_secret", "args": [1e+20], "kwargs": {"length": 8}}
+{"fn": "fingerprint_secret", "args": [1e+20], "kwargs": {"length": 64}}
+{"fn": "fingerprint_secret", "args": [1e+20], "kwargs": {"length": 100}}
+{"fn": "fingerprint_secret", "args": [1e+20], "kwargs": {"length": -1}}
+{"fn": "fingerprint_secret", "args": [1e+20], "kwargs": {"length": -4}}
+{"fn": "fingerprint_secret", "args": [1e+20], "kwargs": {"length": -63}}
+{"fn": "fingerprint_secret", "args": [1e+20], "kwargs": {"length": -64}}
+{"fn": "fingerprint_secret", "args": [1e+20], "kwargs": {"length": -100}}
+{"fn": "fingerprint_secret", "args": [1e+20]}
+{"fn": "mask_secret", "args": [1e-07]}
+{"fn": "fingerprint_secret", "args": [1e-07], "kwargs": {"length": 16}}
+{"fn": "fingerprint_secret", "args": [1e-07], "kwargs": {"length": 0}}
+{"fn": "fingerprint_secret", "args": [1e-07], "kwargs": {"length": 1}}
+{"fn": "fingerprint_secret", "args": [1e-07], "kwargs": {"length": 8}}
+{"fn": "fingerprint_secret", "args": [1e-07], "kwargs": {"length": 64}}
+{"fn": "fingerprint_secret", "args": [1e-07], "kwargs": {"length": 100}}
+{"fn": "fingerprint_secret", "args": [1e-07], "kwargs": {"length": -1}}
+{"fn": "fingerprint_secret", "args": [1e-07], "kwargs": {"length": -4}}
+{"fn": "fingerprint_secret", "args": [1e-07], "kwargs": {"length": -63}}
+{"fn": "fingerprint_secret", "args": [1e-07], "kwargs": {"length": -64}}
+{"fn": "fingerprint_secret", "args": [1e-07], "kwargs": {"length": -100}}
+{"fn": "fingerprint_secret", "args": [1e-07]}
+{"fn": "mask_secret", "args": [12345678901234567890]}
+{"fn": "fingerprint_secret", "args": [12345678901234567890], "kwargs": {"length": 16}}
+{"fn": "fingerprint_secret", "args": [12345678901234567890], "kwargs": {"length": 0}}
+{"fn": "fingerprint_secret", "args": [12345678901234567890], "kwargs": {"length": 1}}
+{"fn": "fingerprint_secret", "args": [12345678901234567890], "kwargs": {"length": 8}}
+{"fn": "fingerprint_secret", "args": [12345678901234567890], "kwargs": {"length": 64}}
+{"fn": "fingerprint_secret", "args": [12345678901234567890], "kwargs": {"length": 100}}
+{"fn": "fingerprint_secret", "args": [12345678901234567890], "kwargs": {"length": -1}}
+{"fn": "fingerprint_secret", "args": [12345678901234567890], "kwargs": {"length": -4}}
+{"fn": "fingerprint_secret", "args": [12345678901234567890], "kwargs": {"length": -63}}
+{"fn": "fingerprint_secret", "args": [12345678901234567890], "kwargs": {"length": -64}}
+{"fn": "fingerprint_secret", "args": [12345678901234567890], "kwargs": {"length": -100}}
+{"fn": "fingerprint_secret", "args": [12345678901234567890]}
+{"fn": "mask_secret", "args": [[]]}
+{"fn": "fingerprint_secret", "args": [[]], "kwargs": {"length": 16}}
+{"fn": "fingerprint_secret", "args": [[]], "kwargs": {"length": 0}}
+{"fn": "fingerprint_secret", "args": [[]], "kwargs": {"length": 1}}
+{"fn": "fingerprint_secret", "args": [[]], "kwargs": {"length": 8}}
+{"fn": "fingerprint_secret", "args": [[]], "kwargs": {"length": 64}}
+{"fn": "fingerprint_secret", "args": [[]], "kwargs": {"length": 100}}
+{"fn": "fingerprint_secret", "args": [[]], "kwargs": {"length": -1}}
+{"fn": "fingerprint_secret", "args": [[]], "kwargs": {"length": -4}}
+{"fn": "fingerprint_secret", "args": [[]], "kwargs": {"length": -63}}
+{"fn": "fingerprint_secret", "args": [[]], "kwargs": {"length": -64}}
+{"fn": "fingerprint_secret", "args": [[]], "kwargs": {"length": -100}}
+{"fn": "fingerprint_secret", "args": [[]]}
+{"fn": "mask_secret", "args": [["abc", 1]]}
+{"fn": "fingerprint_secret", "args": [["abc", 1]], "kwargs": {"length": 16}}
+{"fn": "fingerprint_secret", "args": [["abc", 1]], "kwargs": {"length": 0}}
+{"fn": "fingerprint_secret", "args": [["abc", 1]], "kwargs": {"length": 1}}
+{"fn": "fingerprint_secret", "args": [["abc", 1]], "kwargs": {"length": 8}}
+{"fn": "fingerprint_secret", "args": [["abc", 1]], "kwargs": {"length": 64}}
+{"fn": "fingerprint_secret", "args": [["abc", 1]], "kwargs": {"length": 100}}
+{"fn": "fingerprint_secret", "args": [["abc", 1]], "kwargs": {"length": -1}}
+{"fn": "fingerprint_secret", "args": [["abc", 1]], "kwargs": {"length": -4}}
+{"fn": "fingerprint_secret", "args": [["abc", 1]], "kwargs": {"length": -63}}
+{"fn": "fingerprint_secret", "args": [["abc", 1]], "kwargs": {"length": -64}}
+{"fn": "fingerprint_secret", "args": [["abc", 1]], "kwargs": {"length": -100}}
+{"fn": "fingerprint_secret", "args": [["abc", 1]]}
+{"fn": "mask_secret", "args": [{}]}
+{"fn": "fingerprint_secret", "args": [{}], "kwargs": {"length": 16}}
+{"fn": "fingerprint_secret", "args": [{}], "kwargs": {"length": 0}}
+{"fn": "fingerprint_secret", "args": [{}], "kwargs": {"length": 1}}
+{"fn": "fingerprint_secret", "args": [{}], "kwargs": {"length": 8}}
+{"fn": "fingerprint_secret", "args": [{}], "kwargs": {"length": 64}}
+{"fn": "fingerprint_secret", "args": [{}], "kwargs": {"length": 100}}
+{"fn": "fingerprint_secret", "args": [{}], "kwargs": {"length": -1}}
+{"fn": "fingerprint_secret", "args": [{}], "kwargs": {"length": -4}}
+{"fn": "fingerprint_secret", "args": [{}], "kwargs": {"length": -63}}
+{"fn": "fingerprint_secret", "args": [{}], "kwargs": {"length": -64}}
+{"fn": "fingerprint_secret", "args": [{}], "kwargs": {"length": -100}}
+{"fn": "fingerprint_secret", "args": [{}]}
+{"fn": "mask_secret", "args": [{"a": "b"}]}
+{"fn": "fingerprint_secret", "args": [{"a": "b"}], "kwargs": {"length": 16}}
+{"fn": "fingerprint_secret", "args": [{"a": "b"}], "kwargs": {"length": 0}}
+{"fn": "fingerprint_secret", "args": [{"a": "b"}], "kwargs": {"length": 1}}
+{"fn": "fingerprint_secret", "args": [{"a": "b"}], "kwargs": {"length": 8}}
+{"fn": "fingerprint_secret", "args": [{"a": "b"}], "kwargs": {"length": 64}}
+{"fn": "fingerprint_secret", "args": [{"a": "b"}], "kwargs": {"length": 100}}
+{"fn": "fingerprint_secret", "args": [{"a": "b"}], "kwargs": {"length": -1}}
+{"fn": "fingerprint_secret", "args": [{"a": "b"}], "kwargs": {"length": -4}}
+{"fn": "fingerprint_secret", "args": [{"a": "b"}], "kwargs": {"length": -63}}
+{"fn": "fingerprint_secret", "args": [{"a": "b"}], "kwargs": {"length": -64}}
+{"fn": "fingerprint_secret", "args": [{"a": "b"}], "kwargs": {"length": -100}}
+{"fn": "fingerprint_secret", "args": [{"a": "b"}]}
+{"fn": "mask_secret", "args": ["line\nbreak\ttab'quote\""]}
+{"fn": "fingerprint_secret", "args": ["line\nbreak\ttab'quote\""], "kwargs": {"length": 16}}
+{"fn": "fingerprint_secret", "args": ["line\nbreak\ttab'quote\""], "kwargs": {"length": 0}}
+{"fn": "fingerprint_secret", "args": ["line\nbreak\ttab'quote\""], "kwargs": {"length": 1}}
+{"fn": "fingerprint_secret", "args": ["line\nbreak\ttab'quote\""], "kwargs": {"length": 8}}
+{"fn": "fingerprint_secret", "args": ["line\nbreak\ttab'quote\""], "kwargs": {"length": 64}}
+{"fn": "fingerprint_secret", "args": ["line\nbreak\ttab'quote\""], "kwargs": {"length": 100}}
+{"fn": "fingerprint_secret", "args": ["line\nbreak\ttab'quote\""], "kwargs": {"length": -1}}
+{"fn": "fingerprint_secret", "args": ["line\nbreak\ttab'quote\""], "kwargs": {"length": -4}}
+{"fn": "fingerprint_secret", "args": ["line\nbreak\ttab'quote\""], "kwargs": {"length": -63}}
+{"fn": "fingerprint_secret", "args": ["line\nbreak\ttab'quote\""], "kwargs": {"length": -64}}
+{"fn": "fingerprint_secret", "args": ["line\nbreak\ttab'quote\""], "kwargs": {"length": -100}}
+{"fn": "fingerprint_secret", "args": ["line\nbreak\ttab'quote\""]}
+{"fn": "mask_secret", "args": ["\u0000​"]}
+{"fn": "fingerprint_secret", "args": ["\u0000​"], "kwargs": {"length": 16}}
+{"fn": "fingerprint_secret", "args": ["\u0000​"], "kwargs": {"length": 0}}
+{"fn": "fingerprint_secret", "args": ["\u0000​"], "kwargs": {"length": 1}}
+{"fn": "fingerprint_secret", "args": ["\u0000​"], "kwargs": {"length": 8}}
+{"fn": "fingerprint_secret", "args": ["\u0000​"], "kwargs": {"length": 64}}
+{"fn": "fingerprint_secret", "args": ["\u0000​"], "kwargs": {"length": 100}}
+{"fn": "fingerprint_secret", "args": ["\u0000​"], "kwargs": {"length": -1}}
+{"fn": "fingerprint_secret", "args": ["\u0000​"], "kwargs": {"length": -4}}
+{"fn": "fingerprint_secret", "args": ["\u0000​"], "kwargs": {"length": -63}}
+{"fn": "fingerprint_secret", "args": ["\u0000​"], "kwargs": {"length": -64}}
+{"fn": "fingerprint_secret", "args": ["\u0000​"], "kwargs": {"length": -100}}
+{"fn": "fingerprint_secret", "args": ["\u0000​"]}
+{"fn": "redact_sensitive_data", "args": [{"api_key": "sk-1234567890abcdef", "model": "gpt-5", "nested": {"proxy_password": "secret"}}]}
+{"fn": "redact_sensitive_data", "args": [{"api_key": "sk-1234567890abcdef", "model": "gpt-5", "nested": {"proxy_password": "secret"}}], "kwargs": {"max_depth": 0}}
+{"fn": "redact_sensitive_data", "args": [{"api_key": "sk-1234567890abcdef", "model": "gpt-5", "nested": {"proxy_password": "secret"}}], "kwargs": {"max_depth": 1}}
+{"fn": "redact_sensitive_data", "args": [{"api_key": "sk-1234567890abcdef", "model": "gpt-5", "nested": {"proxy_password": "secret"}}], "kwargs": {"max_depth": 2}}
+{"fn": "redact_sensitive_data", "args": [{"api_key": "sk-1234567890abcdef", "model": "gpt-5", "nested": {"proxy_password": "secret"}}], "kwargs": {"max_depth": 3}}
+{"fn": "redact_sensitive_data", "args": [{"api_key": "sk-1234567890abcdef", "model": "gpt-5", "nested": {"proxy_password": "secret"}}], "kwargs": {"max_depth": -1}}
+{"fn": "redact_sensitive_data", "args": [{"api_key": "sk-1234567890abcdef", "model": "gpt-5", "nested": {"proxy_password": "secret"}}], "kwargs": {"max_depth": 20}}
+{"fn": "redact_sensitive_data", "args": [{"headers": {"Authorization": "Bearer abcdefghijklmnop"}, "params": [{"access_token": "tttttttttttttttttttttttttttttt"}]}]}
+{"fn": "redact_sensitive_data", "args": [{"headers": {"Authorization": "Bearer abcdefghijklmnop"}, "params": [{"access_token": "tttttttttttttttttttttttttttttt"}]}], "kwargs": {"max_depth": 0}}
+{"fn": "redact_sensitive_data", "args": [{"headers": {"Authorization": "Bearer abcdefghijklmnop"}, "params": [{"access_token": "tttttttttttttttttttttttttttttt"}]}], "kwargs": {"max_depth": 1}}
+{"fn": "redact_sensitive_data", "args": [{"headers": {"Authorization": "Bearer abcdefghijklmnop"}, "params": [{"access_token": "tttttttttttttttttttttttttttttt"}]}], "kwargs": {"max_depth": 2}}
+{"fn": "redact_sensitive_data", "args": [{"headers": {"Authorization": "Bearer abcdefghijklmnop"}, "params": [{"access_token": "tttttttttttttttttttttttttttttt"}]}], "kwargs": {"max_depth": 3}}
+{"fn": "redact_sensitive_data", "args": [{"headers": {"Authorization": "Bearer abcdefghijklmnop"}, "params": [{"access_token": "tttttttttttttttttttttttttttttt"}]}], "kwargs": {"max_depth": -1}}
+{"fn": "redact_sensitive_data", "args": [{"headers": {"Authorization": "Bearer abcdefghijklmnop"}, "params": [{"access_token": "tttttttttttttttttttttttttttttt"}]}], "kwargs": {"max_depth": 20}}
+{"fn": "redact_sensitive_data", "args": [{"steam_web_api_key": "ABCDEF0123456789ABCDEF0123456789", "query": {"appid": 294100, "page": 1}}]}
+{"fn": "redact_sensitive_data", "args": [{"steam_web_api_key": "ABCDEF0123456789ABCDEF0123456789", "query": {"appid": 294100, "page": 1}}], "kwargs": {"max_depth": 0}}
+{"fn": "redact_sensitive_data", "args": [{"steam_web_api_key": "ABCDEF0123456789ABCDEF0123456789", "query": {"appid": 294100, "page": 1}}], "kwargs": {"max_depth": 1}}
+{"fn": "redact_sensitive_data", "args": [{"steam_web_api_key": "ABCDEF0123456789ABCDEF0123456789", "query": {"appid": 294100, "page": 1}}], "kwargs": {"max_depth": 2}}
+{"fn": "redact_sensitive_data", "args": [{"steam_web_api_key": "ABCDEF0123456789ABCDEF0123456789", "query": {"appid": 294100, "page": 1}}], "kwargs": {"max_depth": 3}}
+{"fn": "redact_sensitive_data", "args": [{"steam_web_api_key": "ABCDEF0123456789ABCDEF0123456789", "query": {"appid": 294100, "page": 1}}], "kwargs": {"max_depth": -1}}
+{"fn": "redact_sensitive_data", "args": [{"steam_web_api_key": "ABCDEF0123456789ABCDEF0123456789", "query": {"appid": 294100, "page": 1}}], "kwargs": {"max_depth": 20}}
+{"fn": "redact_sensitive_data", "args": [{"a": {"b": {"c": {"d": {"e": {"f": {"g": {"h": {"i": {"password": "deep"}}}}}}}}}}]}
+{"fn": "redact_sensitive_data", "args": [{"a": {"b": {"c": {"d": {"e": {"f": {"g": {"h": {"i": {"password": "deep"}}}}}}}}}}], "kwargs": {"max_depth": 0}}
+{"fn": "redact_sensitive_data", "args": [{"a": {"b": {"c": {"d": {"e": {"f": {"g": {"h": {"i": {"password": "deep"}}}}}}}}}}], "kwargs": {"max_depth": 1}}
+{"fn": "redact_sensitive_data", "args": [{"a": {"b": {"c": {"d": {"e": {"f": {"g": {"h": {"i": {"password": "deep"}}}}}}}}}}], "kwargs": {"max_depth": 2}}
+{"fn": "redact_sensitive_data", "args": [{"a": {"b": {"c": {"d": {"e": {"f": {"g": {"h": {"i": {"password": "deep"}}}}}}}}}}], "kwargs": {"max_depth": 3}}
+{"fn": "redact_sensitive_data", "args": [{"a": {"b": {"c": {"d": {"e": {"f": {"g": {"h": {"i": {"password": "deep"}}}}}}}}}}], "kwargs": {"max_depth": -1}}
+{"fn": "redact_sensitive_data", "args": [{"a": {"b": {"c": {"d": {"e": {"f": {"g": {"h": {"i": {"password": "deep"}}}}}}}}}}], "kwargs": {"max_depth": 20}}
+{"fn": "redact_sensitive_data", "args": [[{"token": 1}, {"github_token": null}, {"client_secret": ""}, {"x_secret": 0}, {"y_secret": false}]]}
+{"fn": "redact_sensitive_data", "args": [[{"token": 1}, {"github_token": null}, {"client_secret": ""}, {"x_secret": 0}, {"y_secret": false}]], "kwargs": {"max_depth": 0}}
+{"fn": "redact_sensitive_data", "args": [[{"token": 1}, {"github_token": null}, {"client_secret": ""}, {"x_secret": 0}, {"y_secret": false}]], "kwargs": {"max_depth": 1}}
+{"fn": "redact_sensitive_data", "args": [[{"token": 1}, {"github_token": null}, {"client_secret": ""}, {"x_secret": 0}, {"y_secret": false}]], "kwargs": {"max_depth": 2}}
+{"fn": "redact_sensitive_data", "args": [[{"token": 1}, {"github_token": null}, {"client_secret": ""}, {"x_secret": 0}, {"y_secret": false}]], "kwargs": {"max_depth": 3}}
+{"fn": "redact_sensitive_data", "args": [[{"token": 1}, {"github_token": null}, {"client_secret": ""}, {"x_secret": 0}, {"y_secret": false}]], "kwargs": {"max_depth": -1}}
+{"fn": "redact_sensitive_data", "args": [[{"token": 1}, {"github_token": null}, {"client_secret": ""}, {"x_secret": 0}, {"y_secret": false}]], "kwargs": {"max_depth": 20}}
+{"fn": "redact_sensitive_data", "args": [{"list": [[["x"]]], "empty": {}, "n": null, "f": 2.5, "b": true}]}
+{"fn": "redact_sensitive_data", "args": [{"list": [[["x"]]], "empty": {}, "n": null, "f": 2.5, "b": true}], "kwargs": {"max_depth": 0}}
+{"fn": "redact_sensitive_data", "args": [{"list": [[["x"]]], "empty": {}, "n": null, "f": 2.5, "b": true}], "kwargs": {"max_depth": 1}}
+{"fn": "redact_sensitive_data", "args": [{"list": [[["x"]]], "empty": {}, "n": null, "f": 2.5, "b": true}], "kwargs": {"max_depth": 2}}
+{"fn": "redact_sensitive_data", "args": [{"list": [[["x"]]], "empty": {}, "n": null, "f": 2.5, "b": true}], "kwargs": {"max_depth": 3}}
+{"fn": "redact_sensitive_data", "args": [{"list": [[["x"]]], "empty": {}, "n": null, "f": 2.5, "b": true}], "kwargs": {"max_depth": -1}}
+{"fn": "redact_sensitive_data", "args": [{"list": [[["x"]]], "empty": {}, "n": null, "f": 2.5, "b": true}], "kwargs": {"max_depth": 20}}
+{"fn": "redact_sensitive_data", "args": [{"名稱": "值", "passwords": ["a", "b"], "PASSWORD": ["a", "b"], "secret": {"k": "vvvvvvvvvv"}}]}
+{"fn": "redact_sensitive_data", "args": [{"名稱": "值", "passwords": ["a", "b"], "PASSWORD": ["a", "b"], "secret": {"k": "vvvvvvvvvv"}}], "kwargs": {"max_depth": 0}}
+{"fn": "redact_sensitive_data", "args": [{"名稱": "值", "passwords": ["a", "b"], "PASSWORD": ["a", "b"], "secret": {"k": "vvvvvvvvvv"}}], "kwargs": {"max_depth": 1}}
+{"fn": "redact_sensitive_data", "args": [{"名稱": "值", "passwords": ["a", "b"], "PASSWORD": ["a", "b"], "secret": {"k": "vvvvvvvvvv"}}], "kwargs": {"max_depth": 2}}
+{"fn": "redact_sensitive_data", "args": [{"名稱": "值", "passwords": ["a", "b"], "PASSWORD": ["a", "b"], "secret": {"k": "vvvvvvvvvv"}}], "kwargs": {"max_depth": 3}}
+{"fn": "redact_sensitive_data", "args": [{"名稱": "值", "passwords": ["a", "b"], "PASSWORD": ["a", "b"], "secret": {"k": "vvvvvvvvvv"}}], "kwargs": {"max_depth": -1}}
+{"fn": "redact_sensitive_data", "args": [{"名稱": "值", "passwords": ["a", "b"], "PASSWORD": ["a", "b"], "secret": {"k": "vvvvvvvvvv"}}], "kwargs": {"max_depth": 20}}
+{"fn": "redact_sensitive_data", "args": ["plain"]}
+{"fn": "redact_sensitive_data", "args": ["plain"], "kwargs": {"max_depth": 0}}
+{"fn": "redact_sensitive_data", "args": ["plain"], "kwargs": {"max_depth": 1}}
+{"fn": "redact_sensitive_data", "args": ["plain"], "kwargs": {"max_depth": 2}}
+{"fn": "redact_sensitive_data", "args": ["plain"], "kwargs": {"max_depth": 3}}
+{"fn": "redact_sensitive_data", "args": ["plain"], "kwargs": {"max_depth": -1}}
+{"fn": "redact_sensitive_data", "args": ["plain"], "kwargs": {"max_depth": 20}}
+{"fn": "redact_sensitive_data", "args": [42]}
+{"fn": "redact_sensitive_data", "args": [42], "kwargs": {"max_depth": 0}}
+{"fn": "redact_sensitive_data", "args": [42], "kwargs": {"max_depth": 1}}
+{"fn": "redact_sensitive_data", "args": [42], "kwargs": {"max_depth": 2}}
+{"fn": "redact_sensitive_data", "args": [42], "kwargs": {"max_depth": 3}}
+{"fn": "redact_sensitive_data", "args": [42], "kwargs": {"max_depth": -1}}
+{"fn": "redact_sensitive_data", "args": [42], "kwargs": {"max_depth": 20}}
+{"fn": "redact_sensitive_data", "args": [null]}
+{"fn": "redact_sensitive_data", "args": [null], "kwargs": {"max_depth": 0}}
+{"fn": "redact_sensitive_data", "args": [null], "kwargs": {"max_depth": 1}}
+{"fn": "redact_sensitive_data", "args": [null], "kwargs": {"max_depth": 2}}
+{"fn": "redact_sensitive_data", "args": [null], "kwargs": {"max_depth": 3}}
+{"fn": "redact_sensitive_data", "args": [null], "kwargs": {"max_depth": -1}}
+{"fn": "redact_sensitive_data", "args": [null], "kwargs": {"max_depth": 20}}
+{"fn": "redact_sensitive_data", "args": [true]}
+{"fn": "redact_sensitive_data", "args": [true], "kwargs": {"max_depth": 0}}
+{"fn": "redact_sensitive_data", "args": [true], "kwargs": {"max_depth": 1}}
+{"fn": "redact_sensitive_data", "args": [true], "kwargs": {"max_depth": 2}}
+{"fn": "redact_sensitive_data", "args": [true], "kwargs": {"max_depth": 3}}
+{"fn": "redact_sensitive_data", "args": [true], "kwargs": {"max_depth": -1}}
+{"fn": "redact_sensitive_data", "args": [true], "kwargs": {"max_depth": 20}}
+{"fn": "redact_sensitive_data", "args": [[]]}
+{"fn": "redact_sensitive_data", "args": [[]], "kwargs": {"max_depth": 0}}
+{"fn": "redact_sensitive_data", "args": [[]], "kwargs": {"max_depth": 1}}
+{"fn": "redact_sensitive_data", "args": [[]], "kwargs": {"max_depth": 2}}
+{"fn": "redact_sensitive_data", "args": [[]], "kwargs": {"max_depth": 3}}
+{"fn": "redact_sensitive_data", "args": [[]], "kwargs": {"max_depth": -1}}
+{"fn": "redact_sensitive_data", "args": [[]], "kwargs": {"max_depth": 20}}
+{"fn": "redact_sensitive_data", "args": [{}]}
+{"fn": "redact_sensitive_data", "args": [{}], "kwargs": {"max_depth": 0}}
+{"fn": "redact_sensitive_data", "args": [{}], "kwargs": {"max_depth": 1}}
+{"fn": "redact_sensitive_data", "args": [{}], "kwargs": {"max_depth": 2}}
+{"fn": "redact_sensitive_data", "args": [{}], "kwargs": {"max_depth": 3}}
+{"fn": "redact_sensitive_data", "args": [{}], "kwargs": {"max_depth": -1}}
+{"fn": "redact_sensitive_data", "args": [{}], "kwargs": {"max_depth": 20}}
+{"fn": "redact_sensitive_data", "args": [[1, [2, [3, [4, [5, [6, [7, [8, [9]]]]]]]]]]}
+{"fn": "redact_sensitive_data", "args": [[1, [2, [3, [4, [5, [6, [7, [8, [9]]]]]]]]]], "kwargs": {"max_depth": 0}}
+{"fn": "redact_sensitive_data", "args": [[1, [2, [3, [4, [5, [6, [7, [8, [9]]]]]]]]]], "kwargs": {"max_depth": 1}}
+{"fn": "redact_sensitive_data", "args": [[1, [2, [3, [4, [5, [6, [7, [8, [9]]]]]]]]]], "kwargs": {"max_depth": 2}}
+{"fn": "redact_sensitive_data", "args": [[1, [2, [3, [4, [5, [6, [7, [8, [9]]]]]]]]]], "kwargs": {"max_depth": 3}}
+{"fn": "redact_sensitive_data", "args": [[1, [2, [3, [4, [5, [6, [7, [8, [9]]]]]]]]]], "kwargs": {"max_depth": -1}}
+{"fn": "redact_sensitive_data", "args": [[1, [2, [3, [4, [5, [6, [7, [8, [9]]]]]]]]]], "kwargs": {"max_depth": 20}}
+{"fn": "redact_sensitive_data", "args": ["sk-1234567890abcdef"]}
+{"fn": "redact_sensitive_data", "args": ["sk-1234567890abcdef"], "kwargs": {"max_depth": 0}}
+{"fn": "redact_sensitive_data", "args": ["sk-1234567890abcdef"], "kwargs": {"max_depth": 1}}
+{"fn": "redact_sensitive_data", "args": ["sk-1234567890abcdef"], "kwargs": {"max_depth": 2}}
+{"fn": "redact_sensitive_data", "args": ["sk-1234567890abcdef"], "kwargs": {"max_depth": 3}}
+{"fn": "redact_sensitive_data", "args": ["sk-1234567890abcdef"], "kwargs": {"max_depth": -1}}
+{"fn": "redact_sensitive_data", "args": ["sk-1234567890abcdef"], "kwargs": {"max_depth": 20}}
+{"fn": "redact_sensitive_data", "args": ["12345678"]}
+{"fn": "redact_sensitive_data", "args": ["12345678"], "kwargs": {"max_depth": 0}}
+{"fn": "redact_sensitive_data", "args": ["12345678"], "kwargs": {"max_depth": 1}}
+{"fn": "redact_sensitive_data", "args": ["12345678"], "kwargs": {"max_depth": 2}}
+{"fn": "redact_sensitive_data", "args": ["12345678"], "kwargs": {"max_depth": 3}}
+{"fn": "redact_sensitive_data", "args": ["12345678"], "kwargs": {"max_depth": -1}}
+{"fn": "redact_sensitive_data", "args": ["12345678"], "kwargs": {"max_depth": 20}}
+{"fn": "redact_sensitive_data", "args": ["123456789"]}
+{"fn": "redact_sensitive_data", "args": ["123456789"], "kwargs": {"max_depth": 0}}
+{"fn": "redact_sensitive_data", "args": ["123456789"], "kwargs": {"max_depth": 1}}
+{"fn": "redact_sensitive_data", "args": ["123456789"], "kwargs": {"max_depth": 2}}
+{"fn": "redact_sensitive_data", "args": ["123456789"], "kwargs": {"max_depth": 3}}
+{"fn": "redact_sensitive_data", "args": ["123456789"], "kwargs": {"max_depth": -1}}
+{"fn": "redact_sensitive_data", "args": ["123456789"], "kwargs": {"max_depth": 20}}
+{"fn": "redact_sensitive_data", "args": ["短"]}
+{"fn": "redact_sensitive_data", "args": ["短"], "kwargs": {"max_depth": 0}}
+{"fn": "redact_sensitive_data", "args": ["短"], "kwargs": {"max_depth": 1}}
+{"fn": "redact_sensitive_data", "args": ["短"], "kwargs": {"max_depth": 2}}
+{"fn": "redact_sensitive_data", "args": ["短"], "kwargs": {"max_depth": 3}}
+{"fn": "redact_sensitive_data", "args": ["短"], "kwargs": {"max_depth": -1}}
+{"fn": "redact_sensitive_data", "args": ["短"], "kwargs": {"max_depth": 20}}
+{"fn": "redact_sensitive_data", "args": ["密碼一二三四五六七八九"]}
+{"fn": "redact_sensitive_data", "args": ["密碼一二三四五六七八九"], "kwargs": {"max_depth": 0}}
+{"fn": "redact_sensitive_data", "args": ["密碼一二三四五六七八九"], "kwargs": {"max_depth": 1}}
+{"fn": "redact_sensitive_data", "args": ["密碼一二三四五六七八九"], "kwargs": {"max_depth": 2}}
+{"fn": "redact_sensitive_data", "args": ["密碼一二三四五六七八九"], "kwargs": {"max_depth": 3}}
+{"fn": "redact_sensitive_data", "args": ["密碼一二三四五六七八九"], "kwargs": {"max_depth": -1}}
+{"fn": "redact_sensitive_data", "args": ["密碼一二三四五六七八九"], "kwargs": {"max_depth": 20}}
+{"fn": "redact_sensitive_data", "args": ["😀😀😀😀😀😀😀😀😀"]}
+{"fn": "redact_sensitive_data", "args": ["😀😀😀😀😀😀😀😀😀"], "kwargs": {"max_depth": 0}}
+{"fn": "redact_sensitive_data", "args": ["😀😀😀😀😀😀😀😀😀"], "kwargs": {"max_depth": 1}}
+{"fn": "redact_sensitive_data", "args": ["😀😀😀😀😀😀😀😀😀"], "kwargs": {"max_depth": 2}}
+{"fn": "redact_sensitive_data", "args": ["😀😀😀😀😀😀😀😀😀"], "kwargs": {"max_depth": 3}}
+{"fn": "redact_sensitive_data", "args": ["😀😀😀😀😀😀😀😀😀"], "kwargs": {"max_depth": -1}}
+{"fn": "redact_sensitive_data", "args": ["😀😀😀😀😀😀😀😀😀"], "kwargs": {"max_depth": 20}}
+{"fn": "redact_sensitive_data", "args": [""]}
+{"fn": "redact_sensitive_data", "args": [""], "kwargs": {"max_depth": 0}}
+{"fn": "redact_sensitive_data", "args": [""], "kwargs": {"max_depth": 1}}
+{"fn": "redact_sensitive_data", "args": [""], "kwargs": {"max_depth": 2}}
+{"fn": "redact_sensitive_data", "args": [""], "kwargs": {"max_depth": 3}}
+{"fn": "redact_sensitive_data", "args": [""], "kwargs": {"max_depth": -1}}
+{"fn": "redact_sensitive_data", "args": [""], "kwargs": {"max_depth": 20}}
+{"fn": "redact_sensitive_data", "args": [" "]}
+{"fn": "redact_sensitive_data", "args": [" "], "kwargs": {"max_depth": 0}}
+{"fn": "redact_sensitive_data", "args": [" "], "kwargs": {"max_depth": 1}}
+{"fn": "redact_sensitive_data", "args": [" "], "kwargs": {"max_depth": 2}}
+{"fn": "redact_sensitive_data", "args": [" "], "kwargs": {"max_depth": 3}}
+{"fn": "redact_sensitive_data", "args": [" "], "kwargs": {"max_depth": -1}}
+{"fn": "redact_sensitive_data", "args": [" "], "kwargs": {"max_depth": 20}}
+{"fn": "redact_sensitive_data", "args": [null]}
+{"fn": "redact_sensitive_data", "args": [null], "kwargs": {"max_depth": 0}}
+{"fn": "redact_sensitive_data", "args": [null], "kwargs": {"max_depth": 1}}
+{"fn": "redact_sensitive_data", "args": [null], "kwargs": {"max_depth": 2}}
+{"fn": "redact_sensitive_data", "args": [null], "kwargs": {"max_depth": 3}}
+{"fn": "redact_sensitive_data", "args": [null], "kwargs": {"max_depth": -1}}
+{"fn": "redact_sensitive_data", "args": [null], "kwargs": {"max_depth": 20}}
+{"fn": "redact_sensitive_data", "args": [0]}
+{"fn": "redact_sensitive_data", "args": [0], "kwargs": {"max_depth": 0}}
+{"fn": "redact_sensitive_data", "args": [0], "kwargs": {"max_depth": 1}}
+{"fn": "redact_sensitive_data", "args": [0], "kwargs": {"max_depth": 2}}
+{"fn": "redact_sensitive_data", "args": [0], "kwargs": {"max_depth": 3}}
+{"fn": "redact_sensitive_data", "args": [0], "kwargs": {"max_depth": -1}}
+{"fn": "redact_sensitive_data", "args": [0], "kwargs": {"max_depth": 20}}
+{"fn": "redact_sensitive_data", "args": [1]}
+{"fn": "redact_sensitive_data", "args": [1], "kwargs": {"max_depth": 0}}
+{"fn": "redact_sensitive_data", "args": [1], "kwargs": {"max_depth": 1}}
+{"fn": "redact_sensitive_data", "args": [1], "kwargs": {"max_depth": 2}}
+{"fn": "redact_sensitive_data", "args": [1], "kwargs": {"max_depth": 3}}
+{"fn": "redact_sensitive_data", "args": [1], "kwargs": {"max_depth": -1}}
+{"fn": "redact_sensitive_data", "args": [1], "kwargs": {"max_depth": 20}}
+{"fn": "redact_sensitive_data", "args": [-1]}
+{"fn": "redact_sensitive_data", "args": [-1], "kwargs": {"max_depth": 0}}
+{"fn": "redact_sensitive_data", "args": [-1], "kwargs": {"max_depth": 1}}
+{"fn": "redact_sensitive_data", "args": [-1], "kwargs": {"max_depth": 2}}
+{"fn": "redact_sensitive_data", "args": [-1], "kwargs": {"max_depth": 3}}
+{"fn": "redact_sensitive_data", "args": [-1], "kwargs": {"max_depth": -1}}
+{"fn": "redact_sensitive_data", "args": [-1], "kwargs": {"max_depth": 20}}
+{"fn": "redact_sensitive_data", "args": [true]}
+{"fn": "redact_sensitive_data", "args": [true], "kwargs": {"max_depth": 0}}
+{"fn": "redact_sensitive_data", "args": [true], "kwargs": {"max_depth": 1}}
+{"fn": "redact_sensitive_data", "args": [true], "kwargs": {"max_depth": 2}}
+{"fn": "redact_sensitive_data", "args": [true], "kwargs": {"max_depth": 3}}
+{"fn": "redact_sensitive_data", "args": [true], "kwargs": {"max_depth": -1}}
+{"fn": "redact_sensitive_data", "args": [true], "kwargs": {"max_depth": 20}}
+{"fn": "redact_sensitive_data", "args": [false]}
+{"fn": "redact_sensitive_data", "args": [false], "kwargs": {"max_depth": 0}}
+{"fn": "redact_sensitive_data", "args": [false], "kwargs": {"max_depth": 1}}
+{"fn": "redact_sensitive_data", "args": [false], "kwargs": {"max_depth": 2}}
+{"fn": "redact_sensitive_data", "args": [false], "kwargs": {"max_depth": 3}}
+{"fn": "redact_sensitive_data", "args": [false], "kwargs": {"max_depth": -1}}
+{"fn": "redact_sensitive_data", "args": [false], "kwargs": {"max_depth": 20}}
+{"fn": "redact_sensitive_data", "args": [3.14]}
+{"fn": "redact_sensitive_data", "args": [3.14], "kwargs": {"max_depth": 0}}
+{"fn": "redact_sensitive_data", "args": [3.14], "kwargs": {"max_depth": 1}}
+{"fn": "redact_sensitive_data", "args": [3.14], "kwargs": {"max_depth": 2}}
+{"fn": "redact_sensitive_data", "args": [3.14], "kwargs": {"max_depth": 3}}
+{"fn": "redact_sensitive_data", "args": [3.14], "kwargs": {"max_depth": -1}}
+{"fn": "redact_sensitive_data", "args": [3.14], "kwargs": {"max_depth": 20}}
+{"fn": "redact_sensitive_data", "args": [1e+20]}
+{"fn": "redact_sensitive_data", "args": [1e+20], "kwargs": {"max_depth": 0}}
+{"fn": "redact_sensitive_data", "args": [1e+20], "kwargs": {"max_depth": 1}}
+{"fn": "redact_sensitive_data", "args": [1e+20], "kwargs": {"max_depth": 2}}
+{"fn": "redact_sensitive_data", "args": [1e+20], "kwargs": {"max_depth": 3}}
+{"fn": "redact_sensitive_data", "args": [1e+20], "kwargs": {"max_depth": -1}}
+{"fn": "redact_sensitive_data", "args": [1e+20], "kwargs": {"max_depth": 20}}
+{"fn": "redact_sensitive_data", "args": [1e-07]}
+{"fn": "redact_sensitive_data", "args": [1e-07], "kwargs": {"max_depth": 0}}
+{"fn": "redact_sensitive_data", "args": [1e-07], "kwargs": {"max_depth": 1}}
+{"fn": "redact_sensitive_data", "args": [1e-07], "kwargs": {"max_depth": 2}}
+{"fn": "redact_sensitive_data", "args": [1e-07], "kwargs": {"max_depth": 3}}
+{"fn": "redact_sensitive_data", "args": [1e-07], "kwargs": {"max_depth": -1}}
+{"fn": "redact_sensitive_data", "args": [1e-07], "kwargs": {"max_depth": 20}}
+{"fn": "redact_sensitive_data", "args": [12345678901234567890]}
+{"fn": "redact_sensitive_data", "args": [12345678901234567890], "kwargs": {"max_depth": 0}}
+{"fn": "redact_sensitive_data", "args": [12345678901234567890], "kwargs": {"max_depth": 1}}
+{"fn": "redact_sensitive_data", "args": [12345678901234567890], "kwargs": {"max_depth": 2}}
+{"fn": "redact_sensitive_data", "args": [12345678901234567890], "kwargs": {"max_depth": 3}}
+{"fn": "redact_sensitive_data", "args": [12345678901234567890], "kwargs": {"max_depth": -1}}
+{"fn": "redact_sensitive_data", "args": [12345678901234567890], "kwargs": {"max_depth": 20}}
+{"fn": "redact_sensitive_data", "args": [[]]}
+{"fn": "redact_sensitive_data", "args": [[]], "kwargs": {"max_depth": 0}}
+{"fn": "redact_sensitive_data", "args": [[]], "kwargs": {"max_depth": 1}}
+{"fn": "redact_sensitive_data", "args": [[]], "kwargs": {"max_depth": 2}}
+{"fn": "redact_sensitive_data", "args": [[]], "kwargs": {"max_depth": 3}}
+{"fn": "redact_sensitive_data", "args": [[]], "kwargs": {"max_depth": -1}}
+{"fn": "redact_sensitive_data", "args": [[]], "kwargs": {"max_depth": 20}}
+{"fn": "redact_sensitive_data", "args": [["abc", 1]]}
+{"fn": "redact_sensitive_data", "args": [["abc", 1]], "kwargs": {"max_depth": 0}}
+{"fn": "redact_sensitive_data", "args": [["abc", 1]], "kwargs": {"max_depth": 1}}
+{"fn": "redact_sensitive_data", "args": [["abc", 1]], "kwargs": {"max_depth": 2}}
+{"fn": "redact_sensitive_data", "args": [["abc", 1]], "kwargs": {"max_depth": 3}}
+{"fn": "redact_sensitive_data", "args": [["abc", 1]], "kwargs": {"max_depth": -1}}
+{"fn": "redact_sensitive_data", "args": [["abc", 1]], "kwargs": {"max_depth": 20}}
+{"fn": "redact_sensitive_data", "args": [{}]}
+{"fn": "redact_sensitive_data", "args": [{}], "kwargs": {"max_depth": 0}}
+{"fn": "redact_sensitive_data", "args": [{}], "kwargs": {"max_depth": 1}}
+{"fn": "redact_sensitive_data", "args": [{}], "kwargs": {"max_depth": 2}}
+{"fn": "redact_sensitive_data", "args": [{}], "kwargs": {"max_depth": 3}}
+{"fn": "redact_sensitive_data", "args": [{}], "kwargs": {"max_depth": -1}}
+{"fn": "redact_sensitive_data", "args": [{}], "kwargs": {"max_depth": 20}}
+{"fn": "redact_sensitive_data", "args": [{"a": "b"}]}
+{"fn": "redact_sensitive_data", "args": [{"a": "b"}], "kwargs": {"max_depth": 0}}
+{"fn": "redact_sensitive_data", "args": [{"a": "b"}], "kwargs": {"max_depth": 1}}
+{"fn": "redact_sensitive_data", "args": [{"a": "b"}], "kwargs": {"max_depth": 2}}
+{"fn": "redact_sensitive_data", "args": [{"a": "b"}], "kwargs": {"max_depth": 3}}
+{"fn": "redact_sensitive_data", "args": [{"a": "b"}], "kwargs": {"max_depth": -1}}
+{"fn": "redact_sensitive_data", "args": [{"a": "b"}], "kwargs": {"max_depth": 20}}
+{"fn": "redact_sensitive_data", "args": ["line\nbreak\ttab'quote\""]}
+{"fn": "redact_sensitive_data", "args": ["line\nbreak\ttab'quote\""], "kwargs": {"max_depth": 0}}
+{"fn": "redact_sensitive_data", "args": ["line\nbreak\ttab'quote\""], "kwargs": {"max_depth": 1}}
+{"fn": "redact_sensitive_data", "args": ["line\nbreak\ttab'quote\""], "kwargs": {"max_depth": 2}}
+{"fn": "redact_sensitive_data", "args": ["line\nbreak\ttab'quote\""], "kwargs": {"max_depth": 3}}
+{"fn": "redact_sensitive_data", "args": ["line\nbreak\ttab'quote\""], "kwargs": {"max_depth": -1}}
+{"fn": "redact_sensitive_data", "args": ["line\nbreak\ttab'quote\""], "kwargs": {"max_depth": 20}}
+{"fn": "redact_sensitive_data", "args": ["\u0000​"]}
+{"fn": "redact_sensitive_data", "args": ["\u0000​"], "kwargs": {"max_depth": 0}}
+{"fn": "redact_sensitive_data", "args": ["\u0000​"], "kwargs": {"max_depth": 1}}
+{"fn": "redact_sensitive_data", "args": ["\u0000​"], "kwargs": {"max_depth": 2}}
+{"fn": "redact_sensitive_data", "args": ["\u0000​"], "kwargs": {"max_depth": 3}}
+{"fn": "redact_sensitive_data", "args": ["\u0000​"], "kwargs": {"max_depth": -1}}
+{"fn": "redact_sensitive_data", "args": ["\u0000​"], "kwargs": {"max_depth": 20}}
+{"fn": "redact_sensitive_data", "args": [{"api_key": "abcdefghijk", "other": {"api_key": 7}}]}
+{"fn": "redact_sensitive_data", "args": [{"API_KEY": "abcdefghijk", "other": {"API_KEY": 7}}]}
+{"fn": "redact_sensitive_data", "args": [{" api_key ": "abcdefghijk", "other": {" api_key ": 7}}]}
+{"fn": "redact_sensitive_data", "args": [{"Authorization": "abcdefghijk", "other": {"Authorization": 7}}]}
+{"fn": "redact_sensitive_data", "args": [{"password": "abcdefghijk", "other": {"password": 7}}]}
+{"fn": "redact_sensitive_data", "args": [{"secret": "abcdefghijk", "other": {"secret": 7}}]}
+{"fn": "redact_sensitive_data", "args": [{"steam_web_api_key": "abcdefghijk", "other": {"steam_web_api_key": 7}}]}
+{"fn": "redact_sensitive_data", "args": [{"openai_api_key": "abcdefghijk", "other": {"openai_api_key": 7}}]}
+{"fn": "redact_sensitive_data", "args": [{"github_token": "abcdefghijk", "other": {"github_token": 7}}]}
+{"fn": "redact_sensitive_data", "args": [{"proxy_password": "abcdefghijk", "other": {"proxy_password": 7}}]}
+{"fn": "redact_sensitive_data", "args": [{"client_secret": "abcdefghijk", "other": {"client_secret": 7}}]}
+{"fn": "redact_sensitive_data", "args": [{"access_token_expiry": "abcdefghijk", "other": {"access_token_expiry": 7}}]}
+{"fn": "redact_sensitive_data", "args": [{"my_refresh_token_v2": "abcdefghijk", "other": {"my_refresh_token_v2": 7}}]}
+{"fn": "redact_sensitive_data", "args": [{"token": "abcdefghijk", "other": {"token": 7}}]}
+{"fn": "redact_sensitive_data", "args": [{"apikey": "abcdefghijk", "other": {"apikey": 7}}]}
+{"fn": "redact_sensitive_data", "args": [{"passwords": "abcdefghijk", "other": {"passwords": 7}}]}
+{"fn": "redact_sensitive_data", "args": [{"secret_name": "abcdefghijk", "other": {"secret_name": 7}}]}
+{"fn": "redact_sensitive_data", "args": [{"model": "abcdefghijk", "other": {"model": 7}}]}
+{"fn": "redact_sensitive_data", "args": [{"": "abcdefghijk", "other": {"": 7}}]}
+{"fn": "redact_sensitive_data", "args": [{"  ": "abcdefghijk", "other": {"  ": 7}}]}
+{"fn": "redact_sensitive_data", "args": [{" password　": "abcdefghijk", "other": {" password　": 7}}]}
+{"fn": "redact_sensitive_data", "args": [{"\u001capi_key\u001f": "abcdefghijk", "other": {"\u001capi_key\u001f": 7}}]}
+{"fn": "redact_sensitive_data", "args": [{"ＡＰＩ_KEY": "abcdefghijk", "other": {"ＡＰＩ_KEY": 7}}]}
+{"fn": "redact_sensitive_data", "args": [{"İ_token": "abcdefghijk", "other": {"İ_token": 7}}]}
+{"fn": "redact_sensitive_data", "args": [{"x_ACCESS_TOKEN_y": "abcdefghijk", "other": {"x_ACCESS_TOKEN_y": 7}}]}
+{"fn": "redact_sensitive_data", "args": [{"名稱_token": "abcdefghijk", "other": {"名稱_token": 7}}]}

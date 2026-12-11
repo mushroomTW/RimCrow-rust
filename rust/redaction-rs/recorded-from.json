@@ -1,0 +1,27 @@
+{
+  "unit": "backend/utils/redaction.py",
+  "files": 1,
+  "fingerprint": "5ae05dd7a83f866d",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 932,
+  "cases_hash": "999edf63b758725e",
+  "coverage": {
+    "lines": 39,
+    "reached": 37,
+    "files": [
+      {
+        "file": "backend/utils/redaction.py",
+        "lines": 39,
+        "reached": 37,
+        "missed": "6, 62"
+      }
+    ]
+  },
+  "generated": 932,
+  "dropped": 0,
+  "inapplicable": 0
+}

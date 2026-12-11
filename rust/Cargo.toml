@@ -17,6 +17,7 @@ exclude = [
     "versioning-rs",
     "parsers-rs",
     "icon-gen",
+    "redaction-rs",
 ]
 
 [workspace.package]
