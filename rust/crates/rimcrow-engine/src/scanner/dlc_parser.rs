@@ -1,8 +1,8 @@
 //! 官方 `Data/Core` 與 DLC 掃描器（對齊 `backend/scanner/parser_dlc.py`）。
 
+use crate::scanner::content_analyzer::analyze_mod_content;
 use crate::scanner::xml_parser::parse_mod_xml;
 use rimcrow_core::{ModAsset, ModAssetState};
-use serde_json::json;
 use sha2::{Digest, Sha256};
 use std::fs;
 use std::path::Path;
@@ -33,6 +33,8 @@ pub fn scan_official_dlcs(official_data_root: &Path) -> Vec<ModAsset> {
             continue;
         }
         let parsed = parse_mod_xml(&dir);
+        // 與原版相同，官方內容的類型與檔案統計也來自內容分析（語言另由 DLC 翻譯資料決定）。
+        let analysis = analyze_mod_content(&dir);
         let path_str = dir.to_string_lossy().into_owned();
         let pkg_id = if parsed.package_id.is_empty() {
             default_pkg_id.to_string()
@@ -67,12 +69,8 @@ pub fn scan_official_dlcs(official_data_root: &Path) -> Vec<ModAsset> {
             gallery_paths: Vec::new(),
             supported_versions: parsed.supported_versions,
             supported_languages: Vec::new(),
-            file_stats: json!({}),
-            mod_type: if dir_name == "Core" {
-                "Core".to_string()
-            } else {
-                "DLC".to_string()
-            },
+            file_stats: analysis.file_stats,
+            mod_type: analysis.mod_type,
             dependencies_mods: parsed.dependencies_mods,
             load_after_mods: parsed.load_after_mods,
             load_before_mods: parsed.load_before_mods,

@@ -1,10 +1,10 @@
 //! 多來源 Mod 平行掃描器（對齊 `backend/scanner/mod_scanner.py`）。
 
+use crate::scanner::content_analyzer::analyze_mod_content;
 use crate::scanner::dlc_parser::{find_preview_image, scan_official_dlcs};
 use crate::scanner::xml_parser::parse_mod_xml;
 use rayon::prelude::*;
 use rimcrow_core::{ModAsset, ModAssetState};
-use serde_json::json;
 use sha2::{Digest, Sha256};
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -20,27 +20,6 @@ pub struct ScanSource {
 fn path_hash(path_str: &str) -> String {
     let normalized = path_str.replace('\\', "/").to_ascii_lowercase();
     hex::encode(Sha256::digest(normalized.as_bytes()))
-}
-
-fn classify_mod_type(mod_dir: &Path) -> String {
-    if mod_dir.join("Assemblies").is_dir() {
-        return "CSharp".to_string();
-    }
-    let has_defs = mod_dir.join("Defs").is_dir() || mod_dir.join("Patches").is_dir();
-    let has_lang = mod_dir.join("Languages").is_dir();
-    let has_tex = mod_dir.join("Textures").is_dir();
-    let has_audio = mod_dir.join("Sounds").is_dir();
-
-    if !has_defs && has_lang && !has_tex {
-        return "LanguagePack".to_string();
-    }
-    if !has_defs && has_tex && !has_lang {
-        return "Texture".to_string();
-    }
-    if !has_defs && has_audio && !has_tex {
-        return "Audio".to_string();
-    }
-    "XML".to_string()
 }
 
 fn dir_size_bytes(dir: &Path) -> u64 {
@@ -82,7 +61,7 @@ fn scan_single_mod_dir(dir: &Path, source: &ScanSource) -> Option<ModAsset> {
             None
         };
 
-    let mod_type = classify_mod_type(dir);
+    let analysis = analyze_mod_content(dir);
     let file_size = dir_size_bytes(dir) as i64;
 
     Some(ModAsset {
@@ -104,9 +83,9 @@ fn scan_single_mod_dir(dir: &Path, source: &ScanSource) -> Option<ModAsset> {
         preview_path: find_preview_image(dir),
         gallery_paths: Vec::new(),
         supported_versions: parsed.supported_versions,
-        supported_languages: Vec::new(),
-        file_stats: json!({}),
-        mod_type,
+        supported_languages: analysis.supported_languages,
+        file_stats: analysis.file_stats,
+        mod_type: analysis.mod_type,
         dependencies_mods: parsed.dependencies_mods,
         load_after_mods: parsed.load_after_mods,
         load_before_mods: parsed.load_before_mods,
@@ -177,6 +156,7 @@ mod tests {
         let mod_a = mods_dir.join("ModA");
         fs::create_dir_all(mod_a.join("About")).unwrap();
         fs::create_dir_all(mod_a.join("Assemblies")).unwrap();
+        fs::write(mod_a.join("Assemblies").join("ModA.dll"), b"").unwrap();
         fs::write(
             mod_a.join("About").join("About.xml"),
             "<ModMetaData><name>Mod A</name><packageId>Author.ModA</packageId></ModMetaData>",
@@ -194,6 +174,6 @@ mod tests {
         assert_eq!(scanned.len(), 2);
         assert_eq!(scanned[0].package_id, "ludeon.rimworld");
         assert_eq!(scanned[1].package_id, "author.moda");
-        assert_eq!(scanned[1].mod_type, "CSharp");
+        assert_eq!(scanned[1].mod_type, "Assembly");
     }
 }

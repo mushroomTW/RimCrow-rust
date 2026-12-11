@@ -1,6 +1,7 @@
 //! Mod 掃描、XML/DLC 解析與相容性分析模組。
 
 pub mod analyzer;
+pub mod content_analyzer;
 pub mod dlc_parser;
 pub mod mod_scanner;
 pub mod xml_parser;
