@@ -46,6 +46,16 @@ impl AppPaths {
         self.data_dir.join("rimcrow_v2.db")
     }
 
+    /// 社群規則庫，對齊原版 `RULES_DIR / "communityRules.json"`。
+    pub fn community_rules_path(&self) -> PathBuf {
+        self.data_dir.join("rules").join("communityRules.json")
+    }
+
+    /// 使用者規則檔，對齊原版 `RULES_DIR / "user_rules.json"`。
+    pub fn user_rules_path(&self) -> PathBuf {
+        self.data_dir.join("rules").join("user_rules.json")
+    }
+
     pub fn workshop_cache_db_path(&self) -> PathBuf {
         self.cache_dir.join("workshop_cache.db")
     }

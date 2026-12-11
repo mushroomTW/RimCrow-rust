@@ -2,6 +2,7 @@
 
 pub mod load_order;
 pub mod rules;
+pub mod rules_store;
 pub mod scanner;
 pub mod sorter;
 

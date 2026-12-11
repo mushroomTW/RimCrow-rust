@@ -189,6 +189,58 @@ impl MainDatabase {
         upsert_user_meta_on_conn(&self.conn, meta)
     }
 
+    /// 列出全部 Mod 使用者中繼資料（排序器取 `user_mod_type`／`interlock_id` 用）。
+    pub fn list_user_meta(&self) -> Result<Vec<ModUserMeta>, StorageError> {
+        let mut stmt = self.conn.prepare(
+            "SELECT mod_id, alias_name, notes, tags_json, sign_color,
+                    user_mod_type, interlock_id, ignored_issues_json
+             FROM mod_user_meta",
+        )?;
+        let rows = stmt.query_map([], |row| {
+            Ok((
+                ModUserMeta {
+                    mod_id: row.get(0)?,
+                    alias_name: row.get(1)?,
+                    notes: row.get(2)?,
+                    tags: Vec::new(),
+                    sign_color: row.get(4)?,
+                    user_mod_type: row.get(5)?,
+                    interlock_id: row.get(6)?,
+                    ignored_issues: Vec::new(),
+                },
+                row.get::<_, String>(3)?,
+                row.get::<_, String>(7)?,
+            ))
+        })?;
+        let mut out = Vec::new();
+        for item in rows {
+            let (mut meta, tags_json, ignored_json) = item?;
+            meta.tags = serde_json::from_str(&tags_json)?;
+            meta.ignored_issues = serde_json::from_str(&ignored_json)?;
+            out.push(meta);
+        }
+        Ok(out)
+    }
+
+    /// 列出全部聯鎖群組。
+    pub fn list_interlocks(&self) -> Result<Vec<ModInterlock>, StorageError> {
+        let mut stmt = self
+            .conn
+            .prepare("SELECT id, chain_json FROM mod_interlocks ORDER BY rowid")?;
+        let rows = stmt.query_map([], |row| {
+            Ok((row.get::<_, String>(0)?, row.get::<_, String>(1)?))
+        })?;
+        let mut out = Vec::new();
+        for item in rows {
+            let (id, chain_json) = item?;
+            out.push(ModInterlock {
+                id,
+                chain: serde_json::from_str(&chain_json)?,
+            });
+        }
+        Ok(out)
+    }
+
     pub fn upsert_group(&self, group: &ModGroup) -> Result<(), StorageError> {
         upsert_group_on_conn(&self.conn, group)
     }
@@ -646,5 +698,29 @@ mod tests {
         assert_eq!(db.list_profiles().unwrap().len(), 1);
         db.delete_profile("prof-1").unwrap();
         assert!(db.list_profiles().unwrap().is_empty());
+    }
+
+    #[test]
+    fn list_user_meta_and_interlocks_round_trip() {
+        let db = MainDatabase::open_in_memory().unwrap();
+        let lock = ModInterlock {
+            id: "lock-1".into(),
+            chain: vec!["a.core".into(), "a.addon".into()],
+        };
+        db.upsert_interlock(&lock).unwrap();
+        let meta = ModUserMeta {
+            mod_id: "a.addon".into(),
+            alias_name: Some("別名".into()),
+            notes: None,
+            tags: vec!["標籤".into()],
+            sign_color: None,
+            user_mod_type: Some("LanguagePack".into()),
+            interlock_id: Some("lock-1".into()),
+            ignored_issues: vec!["missing_dep".into()],
+        };
+        db.upsert_user_meta(&meta).unwrap();
+
+        assert_eq!(db.list_user_meta().unwrap(), vec![meta]);
+        assert_eq!(db.list_interlocks().unwrap(), vec![lock]);
     }
 }

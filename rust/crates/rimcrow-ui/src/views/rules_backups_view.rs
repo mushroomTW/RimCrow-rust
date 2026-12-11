@@ -16,6 +16,7 @@ pub fn render_rules_backups_view(
     let strategy = app.state.sort_config.strategy;
     let follow_deps = app.state.sort_config.regular_mods_follow_dependencies;
     let follow_lang = app.state.sort_config.language_packs_follow_targets;
+    let wide_lang = app.state.sort_config.wide_language_pack_detection;
 
     div()
         .flex()
@@ -81,6 +82,19 @@ pub fn render_rules_backups_view(
                         .on_click(cx.listener(|this, _, _, cx| {
                             this.state.sort_config.language_packs_follow_targets =
                                 !this.state.sort_config.language_packs_follow_targets;
+                            cx.notify();
+                        })),
+                )
+                .child(
+                    Button::new("toggle-wide-lang")
+                        .small()
+                        .label(format!(
+                            "寬泛語言包判定: {}",
+                            if wide_lang { "開" } else { "關" }
+                        ))
+                        .on_click(cx.listener(|this, _, _, cx| {
+                            this.state.sort_config.wide_language_pack_detection =
+                                !this.state.sort_config.wide_language_pack_detection;
                             cx.notify();
                         })),
                 )

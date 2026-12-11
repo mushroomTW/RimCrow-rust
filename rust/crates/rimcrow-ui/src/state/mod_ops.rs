@@ -3,15 +3,17 @@
 use super::RimCrowState;
 use rimcrow_core::package_tokens::normalize_package_id;
 use rimcrow_core::path_utils::{TargetOs, resolve_rimworld_layout};
+use rimcrow_core::{ModInterlock, ModUserMeta};
 use rimcrow_engine::load_order::{
     build_share_code, create_backup_and_rotate, list_backups, parse_mods_config_xml,
     parse_share_code, write_mods_config_xml_atomic,
 };
 use rimcrow_engine::rules::{RuleContext, resolve_mod_rules};
+use rimcrow_engine::rules_store::load_rule_context;
 use rimcrow_engine::scanner::{ScanSource, analyze_load_order, scan_mods_parallel};
 use rimcrow_engine::sorter::sort_mods;
 use rimcrow_services::game::launch_rimworld;
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 
 impl RimCrowState {
@@ -95,20 +97,63 @@ impl RimCrowState {
             self.status_message = "啟用清單為空，無須排序".into();
             return;
         }
-        let ctx = RuleContext {
-            game_version: self.current_profile().and_then(|p| p.game_version.clone()),
-            ..Default::default()
+        let game_version = self.current_profile().and_then(|p| p.game_version.clone());
+        let (ctx, mut load_errors) = match &self.paths {
+            Some(paths) => load_rule_context(
+                &paths.community_rules_path(),
+                &paths.user_rules_path(),
+                game_version,
+            ),
+            None => (
+                RuleContext {
+                    game_version,
+                    ..Default::default()
+                },
+                Vec::new(),
+            ),
         };
+
+        let (metas, all_interlocks) = match &self.db {
+            Some(db) => {
+                let metas = db.list_user_meta().unwrap_or_else(|e| {
+                    load_errors.push(format!("讀取 Mod 使用者資料失敗：{e}"));
+                    Vec::new()
+                });
+                let locks = db.list_interlocks().unwrap_or_else(|e| {
+                    load_errors.push(format!("讀取聯鎖失敗：{e}"));
+                    Vec::new()
+                });
+                (metas, locks)
+            }
+            None => (Vec::new(), Vec::new()),
+        };
+        let meta_by_id: HashMap<String, ModUserMeta> = metas
+            .into_iter()
+            .map(|m| (normalize_package_id(&m.mod_id), m))
+            .collect();
         let rules_by_id = self
             .assets_by_id
             .iter()
-            .map(|(k, a)| (k.clone(), resolve_mod_rules(a, None, &ctx)))
+            .map(|(k, a)| (k.clone(), resolve_mod_rules(a, meta_by_id.get(k), &ctx)))
             .collect();
+
+        // 對齊原版 build_atomic_groups：只取啟用 Mod 的 interlock_id 所指的聯鎖。
+        let involved: HashSet<&str> = self
+            .active_ids
+            .iter()
+            .filter_map(|id| meta_by_id.get(&normalize_package_id(id)))
+            .filter_map(|m| m.interlock_id.as_deref())
+            .collect();
+        let interlocks: Vec<ModInterlock> = all_interlocks
+            .into_iter()
+            .filter(|il| involved.contains(il.id.as_str()))
+            .collect();
+
         let res = sort_mods(
             &self.active_ids,
             &self.assets_by_id,
             &rules_by_id,
-            &[],
+            &interlocks,
             &self.sort_config,
         );
         self.active_ids = res.sorted_ids;
@@ -116,6 +161,9 @@ impl RimCrowState {
         self.is_dirty = true;
         self.rebuild_inactive_and_issues();
         self.status_message = format!("自動排序完成（{} 條警告）", self.sort_warnings.len());
+        if !load_errors.is_empty() {
+            self.status_message = format!("{}；{}", self.status_message, load_errors.join("；"));
+        }
     }
 
     pub fn save_load_order(&mut self) {
