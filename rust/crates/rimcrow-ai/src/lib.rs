@@ -5,6 +5,7 @@ pub mod contracts;
 pub mod gateway;
 pub mod json_repair;
 pub mod model_capabilities;
+pub mod tasks;
 pub mod translation;
 
 use thiserror::Error;
