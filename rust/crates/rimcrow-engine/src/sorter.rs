@@ -1,6 +1,8 @@
 //! 加權依賴圖拓樸排序引擎（對齊 `backend/managers/mgr_sorter.py`）。
 
-use crate::load_order::language_pack::infer_language_pack_ownership;
+use crate::load_order::language_pack::{
+    LanguagePackOwnership, infer_language_pack_ownership, is_language_pack,
+};
 use crate::rules::{POSITION_WEIGHT_BOTTOM, POSITION_WEIGHT_TOP, ResolvedModRules};
 use indexmap::IndexMap;
 use rimcrow_core::package_tokens::normalize_package_id;
@@ -26,6 +28,9 @@ pub struct SortConfig {
     pub strategy: SortStrategy,
     pub regular_mods_follow_dependencies: bool,
     pub language_packs_follow_targets: bool,
+    /// 原版 `wide_language_pack_detection`：依檔案統計把純翻譯 Mod 也視為語言包。
+    #[serde(default)]
+    pub wide_language_pack_detection: bool,
 }
 
 impl Default for SortConfig {
@@ -34,6 +39,7 @@ impl Default for SortConfig {
             strategy: SortStrategy::Classic,
             regular_mods_follow_dependencies: true,
             language_packs_follow_targets: true,
+            wide_language_pack_detection: false,
         }
     }
 }
@@ -83,9 +89,12 @@ fn build_atomic_groups(
     assets_by_id: &HashMap<String, ModAsset>,
     interlocks: &[ModInterlock],
     rules_by_id: &HashMap<String, ResolvedModRules>,
+    wide_detection: bool,
     warnings: &mut Vec<SortWarning>,
     auto_activated: &mut Vec<String>,
 ) -> (Vec<AtomicGroup>, HashMap<String, usize>) {
+    let make_group =
+        |id, mod_ids| make_group(id, mod_ids, assets_by_id, rules_by_id, wide_detection);
     let mut active_ordered = Vec::new();
     let mut active_set = HashSet::new();
     for raw in active_ids {
@@ -131,7 +140,7 @@ fn build_atomic_groups(
                 }
             }
             if !members.is_empty() {
-                groups.push(make_group(next_id, members, assets_by_id, rules_by_id));
+                groups.push(make_group(next_id, members));
                 next_id += 1;
             }
         }
@@ -140,7 +149,7 @@ fn build_atomic_groups(
     // 2. 其餘啟用 Mod 各自成為單元素原子組
     for pid in active_ordered {
         if assigned.insert(pid.clone()) {
-            groups.push(make_group(next_id, vec![pid], assets_by_id, rules_by_id));
+            groups.push(make_group(next_id, vec![pid]));
             next_id += 1;
         }
     }
@@ -159,6 +168,7 @@ fn make_group(
     mod_ids: Vec<String>,
     assets_by_id: &HashMap<String, ModAsset>,
     rules_by_id: &HashMap<String, ResolvedModRules>,
+    wide_detection: bool,
 ) -> AtomicGroup {
     let first = &mod_ids[0];
     let first_name = assets_by_id
@@ -184,7 +194,10 @@ fn make_group(
         } else {
             base_weight = base_weight.min(500);
         }
-        if assets_by_id.get(pid).map(|a| a.mod_type.as_str()) != Some("LanguagePack") {
+        if !assets_by_id
+            .get(pid)
+            .is_some_and(|a| is_language_pack(a, rules_by_id, wide_detection))
+        {
             all_lang = false;
         }
     }
@@ -220,6 +233,7 @@ pub fn sort_mods(
         assets_by_id,
         interlocks,
         rules_by_id,
+        config.wide_language_pack_detection,
         &mut warnings,
         &mut auto_activated,
     );
@@ -472,7 +486,15 @@ pub fn sort_mods(
             &adj,
             &rev_adj,
             &mod_to_group,
-            assets_by_id,
+            |pid| {
+                let asset = assets_by_id.get(pid)?;
+                Some(infer_language_pack_ownership(
+                    asset,
+                    assets_by_id,
+                    rules_by_id,
+                    config.wide_language_pack_detection,
+                ))
+            },
             &mut order,
             &mut warnings,
         );
@@ -654,7 +676,7 @@ fn tighten_language_packs(
     adj: &[IndexMap<usize, i64>],
     rev_adj: &[Vec<usize>],
     mod_to_group: &HashMap<String, usize>,
-    assets_by_id: &HashMap<String, ModAsset>,
+    ownership_of: impl Fn(&str) -> Option<LanguagePackOwnership>,
     order: &mut Vec<usize>,
     warnings: &mut Vec<SortWarning>,
 ) {
@@ -664,10 +686,9 @@ fn tighten_language_packs(
             continue;
         }
         let pid = &groups[g_idx].mod_ids[0];
-        let Some(asset) = assets_by_id.get(pid) else {
+        let Some(ownership) = ownership_of(pid) else {
             continue;
         };
-        let ownership = infer_language_pack_ownership(asset, assets_by_id);
         if !ownership.confidence.is_usable() {
             continue;
         }

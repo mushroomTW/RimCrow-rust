@@ -55,6 +55,14 @@ pub struct ShadowedRule {
     pub loser_source: String,
 }
 
+/// 使用者規則的語言包歸屬覆寫（原版 `languagePackOwners`）。
+#[derive(Debug, Clone, PartialEq, Eq, Default, Serialize, Deserialize)]
+pub struct LanguagePackOwners {
+    pub owners: Vec<String>,
+    /// 為真時只採用覆寫的擁有者，否則與自動分析結果合併。
+    pub replace: bool,
+}
+
 /// 外置社區/使用者規則資料。
 #[derive(Debug, Clone, PartialEq, Eq, Default, Serialize, Deserialize)]
 pub struct ExternalModRuleSet {
@@ -62,6 +70,9 @@ pub struct ExternalModRuleSet {
     pub load_before: Vec<String>,
     pub load_top: bool,
     pub load_bottom: bool,
+    /// 僅使用者規則會用到；原版不論使用者規則是否被排除都會讀取。
+    #[serde(default)]
+    pub language_pack_owners: Option<LanguagePackOwners>,
 }
 
 /// 單一 Mod 解析後的完整規則與最終位置權重。
@@ -76,6 +87,12 @@ pub struct ResolvedModRules {
     pub weight_shift: i64,
     pub final_weight: i64,
     pub absolute_type: Option<String>, // "top" | "bottom"
+    /// 使用者指定的模組類型（語言包判定優先採用）。
+    #[serde(default)]
+    pub user_mod_type: Option<String>,
+    /// 使用者規則的語言包歸屬覆寫。
+    #[serde(default)]
+    pub language_pack_owners: Option<LanguagePackOwners>,
 }
 
 /// 規則解析設定上下文。
@@ -499,6 +516,10 @@ pub fn resolve_mod_rules(
         }
     }
 
+    let language_pack_owners = ctx
+        .user_rules
+        .get(&pkg_id)
+        .and_then(|r| r.language_pack_owners.clone());
     ResolvedModRules {
         package_id: pkg_id,
         dependencies,
@@ -509,5 +530,7 @@ pub fn resolve_mod_rules(
         weight_shift,
         final_weight,
         absolute_type: abs_type,
+        user_mod_type: user_meta.and_then(|m| m.user_mod_type.clone()),
+        language_pack_owners,
     }
 }
