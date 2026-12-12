@@ -264,8 +264,11 @@ pub fn normalize_steam_root(path: &str, os: TargetOs) -> String {
             }
         }
         TargetOs::Windows => {
-            if file_name.eq_ignore_ascii_case("steam.exe") {
-                return p.parent().unwrap_or(p).to_string_lossy().into_owned();
+            // 同原版 PureWindowsPath：不論執行平台，`\` 與 `/` 都是分隔符
+            if let Some(cut) = trimmed.rfind(['\\', '/'])
+                && trimmed[cut + 1..].eq_ignore_ascii_case("steam.exe")
+            {
+                return trimmed[..cut].to_string();
             }
         }
         _ => {
