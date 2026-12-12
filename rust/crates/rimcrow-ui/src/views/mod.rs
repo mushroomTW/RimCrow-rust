@@ -1,5 +1,6 @@
 //! RimCrow GPUI 視圖模組、四欄常駐工作區與彈窗覆蓋層狀態定義。
 
+pub mod ai_jobs;
 pub mod logs_ai_view;
 pub mod rules_backups_view;
 pub mod settings_view;

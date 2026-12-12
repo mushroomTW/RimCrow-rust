@@ -1,5 +1,6 @@
 //! RimCrow GPUI 應用程式核心狀態模組（拆分為核心狀態、Mod 操作與工具／設定操作）。
 
+pub mod ai_tasks;
 pub mod external_data;
 pub mod installs;
 mod mod_ops;
@@ -131,6 +132,10 @@ pub struct RimCrowState {
     pub parsed_collection: Option<(String, Vec<String>)>,
     /// Git 倉庫與 zip 直連的訂閱紀錄。
     pub remote_sources: Vec<rimcrow_core::RemoteSource>,
+    /// 模組使用者資料（別名、備註等），鍵為正規化 packageId。
+    pub user_meta: HashMap<String, rimcrow_core::ModUserMeta>,
+    /// 最近一次 AI 翻譯的模組簡介（packageId, 譯文）。
+    pub translated_description: Option<(String, String)>,
     pub legacy_import_summary: String,
     pub status_message: String,
     pub dark_mode: bool,
@@ -155,7 +160,10 @@ impl RimCrowState {
             .and_then(|d| d.list_profiles().ok())
             .unwrap_or_default();
         let dark_mode = settings.theme.mode != "light";
-        let locales = LocaleCatalog::load(&settings.general.language);
+        let mut locales = LocaleCatalog::load(&settings.general.language);
+        if let Some(p) = &paths {
+            locales.load_user_overrides(&p.data_dir.join("locales"));
+        }
         let sort_config = sort_config_from_settings(&settings.sort);
 
         let mut state = Self {
@@ -196,12 +204,15 @@ impl RimCrowState {
             task_cancel: None,
             parsed_collection: None,
             remote_sources: Vec::new(),
+            user_meta: HashMap::new(),
+            translated_description: None,
             legacy_import_summary: String::new(),
             status_message: "就緒".into(),
             dark_mode,
         };
         state.reload_backups();
         state.reload_remote_sources();
+        state.reload_user_meta();
         if state.profiles.is_empty() {
             let (def_install, def_user) = Self::detect_default_rimworld_paths();
             if Path::new(&def_install).is_dir() && Path::new(&def_user).is_dir() {
@@ -309,6 +320,8 @@ mod tests {
             task_cancel: None,
             parsed_collection: None,
             remote_sources: Vec::new(),
+            user_meta: HashMap::new(),
+            translated_description: None,
             legacy_import_summary: String::new(),
             status_message: String::new(),
             dark_mode: true,

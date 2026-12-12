@@ -3,6 +3,7 @@
 use crate::icons::RimIcon;
 use crate::state::ListSortMode;
 use crate::theme::RimPalette;
+use crate::views::ai_jobs::start_translate_description;
 use crate::views::{ColumnInputs, RimCrowApp, SidebarTab};
 use gpui::prelude::FluentBuilder as _;
 use gpui::{
@@ -165,6 +166,22 @@ fn render_details_column(
             .filter(|i| normalize_package_id(&i.package_id) == norm_pid)
             .cloned()
             .collect();
+
+        let meta = app.state.user_meta.get(&norm_pid);
+        let alias_line = meta
+            .and_then(|m| m.alias_name.clone())
+            .filter(|a| !a.trim().is_empty())
+            .map(|a| format!("別名：{a}"));
+        let notes_line = meta
+            .and_then(|m| m.notes.clone())
+            .filter(|n| !n.trim().is_empty());
+        let translated = app
+            .state
+            .translated_description
+            .as_ref()
+            .filter(|(id, _)| *id == norm_pid)
+            .map(|(_, t)| t.clone());
+        let translate_pid = norm_pid.clone();
 
         let preview_file = asset
             .preview_path
@@ -372,6 +389,16 @@ fn render_details_column(
                                 })),
                         ),
                 )
+                .children(alias_line.map(|text| {
+                    div()
+                        .text_xs()
+                        .font_semibold()
+                        .text_color(p.accent_secondary)
+                        .child(text)
+                }))
+                .children(
+                    notes_line.map(|text| div().text_xs().text_color(p.text_soft).child(text)),
+                )
                 .child(
                     div()
                         .p_2()
@@ -383,6 +410,39 @@ fn render_details_column(
                             locales.t("ui.mod_details.no_description", "（此模組未提供簡介）")
                         })),
                 )
+                .child(
+                    div()
+                        .id("detail-ai-translate")
+                        .cursor_pointer()
+                        .px_2()
+                        .py_1()
+                        .rounded_lg()
+                        .bg(p.bg_elevated)
+                        .border_1()
+                        .border_color(p.border_subtle)
+                        .text_xs()
+                        .font_semibold()
+                        .text_color(p.text_main)
+                        .child(if app.state.ai_busy {
+                            "AI 處理中..."
+                        } else {
+                            "AI 翻譯名稱與簡介"
+                        })
+                        .on_click(cx.listener(move |this, _, _, cx| {
+                            start_translate_description(this, translate_pid.clone(), cx);
+                        })),
+                )
+                .children(translated.map(|text| {
+                    div()
+                        .p_2()
+                        .rounded_lg()
+                        .bg(p.bg_inset)
+                        .border_1()
+                        .border_color(p.accent_secondary)
+                        .text_xs()
+                        .text_color(p.text_soft)
+                        .child(text)
+                }))
                 .children(issues.into_iter().map(move |issue| {
                     let is_err = matches!(issue.severity, IssueSeverity::Error);
                     let border_col = if is_err {
