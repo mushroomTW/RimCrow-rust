@@ -4,6 +4,7 @@ use crate::ServiceError;
 use reqwest::{Client, Proxy};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
+use std::collections::HashMap;
 use std::path::Path;
 use std::time::Duration;
 use tokio::io::AsyncWriteExt;
@@ -310,6 +311,48 @@ pub fn github_url_capability(url: &str) -> Option<&'static str> {
     })
 }
 
+/// 鏡像下載失敗後的冷卻秒數（原版 600 秒）。
+const MIRROR_COOLDOWN: std::time::Duration = std::time::Duration::from_secs(600);
+
+/// 冷卻中的（鏡像主機, 資源類型）與到期時間；只存在於本次執行期間，與原版相同。
+fn mirror_cooldowns() -> &'static std::sync::Mutex<HashMap<(String, String), std::time::Instant>> {
+    static COOLDOWNS: std::sync::OnceLock<
+        std::sync::Mutex<HashMap<(String, String), std::time::Instant>>,
+    > = std::sync::OnceLock::new();
+    COOLDOWNS.get_or_init(Default::default)
+}
+
+fn url_host(url: &str) -> String {
+    reqwest::Url::parse(&url.replace("{url}", "x"))
+        .ok()
+        .and_then(|u| u.host_str().map(str::to_ascii_lowercase))
+        .unwrap_or_default()
+}
+
+/// 記錄一次鏡像下載結果：失敗時冷卻該節點 10 分鐘，成功時解除。
+pub fn record_mirror_result(url: &str, capability: &str, success: bool) {
+    let key = (url_host(url), capability.to_string());
+    if key.0.is_empty() {
+        return;
+    }
+    if let Ok(mut map) = mirror_cooldowns().lock() {
+        if success {
+            map.remove(&key);
+        } else {
+            map.insert(key, std::time::Instant::now() + MIRROR_COOLDOWN);
+        }
+    }
+}
+
+fn mirror_cooling(template: &str, capability: &str) -> bool {
+    let key = (url_host(template), capability.to_string());
+    mirror_cooldowns()
+        .lock()
+        .ok()
+        .and_then(|map| map.get(&key).copied())
+        .is_some_and(|until| until > std::time::Instant::now())
+}
+
 /// 原版 `_render_mirror_url`。
 pub fn render_mirror_url(template: &str, target: &str, url_mode: &str) -> String {
     let value = match url_mode {
@@ -409,6 +452,7 @@ fn mirror_candidates(
                 .then_with(|| a.label.cmp(&b.label))
         }
     });
+    selected.retain(|(_, node, _)| !mirror_cooling(&node.url_template, capability));
     let mut candidates: Vec<String> = Vec::new();
     for (_, node, _) in selected {
         let rendered = render_mirror_url(&node.url_template, url, &node.url_mode);
@@ -466,11 +510,27 @@ pub async fn download_with_fallbacks(
     candidates: &[String],
     dest: &Path,
 ) -> Result<(String, u64), ServiceError> {
+    // 最後一個候選是原網址；以它判斷資源類型，鏡像失敗時對該節點冷卻（原版 `record_mirror_result`）。
+    let capability = candidates
+        .last()
+        .and_then(|u| github_url_capability(u))
+        .unwrap_or("raw");
     let mut last_err = None;
-    for url in candidates {
+    for (idx, url) in candidates.iter().enumerate() {
+        let is_mirror = idx + 1 < candidates.len();
         match download_file_atomic(client, url, dest).await {
-            Ok(n) => return Ok((url.clone(), n)),
-            Err(e) => last_err = Some(e),
+            Ok(n) => {
+                if is_mirror {
+                    record_mirror_result(url, capability, true);
+                }
+                return Ok((url.clone(), n));
+            }
+            Err(e) => {
+                if is_mirror {
+                    record_mirror_result(url, capability, false);
+                }
+                last_err = Some(e);
+            }
         }
     }
     Err(last_err.unwrap_or_else(|| {
@@ -590,6 +650,12 @@ mod tests {
         let got = github_download_candidates(blob, "auto", &[], &dynamic);
         assert_eq!(got[0], format!("https://fast.example.com/{raw}"));
         assert_eq!(got.len(), 3);
+        // 下載失敗後冷卻該節點，成功後解除。
+        record_mirror_result(&got[0], "raw", false);
+        let cooled = github_download_candidates(blob, "auto", &[], &dynamic);
+        assert!(!cooled.iter().any(|u| u.contains("fast.example.com")));
+        record_mirror_result(&got[0], "raw", true);
+        assert_eq!(github_download_candidates(blob, "auto", &[], &dynamic), got);
         // 網頁類型不走鏡像。
         let web = "https://github.com/a/b";
         assert_eq!(github_download_candidates(web, "auto", &[], &[]), vec![web]);

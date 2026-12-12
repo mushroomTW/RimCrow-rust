@@ -92,19 +92,46 @@ fn update_button_id(kind: ExternalDataKind) -> &'static str {
     }
 }
 
-/// 鏡像選項依序循環：直連 → 自動 → 各自訂節點。
-fn next_mirror_selection(current: &str, custom_ids: &[String]) -> String {
+/// 動態節點可被單獨選用的上限（依目錄排序取前幾個健康節點）。
+const SELECTABLE_DYNAMIC: usize = 10;
+
+/// 鏡像選項依序循環：直連 → 自動 → 各自訂節點 → 健康的動態節點（啟用動態鏡像時）。
+fn mirror_options(app_state: &crate::state::RimCrowState) -> Vec<String> {
+    let ext = &app_state.settings.external_data;
     let mut options = vec!["direct".to_string(), "auto".to_string()];
-    options.extend(custom_ids.iter().cloned());
+    options.extend(ext.github_mirrors.iter().map(|m| m.id.clone()));
+    if ext.github_dynamic_mirrors_enabled {
+        options.extend(
+            app_state
+                .mirror_catalog
+                .mirrors
+                .iter()
+                .filter(|n| n.health_status == "success")
+                .take(SELECTABLE_DYNAMIC)
+                .map(|n| format!("dynamic:{}", n.id)),
+        );
+    }
+    options
+}
+
+fn next_mirror_selection(current: &str, options: &[String]) -> String {
     let pos = options.iter().position(|o| o == current).unwrap_or(0);
     options[(pos + 1) % options.len()].clone()
 }
 
-fn mirror_label(selection: &str) -> String {
+fn mirror_label(selection: &str, app_state: &crate::state::RimCrowState) -> String {
     match selection {
         "direct" | "" => "直連".into(),
         "auto" => "自動".into(),
-        other => other.into(),
+        other => match other.strip_prefix("dynamic:") {
+            Some(id) => app_state
+                .mirror_catalog
+                .mirrors
+                .iter()
+                .find(|n| n.id == id)
+                .map_or_else(|| other.to_string(), |n| format!("動態 {}", n.label)),
+            None => other.into(),
+        },
     }
 }
 
@@ -341,12 +368,14 @@ pub fn render_rules_backups_view(
             .child(
                 Button::new("toggle-github-mirror")
                     .small()
-                    .label(format!("GitHub 鏡像: {}", mirror_label(&mirror_selection)))
+                    .label(format!(
+                        "GitHub 鏡像: {}",
+                        mirror_label(&mirror_selection, &app.state)
+                    ))
                     .on_click(cx.listener(|this, _, _, cx| {
-                        let ext = &this.state.settings.external_data;
-                        let ids: Vec<String> =
-                            ext.github_mirrors.iter().map(|m| m.id.clone()).collect();
-                        let next = next_mirror_selection(&ext.github_mirror_id, &ids);
+                        let options = mirror_options(&this.state);
+                        let current = this.state.settings.external_data.github_mirror_id.clone();
+                        let next = next_mirror_selection(&current, &options);
                         this.state.settings.external_data.github_mirror_id = next;
                         this.state.save_settings();
                         cx.notify();

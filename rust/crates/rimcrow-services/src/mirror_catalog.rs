@@ -1,7 +1,7 @@
 //! GitHub 動態鏡像節點目錄與健康探測（對齊原版 `mgr_github.py` 的
 //! `refresh_github_mirror_catalog` / `probe_github_mirror` / `_probe_mirror_url`）。
 //!
-//! 與原版的簡化：不保存每個來源 7 天的快照；兩個來源都抓取失敗時保留上次的節點清單。
+//! 每個來源保存最近一次成功抓取的快照，7 天內的快照都會參與合併（同原版 `source_snapshots`）。
 
 use crate::network::{github_url_capability, render_mirror_url};
 use futures_util::StreamExt;
@@ -106,7 +106,19 @@ pub struct MirrorCatalog {
     pub mirrors: Vec<MirrorNode>,
     pub updated_at: f64,
     pub source_errors: Vec<(String, String)>,
+    /// 各來源最近一次成功抓取的節點與時間。
+    pub source_snapshots: BTreeMap<String, SourceSnapshot>,
 }
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SourceSnapshot {
+    pub nodes: Vec<MirrorNode>,
+    pub updated_at: f64,
+}
+
+/// 來源快照的有效期限（原版 7 天）。
+const SNAPSHOT_SECONDS: f64 = 7.0 * 86400.0;
 
 fn now() -> f64 {
     SystemTime::now()
@@ -519,7 +531,7 @@ pub async fn refresh_catalog(
     previous: &MirrorCatalog,
     probe_limit: usize,
 ) -> MirrorCatalog {
-    let mut groups = Vec::new();
+    let mut snapshots = previous.source_snapshots.clone();
     let mut errors = Vec::new();
     for (id, urls) in CATALOG_SOURCES {
         let parsed = fetch_source(client, urls).await.and_then(|text| {
@@ -532,16 +544,26 @@ pub async fn refresh_catalog(
             }
         });
         match parsed {
-            Ok(nodes) => groups.push(nodes),
+            Ok(nodes) => {
+                snapshots.insert(
+                    id.to_string(),
+                    SourceSnapshot {
+                        nodes,
+                        updated_at: now(),
+                    },
+                );
+            }
             Err(e) => errors.push((id.to_string(), e)),
         }
     }
-    let fetched = !groups.is_empty();
-    let mut mirrors = if fetched {
-        merge_mirror_nodes(&groups, &previous.mirrors)
-    } else {
-        previous.mirrors.clone()
-    };
+    let fetched = errors.len() < CATALOG_SOURCES.len();
+    let t0 = now();
+    let groups: Vec<Vec<MirrorNode>> = snapshots
+        .values()
+        .filter(|s| t0 - s.updated_at < SNAPSHOT_SECONDS)
+        .map(|s| s.nodes.clone())
+        .collect();
+    let mut mirrors = merge_mirror_nodes(&groups, &previous.mirrors);
     let limit = probe_limit.clamp(1, 48);
     let t = now();
     let mut jobs = Vec::new();
@@ -599,6 +621,7 @@ pub async fn refresh_catalog(
         updated_at: if fetched { now() } else { previous.updated_at },
         mirrors,
         source_errors: errors,
+        source_snapshots: snapshots,
     }
 }
 
