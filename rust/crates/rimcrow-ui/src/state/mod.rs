@@ -134,6 +134,8 @@ pub struct RimCrowState {
     pub remote_sources: Vec<rimcrow_core::RemoteSource>,
     /// GitHub 動態鏡像目錄（快取於 `cache/github_mirror_catalog.json`）。
     pub mirror_catalog: rimcrow_services::mirror_catalog::MirrorCatalog,
+    /// Multiplayer 相容表索引；功能關閉或未安裝 Multiplayer 時為 None。
+    pub mp_index: Option<rimcrow_services::multiplayer_compat::MpCompatIndex>,
     /// 模組使用者資料（別名、備註等），鍵為正規化 packageId。
     pub user_meta: HashMap<String, rimcrow_core::ModUserMeta>,
     /// 最近一次 AI 翻譯的模組簡介（packageId, 譯文）。
@@ -207,6 +209,7 @@ impl RimCrowState {
             parsed_collection: None,
             remote_sources: Vec::new(),
             mirror_catalog: Default::default(),
+            mp_index: None,
             user_meta: HashMap::new(),
             translated_description: None,
             legacy_import_summary: String::new(),
@@ -325,6 +328,7 @@ mod tests {
             parsed_collection: None,
             remote_sources: Vec::new(),
             mirror_catalog: Default::default(),
+            mp_index: None,
             user_meta: HashMap::new(),
             translated_description: None,
             legacy_import_summary: String::new(),

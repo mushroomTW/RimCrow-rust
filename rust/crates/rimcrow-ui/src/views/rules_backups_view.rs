@@ -74,6 +74,7 @@ fn start_external_update(
             Err(e) => format!("背景任務失敗: {e}"),
         };
         let _ = weak_this.update(cx, |app, cx| {
+            app.state.reload_mp_index();
             app.state.status_message = msg;
             cx.notify();
         });
@@ -87,6 +88,7 @@ fn update_button_id(kind: ExternalDataKind) -> &'static str {
         ExternalDataKind::WorkshopDb => "update-workshop-db",
         ExternalDataKind::InsteadDb => "update-instead-db",
         ExternalDataKind::MultiplayerCompatibility => "update-mp-compat",
+        ExternalDataKind::MpCompatPackageIds => "update-mp-compat-ids",
     }
 }
 
@@ -202,6 +204,11 @@ pub fn render_rules_backups_view(
         .settings
         .external_data
         .github_dynamic_mirrors_enabled;
+    let mp_check = app
+        .state
+        .settings
+        .external_data
+        .enable_multiplayer_compatibility_check;
     let catalog = &app.state.mirror_catalog;
     let catalog_summary = if catalog.mirrors.is_empty() {
         "尚無動態鏡像目錄".to_string()
@@ -363,6 +370,22 @@ pub fn render_rules_backups_view(
                             let ext = &mut this.state.settings.external_data;
                             ext.github_dynamic_mirrors_enabled = !ext.github_dynamic_mirrors_enabled;
                             this.state.save_settings();
+                            cx.notify();
+                        })),
+                )
+                .child(
+                    Button::new("toggle-mp-compat")
+                        .small()
+                        .label(format!(
+                            "聯機相容性檢查: {}",
+                            if mp_check { "開" } else { "關" }
+                        ))
+                        .on_click(cx.listener(|this, _, _, cx| {
+                            let ext = &mut this.state.settings.external_data;
+                            ext.enable_multiplayer_compatibility_check =
+                                !ext.enable_multiplayer_compatibility_check;
+                            this.state.save_settings();
+                            this.state.reload_mp_index();
                             cx.notify();
                         })),
                 )

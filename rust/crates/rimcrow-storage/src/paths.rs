@@ -71,6 +71,11 @@ impl AppPaths {
         self.data_dir.join("multiplayerCompatibility.json")
     }
 
+    /// MP Compat 適配包名快取，對齊原版 `DATA_DIR / "mpCompatPackageIds.json"`。
+    pub fn mp_compat_package_ids_path(&self) -> PathBuf {
+        self.data_dir.join("mpCompatPackageIds.json")
+    }
+
     pub fn workshop_cache_db_path(&self) -> PathBuf {
         self.cache_dir.join("workshop_cache.db")
     }

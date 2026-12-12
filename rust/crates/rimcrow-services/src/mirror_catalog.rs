@@ -763,7 +763,10 @@ mod live_tests {
             "nodes={} errors={:?} healthy={}",
             cat.mirrors.len(),
             cat.source_errors,
-            cat.mirrors.iter().filter(|n| n.health_status == "success").count()
+            cat.mirrors
+                .iter()
+                .filter(|n| n.health_status == "success")
+                .count()
         );
         for n in cat.mirrors.iter().take(2) {
             println!("{} {} caps={:?}", n.label, n.url_template, n.capabilities);

@@ -7,6 +7,7 @@ pub mod git_install;
 pub mod maintenance;
 pub mod mirror_catalog;
 pub mod mod_links;
+pub mod multiplayer_compat;
 pub mod network;
 pub mod platform_ops;
 pub mod steam;

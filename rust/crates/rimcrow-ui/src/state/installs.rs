@@ -46,6 +46,23 @@ impl RimCrowState {
             .map(|p| p.cache_dir.join("github_mirror_catalog.json"))
     }
 
+    /// 對齊原版 `enrich_mods`：啟用檢查且已安裝 Multiplayer 時才載入相容表。
+    pub fn reload_mp_index(&mut self) {
+        use rimcrow_services::multiplayer_compat::{MULTIPLAYER_PACKAGE_ID, load_index};
+        let enabled = self
+            .settings
+            .external_data
+            .enable_multiplayer_compatibility_check
+            && self.assets_by_id.contains_key(MULTIPLAYER_PACKAGE_ID);
+        self.mp_index = match (&self.paths, enabled) {
+            (Some(p), true) => Some(load_index(
+                &p.multiplayer_compatibility_path(),
+                &p.mp_compat_package_ids_path(),
+            )),
+            _ => None,
+        };
+    }
+
     pub fn reload_mirror_catalog(&mut self) {
         if let Some(path) = self.mirror_catalog_path() {
             self.mirror_catalog = rimcrow_services::mirror_catalog::load_catalog(&path);

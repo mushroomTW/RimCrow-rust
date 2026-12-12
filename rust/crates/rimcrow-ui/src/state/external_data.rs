@@ -17,14 +17,16 @@ pub enum ExternalDataKind {
     WorkshopDb,
     InsteadDb,
     MultiplayerCompatibility,
+    MpCompatPackageIds,
 }
 
 impl ExternalDataKind {
-    pub const ALL: [Self; 4] = [
+    pub const ALL: [Self; 5] = [
         Self::CommunityRules,
         Self::WorkshopDb,
         Self::InsteadDb,
         Self::MultiplayerCompatibility,
+        Self::MpCompatPackageIds,
     ];
 
     pub fn label(self) -> &'static str {
@@ -33,6 +35,7 @@ impl ExternalDataKind {
             Self::WorkshopDb => "社群工坊資料庫",
             Self::InsteadDb => "替代 Mod 資料庫",
             Self::MultiplayerCompatibility => "Multiplayer 相容表",
+            Self::MpCompatPackageIds => "MP Compat 適配快取",
         }
     }
 
@@ -43,6 +46,7 @@ impl ExternalDataKind {
             Self::WorkshopDb => s.community_workshop_db_url.clone(),
             Self::InsteadDb => s.community_instead_db_url.clone(),
             Self::MultiplayerCompatibility => s.multiplayer_compatibility_url.clone(),
+            Self::MpCompatPackageIds => s.mp_compat_package_ids_url.clone(),
         }
     }
 
@@ -61,6 +65,9 @@ impl ExternalDataKind {
             Self::MultiplayerCompatibility => {
                 s.multiplayer_compatibility_url = pick(defaults.multiplayer_compatibility_url)
             }
+            Self::MpCompatPackageIds => {
+                s.mp_compat_package_ids_url = pick(defaults.mp_compat_package_ids_url)
+            }
         }
     }
 
@@ -70,6 +77,7 @@ impl ExternalDataKind {
             Self::WorkshopDb => paths.community_workshop_db_path(),
             Self::InsteadDb => paths.community_instead_db_path(),
             Self::MultiplayerCompatibility => paths.multiplayer_compatibility_path(),
+            Self::MpCompatPackageIds => paths.mp_compat_package_ids_path(),
         }
     }
 
@@ -153,6 +161,14 @@ fn validate(kind: ExternalDataKind, staged: &Path) -> Result<String, String> {
                 _ => 0,
             };
             Ok(format!("{count} 筆"))
+        }
+        ExternalDataKind::MpCompatPackageIds => {
+            // 暫存檔是原始碼 ZIP；擷取包名後以快取 JSON 覆寫暫存檔再提交。
+            let payload = rimcrow_services::multiplayer_compat::build_mp_compat_cache(staged, "")?;
+            let count = payload["package_ids"].as_array().map_or(0, Vec::len);
+            let text = serde_json::to_string_pretty(&payload).map_err(|e| e.to_string())? + "\n";
+            std::fs::write(staged, text).map_err(|e| e.to_string())?;
+            Ok(format!("{count} 個可修正模組"))
         }
     }
 }

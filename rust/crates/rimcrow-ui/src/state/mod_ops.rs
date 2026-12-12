@@ -93,6 +93,8 @@ impl RimCrowState {
                 .insert(normalize_package_id(&asset.package_id), asset);
         }
 
+        self.reload_mp_index();
+
         let mods_cfg = PathBuf::from(&profile.user_data_path)
             .join("Config")
             .join("ModsConfig.xml");

@@ -28,6 +28,10 @@ pub struct ExternalDataSettings {
     pub community_workshop_db_url: String,
     pub community_instead_db_url: String,
     pub multiplayer_compatibility_url: String,
+    /// MP Compat 原始碼 ZIP（用來擷取可修正的模組包名）。
+    pub mp_compat_package_ids_url: String,
+    /// 是否顯示 Multiplayer 聯機相容性（原版 `enable_multiplayer_compatibility_check`）。
+    pub enable_multiplayer_compatibility_check: bool,
     /// `direct`、`auto` 或鏡像節點 ID。
     pub github_mirror_id: String,
     /// 使用者自訂 GitHub 鏡像節點。
@@ -49,6 +53,10 @@ impl Default for ExternalDataSettings {
             multiplayer_compatibility_url:
                 "https://bot.rimworldmultiplayer.com/mod-compatibility?version=1.1&format=metadata"
                     .into(),
+            mp_compat_package_ids_url:
+                "https://github.com/rwmt/Multiplayer-Compatibility/archive/refs/heads/master.zip"
+                    .into(),
+            enable_multiplayer_compatibility_check: false,
             github_mirror_id: "direct".into(),
             github_mirrors: Vec::new(),
             github_dynamic_mirrors_enabled: false,

@@ -182,6 +182,46 @@ fn render_details_column(
             .filter(|(id, _)| *id == norm_pid)
             .map(|(_, t)| t.clone());
         let translate_pid = norm_pid.clone();
+        let mp_line = app.state.mp_index.as_ref().map(|idx| {
+            use rimcrow_services::multiplayer_compat::{
+                mod_status, status_description, status_label,
+            };
+            let active: std::collections::HashSet<String> = app
+                .state
+                .active_ids
+                .iter()
+                .map(|id| normalize_package_id(id))
+                .collect();
+            let st = mod_status(
+                idx,
+                &asset.package_id,
+                asset.workshop_id.as_deref(),
+                &asset.name,
+                &asset.file_stats,
+                &active,
+            );
+            let source = match st.status_source {
+                "official" => "官方相容表",
+                "xml_only" => "純 XML 模組",
+                _ => "無資料",
+            };
+            let mut text = format!(
+                "聯機相容：{}（{source}）{}",
+                status_label(st.effective_status),
+                status_description(st.effective_status)
+            );
+            if !st.notes.is_empty() {
+                text.push_str(&format!("\n備註：{}", st.notes));
+            }
+            if st.has_patch {
+                text.push_str(if st.patch_effective {
+                    "\nMP Compat 可修正（已生效）"
+                } else {
+                    "\nMP Compat 可修正（需啟用 Multiplayer Compatibility）"
+                });
+            }
+            text
+        });
 
         let preview_file = asset
             .preview_path
@@ -399,6 +439,7 @@ fn render_details_column(
                 .children(
                     notes_line.map(|text| div().text_xs().text_color(p.text_soft).child(text)),
                 )
+                .children(mp_line.map(|text| div().text_xs().text_color(p.text_soft).child(text)))
                 .child(
                     div()
                         .p_2()
