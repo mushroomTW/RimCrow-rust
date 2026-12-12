@@ -16,6 +16,7 @@ rimcrow-legacy-import = { path = "../rimcrow-legacy-import" }
 rimcrow-platform = { path = "../rimcrow-platform" }
 rimcrow-services = { path = "../rimcrow-services" }
 rimcrow-storage = { path = "../rimcrow-storage" }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
 serde_json = "1"
 tokio = { version = "1", features = ["rt-multi-thread"] }
 

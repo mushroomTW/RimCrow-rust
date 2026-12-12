@@ -5,6 +5,7 @@ pub mod logs_ai_view;
 pub mod rules_backups_view;
 pub mod settings_view;
 pub mod tasks;
+pub mod thumbs;
 pub mod tools_view;
 pub mod translation_view;
 pub mod workshop_view;
@@ -128,6 +129,8 @@ pub struct RimCrowApp {
     pub active_modal: ActiveModal,
     pub list_inputs: ListFilterInputs,
     pub modal_inputs: ModalInputs,
+    /// 清單縮圖快取：來源圖路徑 → 縮圖（None 表示產生中或失敗）。
+    pub thumbs: std::collections::HashMap<String, Option<std::path::PathBuf>>,
 }
 
 impl RimCrowApp {
@@ -243,6 +246,7 @@ impl RimCrowApp {
             active_modal: ActiveModal::None,
             list_inputs,
             modal_inputs,
+            thumbs: Default::default(),
         }
     }
 

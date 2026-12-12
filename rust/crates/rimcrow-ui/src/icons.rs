@@ -3,12 +3,6 @@
 use gpui::{Hsla, Pixels, Styled as _};
 use gpui_component::Icon;
 
-const SVG_LOGO_CUBE: &[u8] = br##"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
-  <polygon points="12,2 21,6.8 12,11.6 3,6.8" fill="#67e8f9" fill-opacity="0.35" stroke="#38bdf8" stroke-width="1.4" stroke-linejoin="round"/>
-  <polygon points="3,6.8 12,11.6 12,21.5 3,16.7" fill="#3b82f6" fill-opacity="0.5" stroke="#38bdf8" stroke-width="1.4" stroke-linejoin="round"/>
-  <polygon points="21,6.8 12,11.6 12,21.5 21,16.7" fill="#2563eb" fill-opacity="0.7" stroke="#60a5fa" stroke-width="1.4" stroke-linejoin="round"/>
-</svg>"##;
-
 const SVG_HEX_EMBLEM: &[u8] = br#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
   <polygon points="60,8 106,34 106,86 60,112 14,86 14,34" stroke-width="3"/>
   <polygon points="60,16 99,38 99,82 60,104 21,82 21,38" stroke-width="1.5" stroke-opacity="0.6"/>
@@ -38,7 +32,6 @@ const SVG_ALERT: &[u8] = br#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 
 
 #[derive(Clone, Copy)]
 pub enum RimIcon {
-    LogoCube,
     HexEmblem,
     Layers,
     Images,
@@ -65,7 +58,6 @@ pub enum RimIcon {
 impl RimIcon {
     pub fn svg_bytes(self) -> &'static [u8] {
         match self {
-            Self::LogoCube => SVG_LOGO_CUBE,
             Self::HexEmblem => SVG_HEX_EMBLEM,
             Self::Layers => SVG_LAYERS,
             Self::Images => SVG_IMAGES,

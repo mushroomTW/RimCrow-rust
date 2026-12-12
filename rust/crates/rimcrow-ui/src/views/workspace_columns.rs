@@ -7,8 +7,9 @@ use crate::views::ai_jobs::start_translate_description;
 use crate::views::{ColumnInputs, RimCrowApp, SidebarTab};
 use gpui::prelude::FluentBuilder as _;
 use gpui::{
-    AnyElement, Context, Hsla, InteractiveElement as _, IntoElement, ObjectFit, ParentElement as _,
-    StatefulInteractiveElement as _, Styled as _, StyledImage as _, div, img, px, rgba,
+    AnyElement, ClickEvent, Context, Hsla, InteractiveElement as _, IntoElement, ObjectFit,
+    ParentElement as _, StatefulInteractiveElement as _, Styled as _, StyledImage as _, div, img,
+    linear_color_stop, linear_gradient, px, rgba, uniform_list,
 };
 use gpui_component::Sizable as _;
 use gpui_component::StyledExt as _;
@@ -16,7 +17,10 @@ use gpui_component::button::{Button, ButtonVariants as _};
 use gpui_component::input::Input;
 use rimcrow_core::package_tokens::normalize_package_id;
 use rimcrow_engine::scanner::IssueSeverity;
+use std::collections::HashMap;
+use std::ops::Range;
 use std::path::PathBuf;
+use std::rc::Rc;
 
 /// 主清單欄類型（停用或啟用）。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -619,6 +623,7 @@ fn render_details_column(
                             .child("SELECT A MOD"),
                     ),
             )
+            // 燈光效果（對齊原版 LampEffect）：亮線下方由青色漸層向下淡出
             .child(
                 div()
                     .w_full()
@@ -626,8 +631,13 @@ fn render_details_column(
                     .flex_col()
                     .items_center()
                     .child(div().w_4_5().h(px(2.)).rounded_full().bg(p.accent_primary))
-                    .child(div().w_3_5().h(px(14.)).bg(rgba(0x06b6d41c)).rounded_b_xl()),
+                    .child(div().w_full().h(px(150.)).bg(linear_gradient(
+                        180.,
+                        linear_color_stop(rgba(0x06b6d455), 0.),
+                        linear_color_stop(rgba(0x06b6d400), 1.),
+                    ))),
             )
+            .child(render_icon_cloud(app))
             .child(
                 div()
                     .flex_1()
@@ -833,8 +843,15 @@ fn render_mod_list_column(
         .collect();
     sort_display_list(app, &mut filtered, sort_mode, sort_asc);
 
-    let selected = app.state.selected_mod_id.clone();
-    let simple = app.state.simple_view;
+    let mut issue_flags: HashMap<String, bool> = HashMap::new();
+    if is_active {
+        for i in &app.state.issues {
+            let e = issue_flags
+                .entry(normalize_package_id(&i.package_id))
+                .or_insert(false);
+            *e |= matches!(i.severity, IssueSeverity::Error);
+        }
+    }
 
     let mut header_right = div().flex().items_center().gap_1();
     if is_active && !app.state.issues.is_empty() {
@@ -964,229 +981,351 @@ fn render_mod_list_column(
                 .child(header_right),
         )
         .child(toolbar)
+        .child(div().flex_1().min_h_0().flex().flex_col().child({
+            let rows = Rc::new(filtered);
+            let issue_flags = Rc::new(issue_flags);
+            let pal = *p;
+            let style = RowStyle {
+                is_active,
+                accent,
+                accent_soft,
+                accent_header,
+                row_prefix,
+                card_prefix,
+            };
+            uniform_list(
+                scroll_id,
+                rows.len(),
+                cx.processor(move |this, range: Range<usize>, _window, cx| {
+                    let sources: Vec<String> = rows[range.clone()]
+                        .iter()
+                        .filter_map(|(_, pid)| thumb_source(this, &normalize_package_id(pid)))
+                        .collect();
+                    this.request_thumbs(sources, cx);
+                    range
+                        .map(|i| {
+                            let (idx, pid) = &rows[i];
+                            div()
+                                .pb(px(3.))
+                                .child(render_mod_row(
+                                    this,
+                                    &pal,
+                                    style,
+                                    *idx,
+                                    pid,
+                                    &issue_flags,
+                                    cx,
+                                ))
+                                .into_any_element()
+                        })
+                        .collect::<Vec<_>>()
+                }),
+            )
+            .flex_1()
+            .px(px(6.))
+            .pt(px(6.))
+        }))
+}
+
+/// 模組列配色與元素 ID 前綴（停用／啟用欄不同）。
+#[derive(Clone, Copy)]
+struct RowStyle {
+    is_active: bool,
+    accent: Hsla,
+    accent_soft: Hsla,
+    accent_header: Hsla,
+    row_prefix: &'static str,
+    card_prefix: &'static str,
+}
+
+/// 單一模組列（只在可見範圍內建立，見 `uniform_list`）。
+fn render_mod_row(
+    app: &RimCrowApp,
+    p: &RimPalette,
+    style: RowStyle,
+    idx: usize,
+    pid: &str,
+    issue_flags: &HashMap<String, bool>,
+    cx: &mut Context<RimCrowApp>,
+) -> AnyElement {
+    let RowStyle {
+        is_active,
+        accent,
+        accent_soft,
+        accent_header,
+        row_prefix,
+        card_prefix,
+    } = style;
+    let pid = pid.to_string();
+    let selected = app.state.selected_mod_id.clone();
+    let simple = app.state.simple_view;
+    let norm = normalize_package_id(&pid);
+    let asset = app.state.assets_by_id.get(&norm);
+    let name = app.state.display_name(&norm).unwrap_or_else(|| pid.clone());
+    let ver_tag = asset
+        .and_then(|a| a.supported_versions.last())
+        .cloned()
+        .unwrap_or_default();
+    let thumb = thumb_source(app, &norm).and_then(|s| app.thumb_for(&s));
+    let flag = if is_active {
+        issue_flags.get(&norm).copied()
+    } else {
+        None
+    };
+    let has_err = flag == Some(true);
+    let has_warn = flag == Some(false);
+    let is_sel = selected.as_deref() == Some(norm.as_str());
+    let pid_click = norm.clone();
+    let row_hover = p.bg_row_hover;
+
+    let actions: Vec<AnyElement> = if is_active {
+        let pid_up = norm.clone();
+        let pid_down = norm.clone();
+        let pid_off = norm;
+        vec![
+            div()
+                .id(("act-up", idx))
+                .cursor_pointer()
+                .px_1()
+                .rounded_sm()
+                .bg(p.bg_elevated)
+                .text_xs()
+                .text_color(p.text_dim)
+                .child("↑")
+                .on_click(cx.listener(move |this, _, _, cx| {
+                    this.state.move_active_mod(&pid_up, -1);
+                    cx.notify();
+                }))
+                .into_any_element(),
+            div()
+                .id(("act-dn", idx))
+                .cursor_pointer()
+                .px_1()
+                .rounded_sm()
+                .bg(p.bg_elevated)
+                .text_xs()
+                .text_color(p.text_dim)
+                .child("↓")
+                .on_click(cx.listener(move |this, _, _, cx| {
+                    this.state.move_active_mod(&pid_down, 1);
+                    cx.notify();
+                }))
+                .into_any_element(),
+            div()
+                .id(("act-off", idx))
+                .cursor_pointer()
+                .px_1()
+                .rounded_sm()
+                .bg(p.accent_danger_soft)
+                .text_xs()
+                .text_color(p.accent_danger)
+                .child("✕")
+                .on_click(cx.listener(move |this, _, _, cx| {
+                    this.state.toggle_mod(&pid_off, false);
+                    cx.notify();
+                }))
+                .into_any_element(),
+        ]
+    } else {
+        let pid_on = norm;
+        vec![
+            div()
+                .id(("btn-activate", idx))
+                .cursor_pointer()
+                .px(px(6.))
+                .py_0p5()
+                .rounded_sm()
+                .bg(p.accent_primary_soft)
+                .text_xs()
+                .font_bold()
+                .text_color(p.accent_primary)
+                .child("+")
+                .on_click(cx.listener(move |this, _, _, cx| {
+                    this.state.toggle_mod(&pid_on, true);
+                    cx.notify();
+                }))
+                .into_any_element(),
+        ]
+    };
+
+    div()
+        .id((row_prefix, idx))
+        .flex()
+        .items_center()
+        .gap_1()
+        // 左側 24×24 序號方格（對齊 ModItem.vue）
         .child(
             div()
-                .id(scroll_id)
-                .flex_1()
-                .overflow_y_scroll()
-                .p(px(6.))
+                .size(px(24.))
+                .flex_shrink_0()
+                .rounded_md()
+                .bg(if is_sel { accent_soft } else { accent_header })
                 .flex()
-                .flex_col()
-                .gap(px(3.))
-                .children(filtered.into_iter().map(|(idx, pid)| {
-                    let norm = normalize_package_id(&pid);
-                    let asset = app.state.assets_by_id.get(&norm);
-                    let name = app.state.display_name(&norm).unwrap_or_else(|| pid.clone());
-                    let ver_tag = asset
-                        .and_then(|a| a.supported_versions.last())
-                        .cloned()
-                        .unwrap_or_default();
-                    let thumb = asset
-                        .and_then(|a| a.preview_path.as_deref().or(a.icon_path.as_deref()))
-                        .map(PathBuf::from)
-                        .filter(|path| path.is_file());
-                    let has_err = is_active
-                        && app.state.issues.iter().any(|i| {
-                            normalize_package_id(&i.package_id) == norm
-                                && matches!(i.severity, IssueSeverity::Error)
-                        });
-                    let has_warn = is_active
-                        && !has_err
-                        && app
-                            .state
-                            .issues
-                            .iter()
-                            .any(|i| normalize_package_id(&i.package_id) == norm);
-                    let is_sel = selected.as_deref() == Some(norm.as_str());
-                    let pid_click = norm.clone();
-                    let row_hover = p.bg_row_hover;
-
-                    let actions: Vec<AnyElement> = if is_active {
-                        let pid_up = norm.clone();
-                        let pid_down = norm.clone();
-                        let pid_off = norm;
-                        vec![
-                            div()
-                                .id(("act-up", idx))
-                                .cursor_pointer()
-                                .px_1()
-                                .rounded_sm()
-                                .bg(p.bg_elevated)
-                                .text_xs()
-                                .text_color(p.text_dim)
-                                .child("↑")
-                                .on_click(cx.listener(move |this, _, _, cx| {
-                                    this.state.move_active_mod(&pid_up, -1);
-                                    cx.notify();
-                                }))
-                                .into_any_element(),
-                            div()
-                                .id(("act-dn", idx))
-                                .cursor_pointer()
-                                .px_1()
-                                .rounded_sm()
-                                .bg(p.bg_elevated)
-                                .text_xs()
-                                .text_color(p.text_dim)
-                                .child("↓")
-                                .on_click(cx.listener(move |this, _, _, cx| {
-                                    this.state.move_active_mod(&pid_down, 1);
-                                    cx.notify();
-                                }))
-                                .into_any_element(),
-                            div()
-                                .id(("act-off", idx))
-                                .cursor_pointer()
-                                .px_1()
-                                .rounded_sm()
-                                .bg(p.accent_danger_soft)
-                                .text_xs()
-                                .text_color(p.accent_danger)
-                                .child("✕")
-                                .on_click(cx.listener(move |this, _, _, cx| {
-                                    this.state.toggle_mod(&pid_off, false);
-                                    cx.notify();
-                                }))
-                                .into_any_element(),
-                        ]
+                .items_center()
+                .justify_center()
+                .text_xs()
+                .font_bold()
+                .text_color(if is_sel { p.text_main } else { accent })
+                .child(format!("{}", idx + 1)),
+        )
+        // 右側卡片
+        .child(
+            div()
+                .flex_1()
+                .min_w_0()
+                .cursor_pointer()
+                .flex()
+                .items_center()
+                .justify_between()
+                .gap(px(6.))
+                .px(px(6.))
+                .py(px(if simple { 3. } else { 5. }))
+                .rounded_lg()
+                .bg(if is_sel { p.bg_elevated } else { p.bg_row })
+                .border_1()
+                .border_color(if is_sel {
+                    accent
+                } else if has_err {
+                    p.accent_danger
+                } else if has_warn {
+                    p.accent_warn
+                } else {
+                    p.border_muted
+                })
+                .hover(move |s| s.bg(row_hover))
+                .id((card_prefix, idx))
+                // 單擊選取，雙擊啟用／停用（同原版 ModItem）
+                .on_click(cx.listener(move |this, ev: &ClickEvent, _, cx| {
+                    if ev.click_count() >= 2 {
+                        this.state.toggle_mod(&pid_click, !is_active);
                     } else {
-                        let pid_on = norm;
-                        vec![
-                            div()
-                                .id(("btn-activate", idx))
-                                .cursor_pointer()
-                                .px(px(6.))
-                                .py_0p5()
-                                .rounded_sm()
-                                .bg(p.accent_primary_soft)
-                                .text_xs()
-                                .font_bold()
-                                .text_color(p.accent_primary)
-                                .child("+")
-                                .on_click(cx.listener(move |this, _, _, cx| {
-                                    this.state.toggle_mod(&pid_on, true);
-                                    cx.notify();
-                                }))
-                                .into_any_element(),
-                        ]
-                    };
-
+                        this.state.selected_mod_id = Some(pid_click.clone());
+                    }
+                    cx.notify();
+                }))
+                .child(
                     div()
-                        .id((row_prefix, idx))
+                        .flex()
+                        .items_center()
+                        .gap(px(6.))
+                        .flex_1()
+                        .min_w_0()
+                        .child(if let Some(tpath) = thumb {
+                            img(tpath)
+                                .size(px(22.))
+                                .rounded_sm()
+                                .object_fit(ObjectFit::Cover)
+                                .into_any_element()
+                        } else {
+                            div()
+                                .size(px(22.))
+                                .flex_shrink_0()
+                                .rounded_sm()
+                                .border_1()
+                                .border_color(p.border_muted)
+                                .bg(p.bg_inset)
+                                .into_any_element()
+                        })
+                        .child(
+                            div()
+                                .text_xs()
+                                .font_medium()
+                                .text_color(if has_err {
+                                    p.accent_danger
+                                } else {
+                                    p.text_soft
+                                })
+                                .truncate()
+                                .child(name),
+                        ),
+                )
+                .child(
+                    div()
                         .flex()
                         .items_center()
                         .gap_1()
-                        // 左側 24×24 序號方格（對齊 ModItem.vue）
-                        .child(
-                            div()
-                                .size(px(24.))
-                                .flex_shrink_0()
-                                .rounded_md()
-                                .bg(if is_sel { accent_soft } else { accent_header })
-                                .flex()
-                                .items_center()
-                                .justify_center()
-                                .text_xs()
-                                .font_bold()
-                                .text_color(if is_sel { p.text_main } else { accent })
-                                .child(format!("{}", idx + 1)),
-                        )
-                        // 右側卡片
-                        .child(
-                            div()
-                                .flex_1()
-                                .min_w_0()
-                                .cursor_pointer()
-                                .flex()
-                                .items_center()
-                                .justify_between()
-                                .gap(px(6.))
-                                .px(px(6.))
-                                .py(px(if simple { 3. } else { 5. }))
-                                .rounded_lg()
-                                .bg(if is_sel { p.bg_elevated } else { p.bg_row })
-                                .border_1()
-                                .border_color(if is_sel {
-                                    accent
-                                } else if has_err {
-                                    p.accent_danger
-                                } else if has_warn {
-                                    p.accent_warn
-                                } else {
-                                    p.border_muted
-                                })
-                                .hover(move |s| s.bg(row_hover))
-                                .id((card_prefix, idx))
-                                .on_click(cx.listener(move |this, _, _, cx| {
-                                    this.state.selected_mod_id = Some(pid_click.clone());
-                                    cx.notify();
-                                }))
-                                .child(
-                                    div()
-                                        .flex()
-                                        .items_center()
-                                        .gap(px(6.))
-                                        .flex_1()
-                                        .min_w_0()
-                                        .child(if let Some(tpath) = thumb {
-                                            img(tpath)
-                                                .size(px(22.))
-                                                .rounded_sm()
-                                                .object_fit(ObjectFit::Cover)
-                                                .into_any_element()
-                                        } else {
-                                            div()
-                                                .size(px(22.))
-                                                .flex_shrink_0()
-                                                .rounded_sm()
-                                                .border_1()
-                                                .border_color(p.border_muted)
-                                                .bg(p.bg_inset)
-                                                .into_any_element()
-                                        })
-                                        .child(
-                                            div()
-                                                .text_xs()
-                                                .font_medium()
-                                                .text_color(if has_err {
-                                                    p.accent_danger
-                                                } else {
-                                                    p.text_soft
-                                                })
-                                                .truncate()
-                                                .child(name),
-                                        ),
-                                )
-                                .child(
-                                    div()
-                                        .flex()
-                                        .items_center()
-                                        .gap_1()
-                                        .flex_shrink_0()
-                                        .when(has_err || has_warn, |d| {
-                                            let col = if has_err {
-                                                p.accent_danger
-                                            } else {
-                                                p.accent_warn
-                                            };
-                                            d.child(RimIcon::Alert.into_icon(px(13.), col))
-                                        })
-                                        .when(!ver_tag.is_empty(), |d| {
-                                            d.child(
-                                                div()
-                                                    .px_1()
-                                                    .rounded_sm()
-                                                    .bg(p.accent_primary_soft)
-                                                    .text_xs()
-                                                    .text_color(p.accent_primary)
-                                                    .child(ver_tag),
-                                            )
-                                        })
-                                        .children(actions),
-                                ),
-                        )
-                })),
+                        .flex_shrink_0()
+                        .when(has_err || has_warn, |d| {
+                            let col = if has_err {
+                                p.accent_danger
+                            } else {
+                                p.accent_warn
+                            };
+                            d.child(RimIcon::Alert.into_icon(px(13.), col))
+                        })
+                        // 簡潔模式不顯示版本（原版只在縮圖模式顯示）
+                        .when(!simple && !ver_tag.is_empty(), |d| {
+                            d.child(
+                                div()
+                                    .px_1()
+                                    .rounded_sm()
+                                    .bg(p.accent_primary_soft)
+                                    .text_xs()
+                                    .text_color(p.accent_primary)
+                                    .child(ver_tag),
+                            )
+                        })
+                        // 操作按鈕只在選取列顯示，避免每列擠滿按鈕
+                        .when(is_sel, |d| d.children(actions)),
+                ),
         )
+        .into_any_element()
+}
+
+/// 模組圖示雲（對齊原版 ImageCloud 的球面排列，靜態版）：取啟用模組已產生的縮圖，
+/// 以費波那契球面點投影到平面，越靠前越大越不透明。
+fn render_icon_cloud(app: &RimCrowApp) -> impl IntoElement {
+    const AREA: f32 = 230.;
+    const MAX_ICONS: usize = 18;
+    let thumbs: Vec<PathBuf> = app
+        .state
+        .active_ids
+        .iter()
+        .filter_map(|pid| thumb_source(app, &normalize_package_id(pid)))
+        .filter_map(|src| app.thumb_for(&src))
+        .take(MAX_ICONS)
+        .collect();
+    let n = thumbs.len().max(1) as f32;
+    let golden = std::f32::consts::PI * (3. - 5f32.sqrt());
+    let mut items: Vec<(f32, f32, f32, PathBuf)> = thumbs
+        .into_iter()
+        .enumerate()
+        .map(|(i, path)| {
+            let y = 1. - 2. * (i as f32 + 0.5) / n;
+            let r = (1. - y * y).sqrt();
+            let theta = golden * i as f32;
+            (r * theta.cos(), y, r * theta.sin(), path)
+        })
+        .collect();
+    // 後方的先畫，前方的蓋在上面
+    items.sort_by(|a, b| a.2.total_cmp(&b.2));
+    div()
+        .relative()
+        .mx_auto()
+        .mt(px(-130.))
+        .size(px(AREA))
+        .children(items.into_iter().map(|(x, y, z, path)| {
+            let depth = (z + 1.) / 2.;
+            let size = 26. + 22. * depth;
+            let radius = AREA / 2. - 26.;
+            img(path)
+                .absolute()
+                .left(px(AREA / 2. + x * radius - size / 2.))
+                .top(px(AREA / 2. + y * radius - size / 2.))
+                .size(px(size))
+                .rounded_md()
+                .object_fit(ObjectFit::Cover)
+                .opacity(0.35 + 0.65 * depth)
+        }))
+}
+
+/// 清單縮圖的來源圖（預覽圖優先，其次圖示）。
+fn thumb_source(app: &RimCrowApp, norm: &str) -> Option<String> {
+    let a = app.state.assets_by_id.get(norm)?;
+    a.preview_path
+        .clone()
+        .or_else(|| a.icon_path.clone())
+        .filter(|s| !s.is_empty())
 }
 
 /// 第四欄：輔助分頁（臨時 / 禁用 / 分組 / 備份）＋ 底部經典操作按鈕組。

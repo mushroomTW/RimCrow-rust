@@ -12,12 +12,24 @@ mod views;
 use gpui::{
     App, AppContext as _, Context, InteractiveElement as _, IntoElement, MouseButton,
     ParentElement as _, Render, StatefulInteractiveElement as _, Styled as _, Window,
-    WindowOptions, div, px, size,
+    WindowOptions, div, img, px, rgb, size,
 };
 use gpui_component::{Root, StyledExt as _, Theme, ThemeMode, TitleBar};
 use icons::RimIcon;
 use rimcrow_core::path_utils::{TargetOs, resolve_rimworld_layout};
 use std::path::PathBuf;
+use std::sync::{Arc, LazyLock};
+
+/// 左上角 Logo：與 exe 圖示相同的 Rust 色系 SVG（icon-gen 產生），以原色繪製。
+fn rust_logo() -> Arc<gpui::Image> {
+    static LOGO: LazyLock<Arc<gpui::Image>> = LazyLock::new(|| {
+        Arc::new(gpui::Image::from_bytes(
+            gpui::ImageFormat::Svg,
+            include_bytes!("../assets/rimcrow.svg").to_vec(),
+        ))
+    });
+    LOGO.clone()
+}
 use theme::RimPalette;
 use views::{
     ActiveModal, RimCrowApp, logs_ai_view::render_logs_ai_view,
@@ -158,7 +170,7 @@ impl RimCrowApp {
                             .flex()
                             .items_center()
                             .gap_2()
-                            .child(RimIcon::LogoCube.into_icon(px(26.), p.accent_primary))
+                            .child(img(rust_logo()).size(px(26.)))
                             .child(
                                 div()
                                     .flex()
@@ -166,7 +178,7 @@ impl RimCrowApp {
                                     .gap_1()
                                     .text_lg()
                                     .font_bold()
-                                    .child(div().text_color(p.accent_primary).child("RIM"))
+                                    .child(div().text_color(rgb(0xE86A2C)).child("RIM"))
                                     .child(div().text_color(p.text_main).child("CROW")),
                             ),
                     )
