@@ -25,20 +25,21 @@ How parity with the original is verified: core logic is ported unit by unit and 
 - **Backups and sharing**: load-order backup rotation and restore, `RC-` share code generation and import; importing produces an import check report (missing, subscribable, replacement version, other version).
 - **Workshop and downloads**: look up item details by Workshop ID, parse Workshop collections; SteamCMD downloads (installed automatically on first use); Steam client subscribe, unsubscribe and re-download; Git repository (source or Release) subscriptions, direct zip install and one-click update.
 - **External data**: one-click download of the community rules database, community Workshop database, replacement-mod database, Multiplayer compatibility table and MP Compat patch cache; downloads are validated before replacing the old file, which is kept if anything fails. Download URLs can be changed in the UI.
-- **GitHub mirrors**: direct / auto / custom nodes; refresh the dynamic mirror catalog (ghproxy-next, HiWiki) and probe node health, with auto mode using healthy dynamic nodes; custom nodes can be probed for the resource types they support.
-- **Multiplayer compatibility**: with "Multiplayer compatibility check" turned on and Multiplayer installed, the details panel shows the official compatibility status and whether MP Compat can patch the mod.
+- **GitHub mirrors**: direct / auto / custom nodes; refresh the dynamic mirror catalog (ghproxy-next, HiWiki) and probe node health, with auto mode using healthy dynamic nodes, or pick a single dynamic node; each source keeps a snapshot for 7 days, and a node is put on a 10-minute cooldown after a failed download; custom nodes can be probed for the resource types they support.
+- **Multiplayer compatibility**: with "Multiplayer compatibility check" turned on and Multiplayer installed, the details panel shows the official compatibility status and whether MP Compat can patch the mod; the mod list can be searched by compatibility status or "可修正" (patchable) and sorted by Multiplayer compatibility.
 - **Multiple environments (Profiles)**: auto-detect RimWorld and user data paths; add, switch and delete environments; launch the game.
-- **Tools**: full-text mod search, texture and leftover-config scans, DDS / ZSTD texture generation with todds and cleanup of generated files, recommendation list export (TXT / Markdown / DOCX / PDF).
-- **Logs and AI**: read `Player.log` and group errors; AI log diagnosis (OpenAI-compatible protocols and others); AI batch generation of mod aliases and notes; AI translation of mod names and descriptions. The API key is stored in the system credential store.
-- **UI translation**: export / import UI translation workfiles (same format as the original); translations are saved as `data/locales/<language>.json` and override the built-in text.
+- **Tools**: full-text mod search, leftover-config scan, recommendation list export (TXT / Markdown / DOCX / PDF).
+- **Texture optimization**: DDS / ZSTD texture generation with todds and cleanup of generated files; scale steps (20%–80%, picking per image a ratio that divides evenly and stays above the minimum short side), three processing modes, per-mod and per-file exclusion lists, a read-only analysis (pending count and VRAM estimate), retrying failures in small batches and then one by one, and the last 3 result records.
+- **Logs and AI**: read `Player.log` and group errors; AI log diagnosis (OpenAI-compatible protocols and others); AI batch generation of mod aliases and notes; AI translation of mod names and descriptions. Aliases and notes can also be edited by hand in the details panel, and the mod list shows the alias. The API key is stored in the system credential store.
+- **UI translation**: "Settings → UI translation manager" lets you edit or reset UI text one key at a time, turn on translation mode to record the text shown on screen, fill untranslated keys with AI in one click, and export / import translation workfiles through a file dialog (same format as the original); translations are saved as `data/locales/<language>.json` and override the built-in text.
 - **Legacy data import**: one-way, read-only import of environments and mod data from the original's data directory; the original's files are never modified.
 
 ## Differences from the original
 
 - The original's built-in Workshop browser: replaced by a native lookup UI plus the system default browser.
-- The original's translation mode (click text in the UI to edit it, AI one-click completion of UI translations) is not ported; this branch only offers workfile export and import, and the file always lives at `data/locales/rimcrow-locale-<language>.work.json`.
-- The dynamic mirror catalog does not keep 7-day per-source snapshots and has no node cooldown after a failed download; if both sources fail to fetch, the previous node list is kept.
-- These flows were not run end to end during development: todds download and texture conversion, and Steam client subscribe / unsubscribe / re-download (only the read-only subscribed list was verified). Back up before using them.
+- Translation mode cannot edit text by clicking it in the UI: instead, turning it on records the text shown on screen, which you then filter and edit in the translation manager. Most UI text is still hard-coded, so only text that goes through locale keys can be translated and recorded.
+- The texture analysis only reports per-mod counts, sizes, pending and scaled counts and a VRAM estimate; it lacks the original's per-scale breakdown and orphan-output statistics. PNG size and alpha are read from the file header only.
+- These flows were not run end to end during development: todds download and texture conversion, Steam client subscribe / unsubscribe / re-download (only the read-only subscribed list was verified), and AI calls (aliases, translation, filling UI translations). Back up before using them.
 
 ## Building from source
 
@@ -86,7 +87,7 @@ The program uses the operating system's standard directories and does not share 
 
 - The main database is `rimcrow_v2.db`; community rules are in `rules/communityRules.json` and user rules in `rules/user_rules.json`.
 - Unless set in the environment, the mod library defaults to `data/mods`, SteamCMD installs to `data/tools/steamcmd`, and todds lives in `data/tools`.
-- UI translation overrides are in `data/locales`; Multiplayer data is `multiplayerCompatibility.json` and `mpCompatPackageIds.json`; the dynamic mirror catalog is cached in `cache/github_mirror_catalog.json`.
+- UI translation overrides are in `data/locales`; Multiplayer data is `multiplayerCompatibility.json` and `mpCompatPackageIds.json`; the dynamic mirror catalog is cached in `cache/github_mirror_catalog.json`; the texture exclusion list is `texture_opt_exclusions.json` and texture result records are in `logs/texture-opt/results`.
 - Migrating from the original: in the legacy import on the settings page, enter the original's install directory, its `data` directory or the path to `mod_manager.db`.
 
 ## Privacy and security
