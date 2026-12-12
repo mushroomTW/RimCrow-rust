@@ -4,7 +4,7 @@
 
 这是 [RimCrow](https://github.com/Inky-Feather/RimCrow) 的纯 Rust + GPUI 重写分支（`rust-rewrite`）。RimCrow 是面向 **RimWorld** 的桌面模组管理器；本分支把原版的 Python 后端与 Vue + pywebview 前端改写成原生 Rust 桌面程序，不再依赖 Python、Node.js 或 WebView2。
 
-> **开发中**：本分支尚未发布正式版，功能与原版并未完全对等（见 [与原版的差异](#与原版的差异)）。日常使用请继续使用原版的 [发布版](https://github.com/Inky-Feather/RimCrow/releases)。
+> **开发中**：本分支尚未发布正式版，少数功能与原版不同（见 [与原版的差异](#与原版的差异)）。日常使用请继续使用原版的 [发布版](https://github.com/Inky-Feather/RimCrow/releases)。
 
 ## 当前状态
 
@@ -18,29 +18,27 @@
 
 ## 已可在界面使用的功能
 
-- **模组列表**：扫描本体、DLC、工坊与本地模组；启用 / 停用、调整顺序、临时启用、问题提示；保存为 `ModsConfig.xml`。
-- **模组类型分析**：与原版相同，按 `LoadFolders.xml`、版本目录和文件内容判断模组类型（程序集、语言包、贴图、音效、XML）与支持的语言。
+- **模组列表**：扫描本体、DLC、创意工坊与本地模组；启用 / 停用、调整顺序、临时启用、问题提示；保存为 `ModsConfig.xml`。
+- **模组库部署**：模组库中的模组以 `_Link_` 目录链接（Windows 为 junction）部署到游戏 `Mods` 目录，优先级与原版相同（DLC > 本地 > 模组库 > 创意工坊）。
+- **模组类型分析**：与原版相同，依 `LoadFolders.xml`、版本文件夹和文件内容判断模组类型（组件、语言包、贴图、音效、XML）与支持的语言。
 - **自动排序**：经典 / 边缘增强两种策略，支持社区规则、用户规则、依赖贴边、语言包贴边与宽泛语言包判定；排序设置会保存。
-- **备份与分享**：加载顺序备份轮换与还原、`RC-` 分享码生成与导入；导入时生成导入检查报告（缺失、可订阅、替代版本、其它版本）。
-- **外部数据**：一键下载社区规则库、社区工坊数据库、替代 Mod 数据库与 Multiplayer 兼容表；下载后先校验再替换，失败时保留旧文件。支持 GitHub 镜像（直连 / 自动 GH-Proxy / 自定义节点）。
+- **备份与分享**：加载顺序备份轮换与还原、`RC-` 分享码生成与导入；导入时生成导入检查报告（缺失、可订阅、替代版本、其他版本）。
+- **创意工坊与下载**：按工坊 ID 查询条目详情、解析工坊合集；SteamCMD 下载（首次使用自动安装）；Steam 客户端订阅、取消订阅与重新下载；Git 仓库（源码或 Release）订阅、zip 直链安装与一键更新。
+- **外部数据**：一键下载社区规则库、社区工坊数据库、替代 Mod 数据库、Multiplayer 兼容表与 MP Compat 适配缓存；下载后先校验再替换，失败时保留旧文件。下载地址可在界面修改。
+- **GitHub 镜像**：直连 / 自动 / 自定义节点；可刷新动态镜像目录（ghproxy-next、HiWiki）并探测节点健康，自动模式会使用健康的动态节点；自定义节点可一键探测支持的资源类型。
+- **Multiplayer 联机兼容**：开启「联机兼容性检查」且已安装 Multiplayer 时，详情面板显示官方兼容表状态与 MP Compat 是否可修正。
 - **多环境（Profile）**：自动检测 RimWorld 与用户数据路径，新增、切换、删除环境，启动游戏。
-- **工具**：模组全文搜索、贴图与残留配置扫描、推荐清单导出（TXT / Markdown / DOCX / PDF）。
-- **日志与 AI**：读取 `Player.log` 并聚类错误；AI 日志诊断（OpenAI 兼容协议等），API Key 保存在系统凭据库。
-- **工坊查询**：按工坊 ID 查询项目详情，解析 GitHub / GitLab / GitGud 仓库与蓝奏云链接。
+- **工具**：模组全文搜索、贴图与残留配置扫描、用 todds 生成 DDS / ZSTD 贴图与清除产物、推荐清单导出（TXT / Markdown / DOCX / PDF）。
+- **日志与 AI**：读取 `Player.log` 并将错误分组；AI 日志诊断（OpenAI 兼容协议等）；AI 批量生成模组别名与备注、翻译模组名称与简介。API Key 存放在系统凭据库。
+- **界面翻译**：导出 / 导入界面翻译工作文件（格式与原版相同），译文保存为 `data/locales/<语言>.json` 覆盖内置文本。
 - **旧版数据导入**：从原版数据目录单向、只读导入环境与模组数据，不会修改原版文件。
 
 ## 与原版的差异
 
-以下功能尚未移植，或只完成了底层而没有接到界面：
-
-- SteamCMD 下载、Steam 客户端订阅管理、工坊合集解析（SteamCMD 调用已有底层实现，未接界面）。
-- Git 模组来源订阅与安装、zip 直链安装。
-- 贴图优化的 DDS 生成与压缩（目前界面只做扫描）。
-- AI 批量生成模组别名、翻译模式与外部翻译文件导入导出。
-- 原版内置的工坊浏览器：改为原生查询界面加系统默认浏览器。
-- GitHub 动态镜像节点目录与健康探测：“自动”模式只使用内置的 GH-Proxy，自定义镜像需要手动选择。
-- Multiplayer Compatibility 适配包名表（需要下载并解析源码包）。
-- 下载地址可以在 `settings.toml` 中修改，但界面上没有输入栏。
+- 原版内置的创意工坊浏览器：改为原生查询界面加系统默认浏览器。
+- 原版的翻译模式（在界面上直接点选文字修改、AI 一键补全界面翻译）没有移植；本分支只提供翻译工作文件导出导入，文件固定放在 `data/locales/rimcrow-locale-<语言>.work.json`。
+- 动态镜像目录不保存各来源 7 天的快照，也没有下载失败后的节点冷却；两个来源都获取失败时沿用上次的节点列表。
+- 以下流程在开发中没有实际跑完整：todds 下载与贴图转换、Steam 客户端订阅 / 取消订阅 / 重新下载（只验证过只读的已订阅列表）。使用前请先备份。
 
 ## 从源码构建
 
@@ -59,10 +57,11 @@ Rust 工作区位于 `rust/` 目录：
 
 ```bash
 cd rust
+cargo build --release --workspace
 cargo run --release -p rimcrow-ui
 ```
 
-编译产物为 `rust/target/release/rimcrow-ui`（Windows 为 `rimcrow-ui.exe`）。
+编译产物为 `rust/target/release/rimcrow-ui`（Windows 为 `rimcrow-ui.exe`）。Steam 订阅功能另外需要同目录下的 `rimcrow-steam-worker` 与 `steam_api64.dll`（Windows），`cargo build --workspace` 会一并生成并复制；只执行 `cargo run -p rimcrow-ui` 不会构建它。
 
 ### 检查与测试
 
@@ -86,6 +85,8 @@ CI（`.github/workflows/rust-ci.yml`）会在 Windows、macOS、Linux 上执行�
 | 工坊缓存库 | `%LOCALAPPDATA%\rimcrow\RimCrow\cache` | `~/Library/Caches/io.rimcrow.RimCrow` | `~/.cache/rimcrow` |
 
 - 主数据库为 `rimcrow_v2.db`，社区规则在 `rules/communityRules.json`，用户规则在 `rules/user_rules.json`。
+- 未在环境中指定时，模组库默认为 `data/mods`，SteamCMD 默认安装到 `data/tools/steamcmd`，todds 在 `data/tools`。
+- 界面翻译覆盖在 `data/locales`，Multiplayer 数据为 `multiplayerCompatibility.json` 与 `mpCompatPackageIds.json`，动态镜像目录缓存在 `cache/github_mirror_catalog.json`。
 - 从原版迁移：在设置页的旧版导入中填入原版的安装目录、`data` 目录或 `mod_manager.db` 文件路径。
 
 ## 隐私与安全
@@ -105,8 +106,9 @@ rust/
 │  ├─ rimcrow-storage          SQLite 数据层、settings.toml 与外部数据导入
 │  ├─ rimcrow-legacy-import    原版数据单向只读导入
 │  ├─ rimcrow-engine           模组扫描、XML 解析、加载顺序、分享码、规则与自动排序
-│  ├─ rimcrow-services         搜索、游戏与日志、贴图、导出、网络、Steam
-│  ├─ rimcrow-ai               AI 多协议网关、JSON 修复与诊断助手
+│  ├─ rimcrow-services         搜索、游戏与日志、贴图、导出、网络与镜像、Steam / SteamCMD、Git 安装、Multiplayer 兼容
+│  ├─ rimcrow-steam-worker     Steamworks 辅助程序（订阅 / 取消订阅 / 下载），主程序不直接加载 steam_api
+│  ├─ rimcrow-ai               AI 多协议网关、JSON 修复、诊断助手、别名与翻译任务
 │  └─ rimcrow-ui               GPUI 桌面程序
 ├─ *-rs/                       与原版逐项比对验证用的移植单元
 ├─ DECISIONS.md                架构决策记录
