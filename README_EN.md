@@ -4,6 +4,8 @@
 
 This is the pure Rust + GPUI rewrite branch (`rust-rewrite`) of [RimCrow](https://github.com/Inky-Feather/RimCrow). RimCrow is a desktop mod manager for **RimWorld**. This branch rewrites the original Python backend and Vue + pywebview frontend as a native Rust desktop program, with no dependency on Python, Node.js or WebView2.
 
+> **Built by AI**: the Rust rewrite on this branch was done and committed by an AI (Claude) using [rust-anything](https://github.com/erkamyaman/rust-anything), porting one piece at a time and checking it against the original's behavior.
+
 > **Work in progress**: this branch has no official release yet, and a few features differ from the original (see [Differences from the original](#differences-from-the-original)). For everyday use, keep using the original's [releases](https://github.com/Inky-Feather/RimCrow/releases).
 
 ## Current status

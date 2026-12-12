@@ -4,6 +4,8 @@
 
 這是 [RimCrow](https://github.com/Inky-Feather/RimCrow) 的純 Rust + GPUI 重寫分支（`rust-rewrite`）。RimCrow 是給 **RimWorld** 用的桌面模組管理器；本分支把原版的 Python 後端與 Vue + pywebview 前端改寫成原生 Rust 桌面程式，不再依賴 Python、Node.js 或 WebView2。
 
+> **由 AI 完成**：本分支的 Rust 重寫由 AI（Claude）使用 [rust-anything](https://github.com/erkamyaman/rust-anything) 逐一移植、比對原版行為後完成並提交。
+
 > **開發中**：本分支尚未發佈正式版，少數功能與原版不同（見 [與原版的差異](#與原版的差異)）。日常使用請繼續使用原版的 [發佈版](https://github.com/Inky-Feather/RimCrow/releases)。
 
 ## 目前狀態
