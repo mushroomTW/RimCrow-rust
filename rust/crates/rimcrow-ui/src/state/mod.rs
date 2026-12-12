@@ -123,6 +123,10 @@ pub struct RimCrowState {
     pub backups: Vec<LoadOrderBackupInfo>,
     pub search_hits: Vec<TextSearchHit>,
     pub texture_summaries: Vec<TextureScanSummary>,
+    /// 最近一次貼圖分析結果。
+    pub texture_analysis: Vec<rimcrow_services::texture_opt::TextureModStat>,
+    /// 最近的貼圖任務結果紀錄（新到舊）。
+    pub texture_history: Vec<rimcrow_services::texture_opt::TextureResultRecord>,
     pub orphaned_configs: Vec<PathBuf>,
     pub log_groups: Vec<LogErrorGroup>,
     pub ai_messages: Vec<UiChatMessage>,
@@ -203,6 +207,8 @@ impl RimCrowState {
             backups: Vec::new(),
             search_hits: Vec::new(),
             texture_summaries: Vec::new(),
+            texture_analysis: Vec::new(),
+            texture_history: Vec::new(),
             orphaned_configs: Vec::new(),
             log_groups: Vec::new(),
             ai_messages: vec![UiChatMessage::new(
@@ -230,6 +236,7 @@ impl RimCrowState {
         state.reload_remote_sources();
         state.reload_user_meta();
         state.reload_mirror_catalog();
+        state.reload_texture_history();
         if state.profiles.is_empty() {
             let (def_install, def_user) = Self::detect_default_rimworld_paths();
             if Path::new(&def_install).is_dir() && Path::new(&def_user).is_dir() {
@@ -327,6 +334,8 @@ mod tests {
             backups: Vec::new(),
             search_hits: Vec::new(),
             texture_summaries: Vec::new(),
+            texture_analysis: Vec::new(),
+            texture_history: Vec::new(),
             orphaned_configs: Vec::new(),
             log_groups: Vec::new(),
             ai_messages: Vec::new(),

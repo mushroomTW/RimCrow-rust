@@ -18,6 +18,37 @@ pub struct AppSettings {
     pub window: WindowState,
     pub sort: SortSettings,
     pub external_data: ExternalDataSettings,
+    pub texture: TextureSettings,
+}
+
+/// 貼圖最佳化設定；鍵名與預設值對齊原版 `TextureOptimizationManager._merge_options`。
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TextureSettings {
+    /// `scaled_only_overwrite`、`all_overwrite` 或 `all_skip_existing`。
+    pub process_mode: String,
+    /// 縮放百分比（20/25/40/50/60/75/80）；100 表示不縮放（原版 `scale_factor` 0.5）。
+    pub scale_percent: u8,
+    /// 縮放後最短邊下限（原版 `max_size`）。
+    pub min_output_size: u32,
+    pub generate_mipmaps: bool,
+    pub skip_small_textures: bool,
+    pub min_dimension: u32,
+    pub max_source_dimension: u32,
+}
+
+impl Default for TextureSettings {
+    fn default() -> Self {
+        Self {
+            process_mode: "scaled_only_overwrite".into(),
+            scale_percent: 50,
+            min_output_size: 128,
+            generate_mipmaps: true,
+            skip_small_textures: true,
+            min_dimension: 128,
+            max_source_dimension: 2048,
+        }
+    }
 }
 
 /// 外部資料下載設定；網址與鏡像鍵名、預設值對齊原版 settings.py。

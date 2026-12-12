@@ -11,7 +11,10 @@ use rimcrow_services::export::{ExportFormat, ExportModItem, export_recommendatio
 use rimcrow_services::game::{parse_player_log_errors, read_game_version};
 use rimcrow_services::maintenance::find_orphaned_mod_configs;
 use rimcrow_services::text_search::{TextSearchQuery, search_in_directory};
-use rimcrow_services::texture_opt::scan_mod_textures;
+use rimcrow_services::texture_opt::{
+    TextureExclusions, TextureOptions, TextureOutputFormat, TextureProcessMode,
+    list_result_history, scan_mod_textures,
+};
 use rimcrow_storage::{WorkshopCacheDb, settings::save_settings_atomic};
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
@@ -49,6 +52,77 @@ impl RimCrowState {
         }
         self.search_hits = hits;
         self.status_message = format!("全文搜尋命中 {} 筆", self.search_hits.len());
+    }
+
+    /// 原版 `texture_opt_exclusions.json`。
+    pub fn texture_exclusions_path(&self) -> Option<PathBuf> {
+        self.paths
+            .as_ref()
+            .map(|p| p.data_dir.join("texture_opt_exclusions.json"))
+    }
+
+    /// 原版 `logs/texture-opt/results`。
+    pub fn texture_results_dir(&self) -> Option<PathBuf> {
+        self.paths
+            .as_ref()
+            .map(|p| p.data_dir.join("logs").join("texture-opt").join("results"))
+    }
+
+    pub fn reload_texture_history(&mut self) {
+        if let Some(dir) = self.texture_results_dir() {
+            self.texture_history = list_result_history(&dir);
+        }
+    }
+
+    /// 由設定組出貼圖選項。
+    pub fn texture_options(&self, format: TextureOutputFormat) -> TextureOptions {
+        let t = &self.settings.texture;
+        TextureOptions {
+            format,
+            process_mode: TextureProcessMode::from_str_lossy(&t.process_mode),
+            generate_mipmaps: t.generate_mipmaps,
+            scale_percent: TextureOptions::normalize_scale(t.scale_percent),
+            min_output_size: t.min_output_size,
+            skip_out_of_range: t.skip_small_textures,
+            min_dimension: t.min_dimension,
+            max_source_dimension: t.max_source_dimension,
+        }
+    }
+
+    /// 切換模組或單一檔案的貼圖排除（`rel_path` 為 None 時是整個模組）。
+    pub fn set_texture_exclusion(
+        &mut self,
+        package_id: &str,
+        mod_path: &str,
+        rel_path: Option<&str>,
+        excluded: bool,
+    ) {
+        let Some(path) = self.texture_exclusions_path() else {
+            return;
+        };
+        let mut excl = TextureExclusions::load(&path);
+        match rel_path {
+            Some(rel) => excl.set_file(mod_path, rel, excluded),
+            None => excl.set_mod(package_id, excluded),
+        }
+        self.status_message = match excl.save(&path) {
+            Ok(()) => {
+                if rel_path.is_none() {
+                    for stat in &mut self.texture_analysis {
+                        if stat.package_id.eq_ignore_ascii_case(package_id) {
+                            stat.mod_excluded = excluded;
+                        }
+                    }
+                }
+                let what = rel_path.unwrap_or(package_id);
+                if excluded {
+                    format!("已排除貼圖處理：{what}")
+                } else {
+                    format!("已取消排除：{what}")
+                }
+            }
+            Err(e) => format!("儲存排除清單失敗：{e}"),
+        };
     }
 
     pub fn scan_textures_and_residue(&mut self) {
