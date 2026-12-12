@@ -98,6 +98,9 @@ pub struct ModalInputs {
     pub ai_prompt: Entity<InputState>,
     /// 翻譯管理的篩選與編輯輸入框。
     pub translation_filter: Entity<InputState>,
+    /// 詳情面板手動編輯的別名與備註。
+    pub meta_alias: Entity<InputState>,
+    pub meta_notes: Entity<InputState>,
     pub translation_edit: Entity<InputState>,
     /// 外部資料下載網址（順序同 `ExternalDataKind::ALL`）。
     pub external_urls: Vec<Entity<InputState>>,
@@ -157,6 +160,8 @@ impl RimCrowApp {
             }),
             ai_prompt: cx
                 .new(|cx| InputState::new(window, cx).placeholder("輸入問題詢問 AI 診斷助手...")),
+            meta_alias: cx.new(|cx| InputState::new(window, cx).placeholder("別名（留空清除）")),
+            meta_notes: cx.new(|cx| InputState::new(window, cx).placeholder("備註（留空清除）")),
             translation_filter: cx
                 .new(|cx| InputState::new(window, cx).placeholder("搜尋 key、原文或譯文...")),
             translation_edit: cx

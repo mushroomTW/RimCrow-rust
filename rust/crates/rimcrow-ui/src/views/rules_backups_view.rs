@@ -50,6 +50,7 @@ fn start_external_update(
         custom_url: settings.network.proxy_url.clone(),
     };
     let target = kind.target(&paths);
+    let source_url = kind.url(settings);
     let cache_db = paths.workshop_cache_db_path();
     this.state.status_message = format!("{}開始更新...", kind.label());
     cx.notify();
@@ -62,7 +63,7 @@ fn start_external_update(
                     .await
                     .map_err(|e| format!("下載失敗: {e}"))?;
                 tokio::task::spawn_blocking(move || {
-                    commit_external_data(kind, &staged, &target, &cache_db)
+                    commit_external_data(kind, &source_url, &staged, &target, &cache_db)
                 })
                 .await
                 .map_err(|e| e.to_string())?

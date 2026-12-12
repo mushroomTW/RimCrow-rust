@@ -40,6 +40,8 @@ pub enum ListSortMode {
     Default,
     Name,
     Author,
+    /// 依 Multiplayer 聯機相容狀態（原版 `sort_rank`）。
+    MpCompat,
 }
 
 impl ListSortMode {
@@ -47,7 +49,8 @@ impl ListSortMode {
         match self {
             Self::Default => Self::Name,
             Self::Name => Self::Author,
-            Self::Author => Self::Default,
+            Self::Author => Self::MpCompat,
+            Self::MpCompat => Self::Default,
         }
     }
 
@@ -56,6 +59,7 @@ impl ListSortMode {
             Self::Default => "預設",
             Self::Name => "名稱",
             Self::Author => "作者",
+            Self::MpCompat => "聯機相容",
         }
     }
 }
@@ -142,6 +146,8 @@ pub struct RimCrowState {
     pub translated_description: Option<(String, String)>,
     /// 介面翻譯管理面板狀態。
     pub translation_ui: crate::views::translation_view::TranslationUiState,
+    /// 正在詳情面板手動編輯別名的模組（正規化 packageId）。
+    pub meta_editing: Option<String>,
     pub legacy_import_summary: String,
     pub status_message: String,
     pub dark_mode: bool,
@@ -215,6 +221,7 @@ impl RimCrowState {
             user_meta: HashMap::new(),
             translated_description: None,
             translation_ui: Default::default(),
+            meta_editing: None,
             legacy_import_summary: String::new(),
             status_message: "就緒".into(),
             dark_mode,
@@ -335,6 +342,7 @@ mod tests {
             user_meta: HashMap::new(),
             translated_description: None,
             translation_ui: Default::default(),
+            meta_editing: None,
             legacy_import_summary: String::new(),
             status_message: String::new(),
             dark_mode: true,

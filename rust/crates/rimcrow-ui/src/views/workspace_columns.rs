@@ -12,6 +12,7 @@ use gpui::{
 };
 use gpui_component::Sizable as _;
 use gpui_component::StyledExt as _;
+use gpui_component::button::{Button, ButtonVariants as _};
 use gpui_component::input::Input;
 use rimcrow_core::package_tokens::normalize_package_id;
 use rimcrow_engine::scanner::IssueSeverity;
@@ -44,6 +45,21 @@ fn mod_matches_filter(app: &RimCrowApp, pid: &str, filter_lower: &str) -> bool {
     if norm.contains(filter_lower) {
         return true;
     }
+    if let Some(meta) = app.state.user_meta.get(&norm)
+        && [&meta.alias_name, &meta.notes]
+            .into_iter()
+            .flatten()
+            .any(|t| t.to_lowercase().contains(filter_lower))
+    {
+        return true;
+    }
+    // 對齊原版 search_values：聯機相容狀態文字與「可修正」可直接搜尋。
+    if let Some(st) = app.state.mp_status(&norm) {
+        let label = rimcrow_services::multiplayer_compat::status_label(st.effective_status);
+        if label.contains(filter_lower) || (st.has_patch && "可修正".contains(filter_lower)) {
+            return true;
+        }
+    }
     if let Some(asset) = app.state.assets_by_id.get(&norm) {
         if asset.name.to_ascii_lowercase().contains(filter_lower) {
             return true;
@@ -64,10 +80,14 @@ fn mod_sort_key(app: &RimCrowApp, pid: &str, mode: ListSortMode) -> String {
     match mode {
         ListSortMode::Name => app
             .state
-            .assets_by_id
-            .get(&norm)
-            .map(|m| m.name.to_ascii_lowercase())
+            .display_name(&norm)
+            .map(|n| n.to_lowercase())
             .unwrap_or(norm),
+        ListSortMode::MpCompat => app
+            .state
+            .mp_status(&norm)
+            .map_or(0, |s| s.effective_status)
+            .to_string(),
         ListSortMode::Author => app
             .state
             .assets_by_id
@@ -182,6 +202,9 @@ fn render_details_column(
             .filter(|(id, _)| *id == norm_pid)
             .map(|(_, t)| t.clone());
         let translate_pid = norm_pid.clone();
+        let editing_meta = app.state.meta_editing.as_deref() == Some(norm_pid.as_str());
+        let meta_pid_save = norm_pid.clone();
+        let meta_pid_edit = norm_pid.clone();
         let mp_line = app.state.mp_index.as_ref().map(|idx| {
             use rimcrow_services::multiplayer_compat::{
                 mod_status, status_description, status_label,
@@ -439,6 +462,76 @@ fn render_details_column(
                 .children(
                     notes_line.map(|text| div().text_xs().text_color(p.text_soft).child(text)),
                 )
+                .child(if editing_meta {
+                    div()
+                        .flex()
+                        .flex_col()
+                        .gap_1()
+                        .child(Input::new(&app.modal_inputs.meta_alias).small())
+                        .child(Input::new(&app.modal_inputs.meta_notes).small())
+                        .child(
+                            div()
+                                .flex()
+                                .gap(px(6.))
+                                .child(
+                                    Button::new("meta-save")
+                                        .xsmall()
+                                        .primary()
+                                        .label("儲存")
+                                        .on_click(cx.listener(move |this, _, _, cx| {
+                                            let alias = this
+                                                .modal_inputs
+                                                .meta_alias
+                                                .read(cx)
+                                                .value()
+                                                .to_string();
+                                            let notes = this
+                                                .modal_inputs
+                                                .meta_notes
+                                                .read(cx)
+                                                .value()
+                                                .to_string();
+                                            this.state.status_message = match this
+                                                .state
+                                                .save_user_alias(&meta_pid_save, &alias, &notes)
+                                            {
+                                                Ok(()) => "已儲存別名與備註".into(),
+                                                Err(e) => format!("儲存別名失敗：{e}"),
+                                            };
+                                            this.state.meta_editing = None;
+                                            cx.notify();
+                                        })),
+                                )
+                                .child(Button::new("meta-cancel").xsmall().label("取消").on_click(
+                                    cx.listener(|this, _, _, cx| {
+                                        this.state.meta_editing = None;
+                                        cx.notify();
+                                    }),
+                                )),
+                        )
+                        .into_any_element()
+                } else {
+                    Button::new("meta-edit")
+                        .xsmall()
+                        .label("編輯別名與備註")
+                        .on_click(cx.listener(move |this, _, window, cx| {
+                            let meta = this.state.user_meta.get(&meta_pid_edit).cloned();
+                            let alias = meta
+                                .as_ref()
+                                .and_then(|m| m.alias_name.clone())
+                                .unwrap_or_default();
+                            let notes = meta.and_then(|m| m.notes).unwrap_or_default();
+                            this.modal_inputs
+                                .meta_alias
+                                .update(cx, |st, cx| st.set_value(alias, window, cx));
+                            this.modal_inputs
+                                .meta_notes
+                                .update(cx, |st, cx| st.set_value(notes, window, cx));
+                            this.state.meta_editing = Some(meta_pid_edit.clone());
+                            cx.notify();
+                        }))
+                        .into_any_element()
+                })
                 .children(mp_line.map(|text| div().text_xs().text_color(p.text_soft).child(text)))
                 .child(
                     div()
@@ -883,7 +976,7 @@ fn render_mod_list_column(
                 .children(filtered.into_iter().map(|(idx, pid)| {
                     let norm = normalize_package_id(&pid);
                     let asset = app.state.assets_by_id.get(&norm);
-                    let name = asset.map(|a| a.name.clone()).unwrap_or_else(|| pid.clone());
+                    let name = app.state.display_name(&norm).unwrap_or_else(|| pid.clone());
                     let ver_tag = asset
                         .and_then(|a| a.supported_versions.last())
                         .cloned()

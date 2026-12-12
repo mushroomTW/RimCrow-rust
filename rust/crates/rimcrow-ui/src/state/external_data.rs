@@ -100,11 +100,12 @@ pub fn staged_path(target: &Path) -> PathBuf {
 /// 驗證暫存檔並提交：驗證失敗時刪除暫存檔、保留舊檔；匯入快取庫失敗時還原舊檔。回傳結果說明。
 pub fn commit_external_data(
     kind: ExternalDataKind,
+    source_url: &str,
     staged: &Path,
     target: &Path,
     cache_db_path: &Path,
 ) -> Result<String, String> {
-    let validated = validate(kind, staged);
+    let validated = validate(kind, source_url, staged);
     let summary = match validated {
         Ok(summary) => summary,
         Err(e) => {
@@ -137,7 +138,7 @@ pub fn commit_external_data(
     Ok(summary)
 }
 
-fn validate(kind: ExternalDataKind, staged: &Path) -> Result<String, String> {
+fn validate(kind: ExternalDataKind, source_url: &str, staged: &Path) -> Result<String, String> {
     match kind {
         ExternalDataKind::CommunityRules => prepare_community_rules(staged)
             .map(|rules| format!("{} 條規則", rules.len()))
@@ -164,7 +165,8 @@ fn validate(kind: ExternalDataKind, staged: &Path) -> Result<String, String> {
         }
         ExternalDataKind::MpCompatPackageIds => {
             // 暫存檔是原始碼 ZIP；擷取包名後以快取 JSON 覆寫暫存檔再提交。
-            let payload = rimcrow_services::multiplayer_compat::build_mp_compat_cache(staged, "")?;
+            let payload =
+                rimcrow_services::multiplayer_compat::build_mp_compat_cache(staged, source_url)?;
             let count = payload["package_ids"].as_array().map_or(0, Vec::len);
             let text = serde_json::to_string_pretty(&payload).map_err(|e| e.to_string())? + "\n";
             std::fs::write(staged, text).map_err(|e| e.to_string())?;
@@ -261,7 +263,7 @@ mod tests {
 
         std::fs::write(&staged, "<html>not json</html>").unwrap();
         let kind = ExternalDataKind::CommunityRules;
-        assert!(commit_external_data(kind, &staged, &target, &cache).is_err());
+        assert!(commit_external_data(kind, "", &staged, &target, &cache).is_err());
         assert!(!staged.exists());
         assert_eq!(
             std::fs::read_to_string(&target).unwrap(),
@@ -274,7 +276,7 @@ mod tests {
         )
         .unwrap();
         assert_eq!(
-            commit_external_data(kind, &staged, &target, &cache),
+            commit_external_data(kind, "", &staged, &target, &cache),
             Ok("2 條規則".to_string())
         );
         assert!(!staged.exists());
@@ -294,7 +296,7 @@ mod tests {
         .unwrap();
         let kind = ExternalDataKind::WorkshopDb;
         assert_eq!(
-            commit_external_data(kind, &staged, &target, &cache),
+            commit_external_data(kind, "", &staged, &target, &cache),
             Ok("1 筆，版本 3".to_string())
         );
         let db = WorkshopCacheDb::open(&cache).unwrap();
