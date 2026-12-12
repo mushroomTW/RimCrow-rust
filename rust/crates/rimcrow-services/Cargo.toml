@@ -7,6 +7,7 @@ license.workspace = true
 [dependencies]
 docx-rs = "0.4.22"
 flate2 = "1.1.11"
+futures-util = "0.3"
 hex = "0.4"
 ignore = "0.4"
 krilla = "0.8.2"

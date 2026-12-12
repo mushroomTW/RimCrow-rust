@@ -3,11 +3,13 @@
 use crate::state::external_data::{ExternalDataKind, commit_external_data, staged_path};
 use crate::state::shared_runtime;
 use crate::views::RimCrowApp;
+use crate::views::tasks::run_job;
 use gpui::{Context, IntoElement, ParentElement as _, Styled as _, div};
 use gpui_component::button::{Button, ButtonVariants as _};
 use gpui_component::input::Input;
 use gpui_component::{ActiveTheme as _, Sizable as _, StyledExt as _};
 use rimcrow_engine::sorter::SortStrategy;
+use rimcrow_services::mirror_catalog::{probe_github_mirror, refresh_catalog, save_catalog};
 use rimcrow_services::network::{
     GithubMirror, ProxyConfig, ProxyMode, build_http_client, download_with_fallbacks,
     github_download_candidates,
@@ -41,6 +43,7 @@ fn start_external_update(
         &kind.url(settings),
         &settings.external_data.github_mirror_id,
         &mirrors,
+        &this.state.dynamic_mirrors(),
     );
     let proxy_cfg = ProxyConfig {
         mode: ProxyMode::from_str_lossy(&settings.network.proxy_mode),
@@ -98,9 +101,89 @@ fn next_mirror_selection(current: &str, custom_ids: &[String]) -> String {
 fn mirror_label(selection: &str) -> String {
     match selection {
         "direct" | "" => "直連".into(),
-        "auto" => "自動（GH-Proxy）".into(),
+        "auto" => "自動".into(),
         other => other.into(),
     }
+}
+
+fn proxy_of(this: &RimCrowApp) -> ProxyConfig {
+    ProxyConfig {
+        mode: ProxyMode::from_str_lossy(&this.state.settings.network.proxy_mode),
+        custom_url: this.state.settings.network.proxy_url.clone(),
+    }
+}
+
+/// 抓取動態鏡像來源並探測前 24 個節點（原版預設 probe_limit），寫入快取。
+fn start_mirror_refresh(this: &mut RimCrowApp, cx: &mut Context<RimCrowApp>) {
+    let Some(path) = this.state.mirror_catalog_path() else {
+        return;
+    };
+    let previous = this.state.mirror_catalog.clone();
+    let proxy = proxy_of(this);
+    run_job(this, "刷新動態鏡像目錄", false, cx, move |job| {
+        job.report("刷新動態鏡像目錄：抓取來源並探測節點中...");
+        let client = build_http_client(&proxy, 60).map_err(|e| e.to_string())?;
+        let cat =
+            tokio::runtime::Handle::current().block_on(refresh_catalog(&client, &previous, 24));
+        save_catalog(&path, &cat)?;
+        let healthy = cat
+            .mirrors
+            .iter()
+            .filter(|n| n.health_status == "success")
+            .count();
+        let errors = cat
+            .source_errors
+            .iter()
+            .map(|(id, e)| format!("{id}: {e}"))
+            .collect::<Vec<_>>()
+            .join("；");
+        Ok(format!(
+            "{} 個節點，{healthy} 個健康{}",
+            cat.mirrors.len(),
+            if errors.is_empty() {
+                String::new()
+            } else {
+                format!("（來源錯誤：{errors}）")
+            }
+        ))
+    });
+}
+
+/// 探測所有自訂鏡像節點支援的資源類型（原版 `probe_github_mirror`）。
+fn start_custom_mirror_probe(this: &mut RimCrowApp, cx: &mut Context<RimCrowApp>) {
+    let mirrors = this.state.settings.external_data.github_mirrors.clone();
+    if mirrors.is_empty() {
+        this.state.status_message = "尚未設定自訂鏡像節點".into();
+        cx.notify();
+        return;
+    }
+    let proxy = proxy_of(this);
+    run_job(this, "探測自訂鏡像", false, cx, move |job| {
+        let client = build_http_client(&proxy, 60).map_err(|e| e.to_string())?;
+        let rt = tokio::runtime::Handle::current();
+        let mut lines = Vec::new();
+        for m in &mirrors {
+            job.report(format!("探測自訂鏡像：{}", m.id));
+            let line = match rt.block_on(probe_github_mirror(&client, &m.url_template, &m.url_mode))
+            {
+                Ok(results) => {
+                    let ok: Vec<String> = results
+                        .into_iter()
+                        .filter(|(_, s)| s.status == "supported")
+                        .map(|(k, _)| k)
+                        .collect();
+                    if ok.is_empty() {
+                        format!("{} 無可用類型", m.id)
+                    } else {
+                        format!("{} 支援 {}", m.id, ok.join("/"))
+                    }
+                }
+                Err(e) => format!("{} {e}", m.id),
+            };
+            lines.push(line);
+        }
+        Ok(lines.join("；"))
+    });
 }
 
 pub fn render_rules_backups_view(
@@ -114,6 +197,25 @@ pub fn render_rules_backups_view(
     let follow_lang = app.state.sort_config.language_packs_follow_targets;
     let wide_lang = app.state.sort_config.wide_language_pack_detection;
     let mirror_selection = app.state.settings.external_data.github_mirror_id.clone();
+    let dynamic_enabled = app
+        .state
+        .settings
+        .external_data
+        .github_dynamic_mirrors_enabled;
+    let catalog = &app.state.mirror_catalog;
+    let catalog_summary = if catalog.mirrors.is_empty() {
+        "尚無動態鏡像目錄".to_string()
+    } else {
+        format!(
+            "動態節點 {} 個，健康 {} 個",
+            catalog.mirrors.len(),
+            catalog
+                .mirrors
+                .iter()
+                .filter(|n| n.health_status == "success")
+                .count()
+        )
+    };
 
     div()
         .flex()
@@ -242,6 +344,82 @@ pub fn render_rules_backups_view(
                         this.state.save_settings();
                         cx.notify();
                     })),
+            ),
+        )
+        .child(
+            div()
+                .flex()
+                .flex_wrap()
+                .items_center()
+                .gap_2()
+                .child(
+                    Button::new("toggle-dynamic-mirrors")
+                        .small()
+                        .label(format!(
+                            "動態鏡像: {}",
+                            if dynamic_enabled { "開" } else { "關" }
+                        ))
+                        .on_click(cx.listener(|this, _, _, cx| {
+                            let ext = &mut this.state.settings.external_data;
+                            ext.github_dynamic_mirrors_enabled = !ext.github_dynamic_mirrors_enabled;
+                            this.state.save_settings();
+                            cx.notify();
+                        })),
+                )
+                .child(
+                    Button::new("refresh-mirror-catalog")
+                        .small()
+                        .label("刷新動態鏡像目錄")
+                        .on_click(cx.listener(|this, _, _, cx| {
+                            start_mirror_refresh(this, cx);
+                        })),
+                )
+                .child(
+                    Button::new("probe-custom-mirrors")
+                        .small()
+                        .label("探測自訂鏡像")
+                        .on_click(cx.listener(|this, _, _, cx| {
+                            start_custom_mirror_probe(this, cx);
+                        })),
+                )
+                .child(div().text_xs().text_color(muted_fg).child(catalog_summary)),
+        )
+        .child(
+            ExternalDataKind::ALL.into_iter().enumerate().fold(
+                div().flex().flex_col().gap_1(),
+                |col, (idx, kind)| {
+                    col.child(
+                        div()
+                            .flex()
+                            .items_center()
+                            .gap_2()
+                            .child(div().w_32().text_xs().child(kind.label()))
+                            .children(
+                                app.modal_inputs
+                                    .external_urls
+                                    .get(idx)
+                                    .map(|input| div().flex_1().child(Input::new(input).small())),
+                            ),
+                    )
+                },
+            )
+            .child(
+                div().flex().child(
+                    Button::new("save-external-urls")
+                        .small()
+                        .label("儲存下載網址")
+                        .on_click(cx.listener(|this, _, _, cx| {
+                            for (idx, kind) in ExternalDataKind::ALL.into_iter().enumerate() {
+                                if let Some(input) = this.modal_inputs.external_urls.get(idx) {
+                                    let value = input.read(cx).value().to_string();
+                                    kind.set_url(&mut this.state.settings, &value);
+                                }
+                            }
+                            this.state.save_settings();
+                            this.state.status_message = "外部資料下載網址已儲存".into();
+                            cx.notify();
+                        })),
+                ),
             ),
         )
         .child(

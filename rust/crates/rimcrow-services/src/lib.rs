@@ -5,6 +5,7 @@ pub mod export;
 pub mod game;
 pub mod git_install;
 pub mod maintenance;
+pub mod mirror_catalog;
 pub mod mod_links;
 pub mod network;
 pub mod platform_ops;

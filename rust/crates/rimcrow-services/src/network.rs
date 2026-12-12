@@ -311,7 +311,7 @@ pub fn github_url_capability(url: &str) -> Option<&'static str> {
 }
 
 /// 原版 `_render_mirror_url`。
-fn render_mirror_url(template: &str, target: &str, url_mode: &str) -> String {
+pub fn render_mirror_url(template: &str, target: &str, url_mode: &str) -> String {
     let value = match url_mode {
         "github_host_path" => {
             let lower = target.to_ascii_lowercase();
@@ -339,15 +339,17 @@ fn render_mirror_url(template: &str, target: &str, url_mode: &str) -> String {
     template.replace("{url}", &value)
 }
 
-/// 原版 `get_mirror_candidates`／`get_effective_mirrors`（不含動態節點目錄、健康探測與冷卻）：
-/// `direct` 不用鏡像；`auto` 只用內建節點（自訂節點沒有探測結果時不算健康）；
-/// 其他值依節點 ID 或 `origin:id` 選定單一節點。
+/// 原版 `get_mirror_candidates`／`get_effective_mirrors`（不含失敗冷卻）：
+/// `direct` 不用鏡像；`auto` 只用健康節點（內建節點視為健康、自訂節點沒有探測結果不算健康、
+/// 動態節點需有未過期的 valid 探測）並依延遲排序；其他值依節點 ID 或 `origin:id` 選定單一節點。
 fn mirror_candidates(
     url: &str,
     capability: &str,
     selection: &str,
     custom: &[GithubMirror],
+    dynamic: &[crate::mirror_catalog::MirrorNode],
 ) -> Vec<String> {
+    use crate::mirror_catalog::{node_is_healthy, node_supports};
     let selection = match selection.trim().to_lowercase() {
         s if s.is_empty() => "direct".to_string(),
         s => s,
@@ -355,28 +357,60 @@ fn mirror_candidates(
     if selection == "direct" {
         return Vec::new();
     }
+    let auto = selection == "auto";
+    // (origin, 節點, 排序用延遲)
+    let mut selected: Vec<(&str, GithubMirror, f64)> = Vec::new();
+    let chosen =
+        |origin: &str, id: &str| auto || selection == id || selection == format!("{origin}:{id}");
     let (builtin, builtin_support) = builtin_mirror();
-    let mut nodes: Vec<(bool, GithubMirror)> = Vec::new();
-    if builtin_support.contains(&capability) {
-        nodes.push((true, builtin));
+    if builtin_support.contains(&capability) && chosen("builtin", &builtin.id) {
+        selected.push(("builtin", builtin, 1e9));
     }
-    nodes.extend(valid_custom_mirrors(custom).into_iter().map(|m| (false, m)));
-    let mut selected: Vec<(bool, GithubMirror)> = nodes
-        .into_iter()
-        .filter(|(is_builtin, node)| {
-            let origin = if *is_builtin { "builtin" } else { "custom" };
-            let chosen = selection == "auto"
-                || selection == node.id
-                || selection == format!("{origin}:{}", node.id);
-            let healthy = *is_builtin || selection != "auto";
-            node.enabled && chosen && healthy
-        })
-        .collect();
-    selected.sort_by(|(a_builtin, a), (b_builtin, b)| {
-        b_builtin.cmp(a_builtin).then_with(|| a.label.cmp(&b.label))
+    for node in valid_custom_mirrors(custom) {
+        if node.enabled && !auto && chosen("custom", &node.id) {
+            selected.push(("custom", node, 1e9));
+        }
+    }
+    for node in dynamic {
+        if !chosen("dynamic", &node.id)
+            || !node_supports(node, capability)
+            || !node_is_healthy(node, capability, auto)
+        {
+            continue;
+        }
+        let latency = node
+            .health
+            .get(capability)
+            .and_then(|s| s.latency_ms)
+            .map(|v| v as f64)
+            .or(node.remote_latency_ms)
+            .unwrap_or(1e9);
+        selected.push((
+            "dynamic",
+            GithubMirror {
+                id: node.id.clone(),
+                label: node.label.clone(),
+                url_template: node.url_template.clone(),
+                url_mode: node.url_mode.clone(),
+                enabled: true,
+            },
+            latency,
+        ));
+    }
+    selected.sort_by(|(ao, a, al), (bo, b, bl)| {
+        let order = |o: &str| u8::from(o != "builtin");
+        if auto {
+            al.total_cmp(bl)
+                .then_with(|| order(ao).cmp(&order(bo)))
+                .then_with(|| a.label.cmp(&b.label))
+        } else {
+            order(ao)
+                .cmp(&order(bo))
+                .then_with(|| a.label.cmp(&b.label))
+        }
     });
     let mut candidates: Vec<String> = Vec::new();
-    for (_, node) in selected {
+    for (_, node, _) in selected {
         let rendered = render_mirror_url(&node.url_template, url, &node.url_mode);
         if !rendered.is_empty() && rendered != url && !candidates.contains(&rendered) {
             candidates.push(rendered);
@@ -392,6 +426,7 @@ pub fn github_download_candidates(
     url: &str,
     selection: &str,
     custom: &[GithubMirror],
+    dynamic: &[crate::mirror_catalog::MirrorNode],
 ) -> Vec<String> {
     let original = url.trim();
     if original.is_empty() {
@@ -420,7 +455,7 @@ pub fn github_download_candidates(
     if !["raw", "archive", "release_asset", "gist", "lfs_media"].contains(&capability) {
         return vec![target];
     }
-    let mut candidates = mirror_candidates(&target, capability, selection, custom);
+    let mut candidates = mirror_candidates(&target, capability, selection, custom, dynamic);
     candidates.push(target);
     candidates
 }
@@ -491,9 +526,12 @@ mod tests {
         let blob =
             "https://github.com/RimSort/Community-Rules-Database/blob/main/communityRules.json";
         let raw = "https://raw.githubusercontent.com/RimSort/Community-Rules-Database/main/communityRules.json";
-        assert_eq!(github_download_candidates(blob, "direct", &[]), vec![raw]);
         assert_eq!(
-            github_download_candidates(blob, "auto", &[]),
+            github_download_candidates(blob, "direct", &[], &[]),
+            vec![raw]
+        );
+        assert_eq!(
+            github_download_candidates(blob, "auto", &[], &[]),
             vec![format!("https://gh-proxy.org/{raw}"), raw.to_string()]
         );
         let custom = GithubMirror {
@@ -506,11 +544,11 @@ mod tests {
         // 自訂節點沒有健康探測結果，只有被明確選定時才使用。
         let only_custom = std::slice::from_ref(&custom);
         assert_eq!(
-            github_download_candidates(blob, "auto", only_custom).len(),
+            github_download_candidates(blob, "auto", only_custom, &[]).len(),
             2
         );
         assert_eq!(
-            github_download_candidates(blob, "custom:mine", only_custom),
+            github_download_candidates(blob, "custom:mine", only_custom, &[]),
             vec![
                 format!("https://m.example.com/{}", &raw["https://".len()..]),
                 raw.to_string()
@@ -518,10 +556,43 @@ mod tests {
         );
         let other =
             "https://bot.rimworldmultiplayer.com/mod-compatibility?version=1.1&format=metadata";
-        assert_eq!(github_download_candidates(other, "auto", &[]), vec![other]);
+        assert_eq!(
+            github_download_candidates(other, "auto", &[], &[]),
+            vec![other]
+        );
+        // 動態節點：auto 只用未過期 valid 的節點，且依延遲排在內建節點前。
+        let mut fast = crate::mirror_catalog::MirrorNode {
+            id: "abc".into(),
+            label: "fast".into(),
+            url_template: "https://fast.example.com/{url}".into(),
+            url_mode: "full_url".into(),
+            ..Default::default()
+        };
+        let unprobed = vec![fast.clone()];
+        assert_eq!(
+            github_download_candidates(blob, "auto", &[], &unprobed).len(),
+            2
+        );
+        let secs = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_secs_f64();
+        fast.health.insert(
+            "raw".into(),
+            crate::mirror_catalog::ProbeState {
+                status: "valid".into(),
+                latency_ms: Some(30),
+                checked_at: secs,
+                ..Default::default()
+            },
+        );
+        let dynamic = vec![fast];
+        let got = github_download_candidates(blob, "auto", &[], &dynamic);
+        assert_eq!(got[0], format!("https://fast.example.com/{raw}"));
+        assert_eq!(got.len(), 3);
         // 網頁類型不走鏡像。
         let web = "https://github.com/a/b";
-        assert_eq!(github_download_candidates(web, "auto", &[]), vec![web]);
+        assert_eq!(github_download_candidates(web, "auto", &[], &[]), vec![web]);
         assert_eq!(
             github_url_capability("https://gist.github.com/u/abc/raw/x"),
             Some("gist")

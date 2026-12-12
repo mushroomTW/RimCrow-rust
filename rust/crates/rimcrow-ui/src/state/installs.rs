@@ -39,6 +39,28 @@ impl RimCrowState {
     }
 
     /// 建立部署遠端來源所需的背景任務輸入。
+    /// GitHub 動態鏡像目錄快取路徑。
+    pub fn mirror_catalog_path(&self) -> Option<PathBuf> {
+        self.paths
+            .as_ref()
+            .map(|p| p.cache_dir.join("github_mirror_catalog.json"))
+    }
+
+    pub fn reload_mirror_catalog(&mut self) {
+        if let Some(path) = self.mirror_catalog_path() {
+            self.mirror_catalog = rimcrow_services::mirror_catalog::load_catalog(&path);
+        }
+    }
+
+    /// 下載時可用的動態節點；未啟用動態鏡像時為空。
+    pub fn dynamic_mirrors(&self) -> Vec<rimcrow_services::mirror_catalog::MirrorNode> {
+        if self.settings.external_data.github_dynamic_mirrors_enabled {
+            self.mirror_catalog.mirrors.clone()
+        } else {
+            Vec::new()
+        }
+    }
+
     pub fn remote_deploy_input(&self, source: RemoteSource) -> Result<RemoteDeployInput, String> {
         let library_dir = self
             .effective_library_dir()
@@ -58,6 +80,7 @@ impl RimCrowState {
                 custom_url: self.settings.network.proxy_url.clone(),
             },
             mirror_selection: ext.github_mirror_id.clone(),
+            dynamic: self.dynamic_mirrors(),
             mirrors: ext
                 .github_mirrors
                 .iter()
@@ -142,6 +165,7 @@ pub struct RemoteDeployInput {
     pub proxy: ProxyConfig,
     pub mirror_selection: String,
     pub mirrors: Vec<GithubMirror>,
+    pub dynamic: Vec<rimcrow_services::mirror_catalog::MirrorNode>,
 }
 
 fn now_ms() -> i64 {
@@ -206,7 +230,12 @@ pub fn deploy_remote_source(
     }
 
     report(format!("{}：正在下載壓縮包...", src.repo_name));
-    let candidates = github_download_candidates(&url, &input.mirror_selection, &input.mirrors);
+    let candidates = github_download_candidates(
+        &url,
+        &input.mirror_selection,
+        &input.mirrors,
+        &input.dynamic,
+    );
     let archive = std::env::temp_dir().join(format!("rimcrow-git-{}.zip", now_ms()));
     let dl = rt.block_on(download_with_fallbacks(&client, &candidates, &archive));
     if let Err(e) = dl {

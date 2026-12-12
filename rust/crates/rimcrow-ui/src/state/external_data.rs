@@ -46,6 +46,24 @@ impl ExternalDataKind {
         }
     }
 
+    /// 寫入自訂下載網址；空白時恢復預設值。
+    pub fn set_url(self, settings: &mut AppSettings, value: &str) {
+        let defaults = rimcrow_storage::settings::ExternalDataSettings::default();
+        let v = value.trim();
+        let pick = |d: String| if v.is_empty() { d } else { v.to_string() };
+        let s = &mut settings.external_data;
+        match self {
+            Self::CommunityRules => s.community_rules_url = pick(defaults.community_rules_url),
+            Self::WorkshopDb => {
+                s.community_workshop_db_url = pick(defaults.community_workshop_db_url)
+            }
+            Self::InsteadDb => s.community_instead_db_url = pick(defaults.community_instead_db_url),
+            Self::MultiplayerCompatibility => {
+                s.multiplayer_compatibility_url = pick(defaults.multiplayer_compatibility_url)
+            }
+        }
+    }
+
     pub fn target(self, paths: &AppPaths) -> PathBuf {
         match self {
             Self::CommunityRules => paths.community_rules_path(),

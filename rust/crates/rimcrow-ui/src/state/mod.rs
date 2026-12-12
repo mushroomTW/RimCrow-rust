@@ -132,6 +132,8 @@ pub struct RimCrowState {
     pub parsed_collection: Option<(String, Vec<String>)>,
     /// Git 倉庫與 zip 直連的訂閱紀錄。
     pub remote_sources: Vec<rimcrow_core::RemoteSource>,
+    /// GitHub 動態鏡像目錄（快取於 `cache/github_mirror_catalog.json`）。
+    pub mirror_catalog: rimcrow_services::mirror_catalog::MirrorCatalog,
     /// 模組使用者資料（別名、備註等），鍵為正規化 packageId。
     pub user_meta: HashMap<String, rimcrow_core::ModUserMeta>,
     /// 最近一次 AI 翻譯的模組簡介（packageId, 譯文）。
@@ -204,6 +206,7 @@ impl RimCrowState {
             task_cancel: None,
             parsed_collection: None,
             remote_sources: Vec::new(),
+            mirror_catalog: Default::default(),
             user_meta: HashMap::new(),
             translated_description: None,
             legacy_import_summary: String::new(),
@@ -213,6 +216,7 @@ impl RimCrowState {
         state.reload_backups();
         state.reload_remote_sources();
         state.reload_user_meta();
+        state.reload_mirror_catalog();
         if state.profiles.is_empty() {
             let (def_install, def_user) = Self::detect_default_rimworld_paths();
             if Path::new(&def_install).is_dir() && Path::new(&def_user).is_dir() {
@@ -320,6 +324,7 @@ mod tests {
             task_cancel: None,
             parsed_collection: None,
             remote_sources: Vec::new(),
+            mirror_catalog: Default::default(),
             user_meta: HashMap::new(),
             translated_description: None,
             legacy_import_summary: String::new(),

@@ -93,6 +93,8 @@ pub struct ModalInputs {
     /// Git / zip 安裝的壓縮包內部路徑（多模組倉庫時指定）。
     pub remote_subpath: Entity<InputState>,
     pub ai_prompt: Entity<InputState>,
+    /// 外部資料下載網址（順序同 `ExternalDataKind::ALL`）。
+    pub external_urls: Vec<Entity<InputState>>,
     pub profile_name: Entity<InputState>,
     pub game_path: Entity<InputState>,
     pub user_data_path: Entity<InputState>,
@@ -149,6 +151,18 @@ impl RimCrowApp {
             }),
             ai_prompt: cx
                 .new(|cx| InputState::new(window, cx).placeholder("輸入問題詢問 AI 診斷助手...")),
+            external_urls: crate::state::external_data::ExternalDataKind::ALL
+                .into_iter()
+                .map(|kind| {
+                    let url = kind.url(&state.settings);
+                    cx.new(|cx| {
+                        let mut st = InputState::new(window, cx)
+                            .placeholder(format!("{} 下載網址（空白為預設）", kind.label()));
+                        st.set_value(url, window, cx);
+                        st
+                    })
+                })
+                .collect(),
             profile_name: cx.new(|cx| {
                 let mut st =
                     InputState::new(window, cx).placeholder("Profile 名稱（例如：預設環境）");

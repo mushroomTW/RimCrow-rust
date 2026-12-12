@@ -32,6 +32,8 @@ pub struct ExternalDataSettings {
     pub github_mirror_id: String,
     /// 使用者自訂 GitHub 鏡像節點。
     pub github_mirrors: Vec<GithubMirrorSetting>,
+    /// 是否在自動選擇時使用動態鏡像目錄（原版 `github_dynamic_mirrors_enabled`）。
+    pub github_dynamic_mirrors_enabled: bool,
 }
 
 impl Default for ExternalDataSettings {
@@ -49,6 +51,7 @@ impl Default for ExternalDataSettings {
                     .into(),
             github_mirror_id: "direct".into(),
             github_mirrors: Vec::new(),
+            github_dynamic_mirrors_enabled: false,
         }
     }
 }

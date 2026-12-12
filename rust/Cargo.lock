@@ -5614,6 +5614,7 @@ version = "0.1.0"
 dependencies = [
  "docx-rs",
  "flate2",
+ "futures-util",
  "hex",
  "ignore",
  "junction",

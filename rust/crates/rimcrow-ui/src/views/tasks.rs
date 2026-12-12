@@ -65,6 +65,7 @@ pub fn run_job<F>(
             app.state.task_cancel = None;
             app.state.reload_remote_sources();
             app.state.reload_user_meta();
+            app.state.reload_mirror_catalog();
             let msg = match res {
                 Ok(Ok(summary)) => format!("{label}完成：{summary}"),
                 Ok(Err(e)) => format!("{label}失敗：{e}"),
