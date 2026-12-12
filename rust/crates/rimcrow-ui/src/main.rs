@@ -402,6 +402,9 @@ impl RimCrowApp {
             }
             ActiveModal::Folders => render_folders_modal(self, p, cx).into_any_element(),
             ActiveModal::Settings => render_settings_view(self, cx).into_any_element(),
+            ActiveModal::Translation => {
+                crate::views::translation_view::render_translation_view(self, cx).into_any_element()
+            }
         };
 
         div()

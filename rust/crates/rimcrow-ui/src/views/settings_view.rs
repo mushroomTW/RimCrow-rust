@@ -317,6 +317,15 @@ pub fn render_settings_view(app: &RimCrowApp, cx: &mut Context<RimCrowApp>) -> i
                                 cx.notify();
                             }))
                         }),
+                )
+                .child(
+                    Button::new("open-translation-manager")
+                        .small()
+                        .label("介面翻譯管理...")
+                        .on_click(cx.listener(|this, _, _, cx| {
+                            this.active_modal = crate::views::ActiveModal::Translation;
+                            cx.notify();
+                        })),
                 ),
         )
         .child(div().text_base().font_semibold().child("外觀主題"))

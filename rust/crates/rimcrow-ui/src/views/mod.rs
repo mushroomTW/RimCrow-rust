@@ -6,6 +6,7 @@ pub mod rules_backups_view;
 pub mod settings_view;
 pub mod tasks;
 pub mod tools_view;
+pub mod translation_view;
 pub mod workshop_view;
 pub mod workspace_columns;
 
@@ -53,6 +54,7 @@ pub enum ActiveModal {
     Folders,
     Rules,
     Settings,
+    Translation,
 }
 
 impl ActiveModal {
@@ -68,6 +70,7 @@ impl ActiveModal {
             Self::Folders => ("ui.modal.folders", "快速開啟遊戲與系統目錄"),
             Self::Rules => ("ui.modal.rules", "排序規則與備份管理"),
             Self::Settings => ("ui.modal.settings", "系統與環境設定"),
+            Self::Translation => ("ui.modal.translation_manager", "介面翻譯管理"),
         }
     }
 }
@@ -93,6 +96,9 @@ pub struct ModalInputs {
     /// Git / zip 安裝的壓縮包內部路徑（多模組倉庫時指定）。
     pub remote_subpath: Entity<InputState>,
     pub ai_prompt: Entity<InputState>,
+    /// 翻譯管理的篩選與編輯輸入框。
+    pub translation_filter: Entity<InputState>,
+    pub translation_edit: Entity<InputState>,
     /// 外部資料下載網址（順序同 `ExternalDataKind::ALL`）。
     pub external_urls: Vec<Entity<InputState>>,
     pub profile_name: Entity<InputState>,
@@ -151,6 +157,10 @@ impl RimCrowApp {
             }),
             ai_prompt: cx
                 .new(|cx| InputState::new(window, cx).placeholder("輸入問題詢問 AI 診斷助手...")),
+            translation_filter: cx
+                .new(|cx| InputState::new(window, cx).placeholder("搜尋 key、原文或譯文...")),
+            translation_edit: cx
+                .new(|cx| InputState::new(window, cx).placeholder("譯文（留空儲存＝重設）")),
             external_urls: crate::state::external_data::ExternalDataKind::ALL
                 .into_iter()
                 .map(|kind| {

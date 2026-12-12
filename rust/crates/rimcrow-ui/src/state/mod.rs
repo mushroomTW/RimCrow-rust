@@ -140,6 +140,8 @@ pub struct RimCrowState {
     pub user_meta: HashMap<String, rimcrow_core::ModUserMeta>,
     /// 最近一次 AI 翻譯的模組簡介（packageId, 譯文）。
     pub translated_description: Option<(String, String)>,
+    /// 介面翻譯管理面板狀態。
+    pub translation_ui: crate::views::translation_view::TranslationUiState,
     pub legacy_import_summary: String,
     pub status_message: String,
     pub dark_mode: bool,
@@ -212,6 +214,7 @@ impl RimCrowState {
             mp_index: None,
             user_meta: HashMap::new(),
             translated_description: None,
+            translation_ui: Default::default(),
             legacy_import_summary: String::new(),
             status_message: "就緒".into(),
             dark_mode,
@@ -331,6 +334,7 @@ mod tests {
             mp_index: None,
             user_meta: HashMap::new(),
             translated_description: None,
+            translation_ui: Default::default(),
             legacy_import_summary: String::new(),
             status_message: String::new(),
             dark_mode: true,

@@ -184,30 +184,6 @@ pub fn render_tools_view(app: &RimCrowApp, cx: &mut Context<RimCrowApp>) -> impl
                         .on_click(cx.listener(|this, _, _, cx| {
                             start_alias_generation(this, cx);
                         })),
-                )
-                .child(
-                    Button::new("locale-export")
-                        .small()
-                        .label("匯出介面翻譯工作檔")
-                        .on_click(cx.listener(|this, _, _, cx| {
-                            this.state.status_message = match this.state.locales.export_workfile() {
-                                Ok(p) => format!("翻譯工作檔已匯出：{}", p.display()),
-                                Err(e) => format!("匯出翻譯工作檔失敗：{e}"),
-                            };
-                            cx.notify();
-                        })),
-                )
-                .child(
-                    Button::new("locale-import")
-                        .small()
-                        .label("匯入介面翻譯工作檔")
-                        .on_click(cx.listener(|this, _, _, cx| {
-                            this.state.status_message = match this.state.locales.import_workfile() {
-                                Ok(n) => format!("已匯入 {n} 條介面翻譯"),
-                                Err(e) => format!("匯入翻譯工作檔失敗：{e}"),
-                            };
-                            cx.notify();
-                        })),
                 ),
         )
         .child(
